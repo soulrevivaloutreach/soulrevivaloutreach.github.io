@@ -8,29 +8,17 @@
 <meta property="og:title" content="You have a card from someone special">
 <meta property="og:description" content="Tap to open your envelope. Sent through Soul Revival Outreach.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap">
-<style>
-:root{color-scheme:light;--blue:#134877;--night:#0b2a4c;--orange:#F46801;--ink:#0b2a4c;--sky:#2f7fb5}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip}
-h1,h2,p{margin:0}h1,h2{line-height:1.05;font-weight:700;text-wrap:balance}
-button,input,textarea{font:inherit;color:inherit}
-button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:0;border-radius:12px;background:var(--orange);color:var(--night);font-weight:700;text-decoration:none;cursor:pointer}
-.btn.b2{background:var(--blue);color:#fff}.btn.b3{background:#fff;color:var(--night)}
-:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
-[hidden]{display:none!important}
-.pat{background:var(--blue) url(../assets/pattern.svg) 50% 0/150px 150px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/site.css">
 </head>
 <body>
 
 <div id="make">
 <style>
-header{color:#fff;padding:22px 0 0;text-align:center}
-header img{width:min(300px,74vw);display:block;margin:0 auto 30px}
-header h1{font-size:clamp(36px,8vw,56px);max-width:12em;margin:0 auto 12px}
-header p{max-width:36em;margin:0 auto;padding:0 20px 26px;text-wrap:balance}
-.edge{display:block;width:100%;height:clamp(50px,9vw,110px)}
+header{color:#fff;text-align:center}
+header h1{font-size:clamp(34px,6.4vw,60px);max-width:12em;margin:0 auto;padding:18px 20px 0}
+header p{max-width:36em;margin:12px auto 6px;padding:0 20px;text-wrap:balance}
+@media(max-width:600px){header h1{font-size:28px;padding-top:12px}header p{margin:8px auto 2px}}
 main{max-width:1060px;margin:0 auto;padding:14px 20px 72px;display:grid;gap:36px}
 @media(min-width:860px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}.side{position:sticky;top:24px}}
 h2{font-size:26px;margin-bottom:14px}
@@ -52,12 +40,13 @@ h2{font-size:26px;margin-bottom:14px}
 #link{width:100%;padding:12px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font-size:15px;margin-bottom:14px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .small{font-size:15px;color:#3b556d;margin-top:14px}
+@media(max-width:600px){main{gap:26px;padding:8px 16px 44px}h2,.pick legend{font-size:20px;margin-bottom:10px}.pick{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:20px}.pick label{font-size:12.5px}.pick svg{border-radius:7px}.f{margin-bottom:14px}.f b{margin-bottom:4px}.f input,.f textarea{font-size:16px;padding:9px 12px}.f textarea{min-height:116px}.row{margin-bottom:14px;font-size:13.5px}.row button{font-size:14px;min-height:40px}#done{padding:16px}#done p{margin-bottom:10px}#link{font-size:14px;padding:9px 10px;margin-bottom:10px}.acts{gap:8px}.acts>*{padding:8px 13px}.small{font-size:13px}}
 </style>
 <header class="pat">
-<img src="../assets/logo-map-white.svg" alt="Soul Revival Outreach" width="648" height="185">
+<div class="top"><a href="../"><img src="../assets/logo-map-white.svg" alt="Soul Revival Outreach home" width="648" height="185"></a></div>
 <h1>Send someone a surprise card</h1>
 <p>Pick a card, write your message and send the link. They will get an envelope to open.</p>
-<svg class="edge" aria-hidden="true" viewBox="0 0 1080 110" preserveAspectRatio="none"><path fill="#fff" d="M0 0C200 20 330 70 540 70S880 20 1080 0V110H0Z"/><path fill="#2f7fb5" d="M0 6C200 26 330 77 540 77S880 26 1080 6V110H0Z"/><path fill="#F46801" d="M0 34C200 48 330 93 540 93S880 48 1080 34V110H0Z"/><path fill="#fff" d="M0 42C200 56 330 100 540 100S880 56 1080 42V110H0Z"/></svg>
+<div class="sea" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 <main>
 <form id="form" novalidate>
@@ -78,6 +67,7 @@ h2{font-size:26px;margin-bottom:14px}
 </form>
 <div class="side"><h2>How it will look</h2><div id="prev"></div></div>
 </main>
+<footer class="foot"><img src="../assets/logo-map-white.svg" alt="" width="648" height="185"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="../">Home</a><a href="https://www.instagram.com/soulrevivaloutreach">@soulrevivaloutreach</a></nav></footer>
 </div>
 
 <div id="open" class="pat" hidden>
@@ -98,18 +88,21 @@ h2{font-size:26px;margin-bottom:14px}
 .go .seal{opacity:0;scale:1.5}.go .flap{transform:rotateX(180deg);z-index:0}.go .slip{transform:translateY(-37%)}
 #full{width:min(480px,100%);animation:rise .8s cubic-bezier(.2,.9,.3,1)}
 @keyframes rise{from{opacity:0;transform:translateY(60px) scale(.8)}}
-.card{background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;text-align:center;box-shadow:0 14px 40px #0b2a4c40}
-.card svg{display:block;width:100%;height:auto}
-.card div{padding:6px 26px 30px}
-.card h3{font-size:clamp(30px,7.5vw,40px);line-height:1.05;margin:0 0 16px;font-weight:700}
-.card p{text-wrap:pretty;overflow-wrap:anywhere;margin-bottom:14px}.card .m{white-space:pre-line;font-size:19px}
-.card .s{font-weight:700;font-size:19px}.card .v{white-space:pre-line;font-size:15px;color:#3b556d;margin:22px 0 0}
+/* The card's words follow --z, which the script lowers until the card fits the screen */
+.card{--z:1;--art:340;background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;text-align:center;box-shadow:0 14px 40px #0b2a4c40;font-size:calc(19px*var(--z));line-height:1.45}
+.card>svg{display:block;width:100%;height:auto;aspect-ratio:600/var(--art)}
+.card>div{padding:.3em 1.35em 1.5em}
+.card h3{font-size:2em;line-height:1.05;margin:0 0 .4em}
+.card p{overflow-wrap:anywhere;margin-bottom:.7em}.card .m{white-space:pre-line}
+.card .s{font-weight:700}.card .v{white-space:pre-line;font-size:max(12px,.78em);line-height:1.4;color:var(--soft);margin:1em 0 0}
+@media(max-width:600px){.card{font-size:calc(16px*var(--z));border-radius:14px}.card h3{font-size:1.75em}}
 #open .acts{justify-content:center;margin-top:24px}
 #open .small{color:#fff}
 #snd{position:absolute;top:14px;right:14px;min-height:44px;padding:6px 16px;font-size:15px;background:#fff;z-index:5}
 .bit{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards;pointer-events:none}
 @keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.bit{display:none}}
+@media(max-width:600px){#open{padding:58px 14px 12px}#open h1{font-size:27px}.env{width:min(270px,74vw);margin:86px auto 10px}#open .acts{margin-top:10px}#open .small{font-size:12px;margin-top:6px}#snd{top:8px;right:12px;min-height:40px;font-size:14px}}
 </style>
 <button id="snd" type="button" aria-pressed="true">Sound on</button>
 <div id="shut"><h1 id="hi"></h1><p id="tip"></p>
@@ -120,7 +113,7 @@ h2{font-size:26px;margin-bottom:14px}
 <span class="seal"><img src="../assets/logo-icon-white.svg" alt=""></span>
 </button>
 <div class="acts" id="retry" hidden><button type="button" id="r1">Try again</button><button type="button" class="btn b3" id="r2">Make a card</button></div></div>
-<div id="full" hidden><div id="show" tabindex="-1"></div><div class="acts"><button id="save" type="button">Download card</button><button id="again" class="btn b3" type="button">Send a card too</button></div><p class="small">The message was written by the sender, through Soul Revival Outreach.</p></div>
+<div id="full" hidden><div id="show" tabindex="-1"></div><div class="acts"><button id="save" type="button">Download card</button><button id="again" class="btn b3" type="button">Send a card too</button></div><p class="small">Written by the sender, through Soul Revival Outreach.</p></div>
 </div>
 
 <script>
@@ -148,10 +141,10 @@ e:{name:'Encourage',title:'You Are in My Prayers',bg:'#6a3a30',bits:['#F7B15C','
  idea:'I know this season is not easy, but you are not alone. I am praying for you, and God is closer than you think.',
  art:()=>glow(300,126,1.35)+'<path fill="#fff" d="M264 170H336V330H264Z"/><path fill="#d9e6ef" d="M312 170H336V330H312Z"/><path fill="#fff" d="M264 170q36-18 72 0 0 40-9 40t-9-20-9-4-9 18-9-20-9-8-9 4-9-10Z"/><path d="M300 164V146" stroke="#0b2a4c" stroke-width="5"/><path fill="#F46801" d="M300 62q46 56 0 92-46-36 0-92Z"/><path fill="#fff" d="M300 100q22 30 0 50-22-20 0-50Z"/>'}
 };
-const art=(k,y=YEAR)=>`<svg viewBox="0 0 600 340" role="img" aria-label="${cards[k].name} card"><rect width="600" height="340" fill="${cards[k].bg}"/>${cards[k].art(+y||YEAR)}${wave}</svg>`;
+const art=(k,y=YEAR)=>`<svg viewBox="0 0 600 340" preserveAspectRatio="xMidYMax slice" role="img" aria-label="${cards[k].name} card"><rect width="600" height="340" fill="${cards[k].bg}"/>${cards[k].art(+y||YEAR)}${wave}</svg>`;
 const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=s;return e};
 const build=([k,to,msg,from,y])=>{const b=el('article','card','');b.innerHTML=art(k,y);const i=el('div','','');
- i.append(el('h3','',cards[k].title));if(to)i.append(el('p','s','Dear '+to+','));i.append(el('p','m',msg),el('p','s',from?'With love, '+from:'From someone who is praying for you'),el('p','v',cards[k].verse.replace('” ','”\n')));b.append(i);return b};
+ i.append(el('h3','',cards[k].title));if(to)i.append(el('p','s','Dear '+to+','));i.append(...msg.split(/\n\s*\n/).map(t=>el('p','m',t)),el('p','s',from?'With love, '+from:'From someone who is praying for you'),el('p','v',cards[k].verse.replace('” ','”\n')));b.append(i);return b};
 const enc=a=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 const dec=h=>{try{const a=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
  return Array.isArray(a)&&Object.hasOwn(cards,a[0])&&a.slice(1,4).every(x=>typeof x=='string')?[a[0],a[1].slice(0,40),a[2].slice(0,500),a[3].slice(0,40),a[4]]:null}catch{return null}};
@@ -222,10 +215,14 @@ $('save').onclick=async()=>{const b=$('save');b.disabled=true;b.textContent='Pre
  try{const u=URL.createObjectURL(await picture(opened)),l=el('a','','');l.href=u;l.download='SRO-'+cards[opened[0]].name.toLowerCase().replace(/ /g,'-')+'-card.png';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}catch{say='Could not save. Take a screenshot'}
  b.textContent=say;b.disabled=false;setTimeout(()=>b.textContent='Download card',2600)};
 
+// Shrinks the opened card, first its picture and then its words, until it fits the screen without scrolling
+const snug=()=>{const c=$('show').firstElementChild;if(!c||$('full').hidden)return;let z=1,a=340;const st=getComputedStyle($('open')),pad=parseFloat(st.paddingTop)+parseFloat(st.paddingBottom),set=()=>{c.style.setProperty('--z',z);c.style.setProperty('--art',a)},tall=()=>$('full').offsetHeight+pad>innerHeight;set();
+ while(tall()&&(z>.82||a>150)){if(a>240)a-=10;else if(z>.88)z-=.02;else if(a>150)a-=10;else z-=.02;set()}};
+addEventListener('resize',snug);
 let timer;
 const receive=a=>{clearTimeout(timer);hush();opened=a;$('make').hidden=true;$('open').hidden=false;$('shut').hidden=false;$('full').hidden=true;$('env').classList.remove('go');$('env').disabled=false;
  document.querySelectorAll('.bit').forEach(b=>b.remove());$('hi').textContent=(a[1]||'Hello')+', you have a card';$('tip').textContent='Turn up your sound, then tap the envelope.';$('env').hidden=$('snd').hidden=false;$('retry').hidden=true;$('slip').innerHTML=art(a[0],a[4]);scrollTo(0,0);
- $('env').onclick=()=>{$('env').disabled=true;$('env').classList.add('go');play(a[0]);timer=setTimeout(()=>{$('shut').hidden=true;$('show').replaceChildren(build(a));$('full').hidden=false;$('show').focus({preventScroll:true});scrollTo(0,0);
+ $('env').onclick=()=>{$('env').disabled=true;$('env').classList.add('go');play(a[0]);timer=setTimeout(()=>{$('shut').hidden=true;$('show').replaceChildren(build(a));$('full').hidden=false;snug();$('show').focus({preventScroll:true});scrollTo(0,0);
   const c=cards[a[0]].bits;for(let i=0;i<46;i++){const b=el('i','bit','');b.style.cssText=`left:${Math.random()*100}%;background:${c[i%c.length]};--x:${Math.random()*120-60}px;--r:${Math.random()*900-450}deg;animation-duration:${2.6+Math.random()*2.6}s;animation-delay:${Math.random()*1.2}s`;b.onanimationend=()=>b.remove();$('open').append(b)}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1500)}};
 const home=()=>{clearTimeout(timer);hush();$('open').hidden=true;$('make').hidden=false;scrollTo(0,0)};
 $('try').onclick=()=>receive(read());
