@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SRO surprise cards</title>
+<meta name="claude:search" content="A greeting card maker for Soul Revival Outreach. Pick a Christmas, New Year, thank you, birthday or encouragement card, write a message and get a link to send. Opening the link shows an envelope that opens with the card inside. Blue and orange e-card, surprise card or virtual card page.">
+<meta property="og:title" content="You have a card from someone special">
+<meta property="og:description" content="Tap to open your envelope. Sent through Soul Revival Outreach.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--blue:#134877;--night:#0b2a4c;--orange:#F46801;--ink:#0b2a4c;--sky:#2f7fb5}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.5 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1,h2{line-height:1.05;font-weight:700;text-wrap:balance}
+button,input,textarea{font:inherit;color:inherit}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:0;border-radius:12px;background:var(--orange);color:var(--night);font-weight:700;text-decoration:none;cursor:pointer}
+.btn.b2{background:var(--blue);color:#fff}.btn.b3{background:#fff;color:var(--night)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+[hidden]{display:none!important}
+.pat{background:var(--blue) url(../assets/pattern.svg) 50% 0/150px 150px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<div id="make">
+<style>
+header{color:#fff;padding:22px 0 0;text-align:center}
+header img{width:min(300px,74vw);display:block;margin:0 auto 30px}
+header h1{font-size:clamp(36px,8vw,56px);max-width:12em;margin:0 auto 12px}
+header p{max-width:36em;margin:0 auto;padding:0 20px 26px;text-wrap:balance}
+.edge{display:block;width:100%;height:clamp(50px,9vw,110px)}
+main{max-width:1060px;margin:0 auto;padding:14px 20px 72px;display:grid;gap:36px}
+@media(min-width:860px){main{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}.side{position:sticky;top:24px}}
+h2{font-size:26px;margin-bottom:14px}
+.pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:12px;border:0;padding:0;margin:0 0 30px}
+.pick legend{font-size:26px;font-weight:700;line-height:1.05;margin-bottom:14px;padding:0}
+.pick label{cursor:pointer;font-size:15px;font-weight:600;text-align:center;line-height:1.25}
+.pick input{position:absolute;opacity:0}
+.pick svg{display:block;width:100%;height:auto;border-radius:10px;margin-bottom:6px;outline:3px solid transparent;outline-offset:2px}
+.pick input:checked+svg{outline-color:var(--orange)}
+.pick input:focus-visible+svg{outline:3px solid var(--night)}
+.f{display:block;margin-bottom:18px}.f b{display:block;font-weight:600;margin-bottom:6px}
+.f input,.f textarea{width:100%;padding:12px 14px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font-size:17px}
+.f textarea{min-height:150px;resize:vertical;display:block}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin:-8px 0 22px;font-size:15px}
+.row button{min-height:44px;background:#e4eef6;font-size:15px;padding:8px 16px}
+#err{color:#a33200;font-weight:600;margin-bottom:12px}
+#done{background:#e4eef6;border-radius:16px;padding:22px;margin-top:24px}
+#done p{margin-bottom:14px}
+#link{width:100%;padding:12px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font-size:15px;margin-bottom:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.small{font-size:15px;color:#3b556d;margin-top:14px}
+</style>
+<header class="pat">
+<img src="../assets/logo-map-white.svg" alt="Soul Revival Outreach" width="648" height="185">
+<h1>Send someone a surprise card</h1>
+<p>Pick a card, write your message and send the link. They will get an envelope to open.</p>
+<svg class="edge" aria-hidden="true" viewBox="0 0 1080 110" preserveAspectRatio="none"><path fill="#fff" d="M0 0C200 20 330 70 540 70S880 20 1080 0V110H0Z"/><path fill="#2f7fb5" d="M0 6C200 26 330 77 540 77S880 26 1080 6V110H0Z"/><path fill="#F46801" d="M0 34C200 48 330 93 540 93S880 48 1080 34V110H0Z"/><path fill="#fff" d="M0 42C200 56 330 100 540 100S880 56 1080 42V110H0Z"/></svg>
+</header>
+<main>
+<form id="form" novalidate>
+<fieldset class="pick" id="pick"><legend>Pick a card</legend></fieldset>
+<label class="f"><b>Who is it for?</b><input id="to" maxlength="40" autocomplete="off" placeholder="Their name"></label>
+<label class="f"><b>Your message</b><textarea id="msg" maxlength="500" placeholder="Write from your heart"></textarea></label>
+<div class="row"><button type="button" id="idea">Give me an idea</button><span id="count">500 letters left</span></div>
+<label class="f"><b>Your name</b><input id="from" maxlength="40" autocomplete="off" placeholder="Leave empty to stay secret"></label>
+<p id="err" role="alert" hidden></p>
+<button>Create my card</button>
+<div id="done" hidden tabindex="-1">
+<h2>Your card is ready</h2>
+<p id="note"></p>
+<input id="link" readonly aria-label="Link to your card">
+<div class="acts"><button type="button" id="copy">Copy link</button><a class="btn b2" id="wa" target="_blank" rel="noopener">Send on WhatsApp</a><button type="button" class="btn b3" id="try">See it open</button></div>
+<p class="small">Your message is kept inside the link and is not saved by us. Anyone who has the link can read the card.</p>
+</div>
+</form>
+<div class="side"><h2>How it will look</h2><div id="prev"></div></div>
+</main>
+</div>
+
+<div id="open" class="pat" hidden>
+<style>
+#open{min-height:100svh;color:#fff;text-align:center;display:grid;place-items:center;padding:76px 20px 36px;overflow:hidden;position:relative}
+#open h1{font-size:clamp(32px,8vw,48px);margin-bottom:10px;overflow-wrap:anywhere}
+.env{position:relative;width:min(340px,84vw);aspect-ratio:3/2;margin:110px auto 26px;padding:0;background:none;border-radius:10px;display:block;perspective:900px}
+.env>*{position:absolute;inset:0;width:100%;height:100%;display:block}
+.env .back{background:#d4e4f0;border-radius:10px}
+.env .slip{z-index:1;inset:6% 6% auto;width:88%;height:88%;border-radius:8px;overflow:hidden;background:#fff;transition:transform .8s .55s cubic-bezier(.3,.9,.4,1)}
+.env .slip svg{width:100%;height:auto;display:block}
+.env .flap{height:62%;transform-origin:50% 0;transition:transform .6s ease-in,z-index 0s .35s;z-index:3}
+.env .front{z-index:2}
+.env .seal{z-index:4;inset:auto;left:50%;top:60%;width:64px;height:64px;margin:-32px;border-radius:50%;background:var(--orange);display:grid;place-items:center;transition:opacity .25s,scale .25s}
+.seal img{height:40px}
+.env:not(.go){animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1deg)}}
+.go .seal{opacity:0;scale:1.5}.go .flap{transform:rotateX(180deg);z-index:0}.go .slip{transform:translateY(-37%)}
+#full{width:min(480px,100%);animation:rise .8s cubic-bezier(.2,.9,.3,1)}
+@keyframes rise{from{opacity:0;transform:translateY(60px) scale(.8)}}
+.card{background:#fff;color:var(--ink);border-radius:18px;overflow:hidden;text-align:center;box-shadow:0 14px 40px #0b2a4c40}
+.card svg{display:block;width:100%;height:auto}
+.card div{padding:6px 26px 30px}
+.card h3{font-size:clamp(30px,7.5vw,40px);line-height:1.05;margin:0 0 16px;font-weight:700}
+.card p{text-wrap:pretty;overflow-wrap:anywhere;margin-bottom:14px}.card .m{white-space:pre-line;font-size:19px}
+.card .s{font-weight:700;font-size:19px}.card .v{white-space:pre-line;font-size:15px;color:#3b556d;margin:22px 0 0}
+#open .acts{justify-content:center;margin-top:24px}
+#open .small{color:#fff}
+#snd{position:absolute;top:14px;right:14px;min-height:44px;padding:6px 16px;font-size:15px;background:#fff;z-index:5}
+.bit{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
+@media (prefers-reduced-motion:reduce){.bit{display:none}}
+</style>
+<button id="snd" type="button" aria-pressed="true">Sound on</button>
+<div id="shut"><h1 id="hi"></h1><p>Turn up your sound, then tap the envelope.</p>
+<button class="env" id="env" aria-label="Open the envelope">
+<span class="back"></span><span class="slip" id="slip"></span>
+<svg class="front" viewBox="0 0 300 200" aria-hidden="true"><path d="M0 10V190a10 10 0 0 0 10 10H290a10 10 0 0 0 10-10V10L150 122Z" fill="#fff"/><path d="M4 197 118 98M296 197 182 98" stroke="#b9d0e2" stroke-width="2"/></svg>
+<svg class="flap" viewBox="0 0 300 124" preserveAspectRatio="none" aria-hidden="true"><path d="M10 0H290q10 0 8 9L156 119q-6 5-12 0L2 9Q0 0 10 0Z" fill="#e4eef6" stroke="#b9d0e2" stroke-width="1.5"/></svg>
+<span class="seal"><img src="../assets/logo-icon-white.svg" alt=""></span>
+</button></div>
+<div id="full" hidden><div id="show" tabindex="-1"></div><div class="acts"><button id="save" type="button">Download card</button><button id="again" class="btn b3" type="button">Send a card too</button></div><p class="small">The message was written by the sender, through Soul Revival Outreach.</p></div>
+</div>
+
+<script>
+{
+const $=i=>document.getElementById(i),SITE='https://soulrevivaloutreach.github.io/cards/';
+const LIVE=location.hostname.endsWith('github.io');
+const d=new Date(),YEAR=d.getMonth()>8?d.getFullYear()+1:d.getFullYear();
+const wave='<path fill="#cfe5f2" d="M0 268C110 280 190 308 300 308S490 280 600 268V340H0Z"/><path fill="#2f7fb5" d="M0 274C110 286 190 313 300 313S490 286 600 274V340H0Z"/><path fill="#F46801" d="M0 290C110 300 190 322 300 322S490 300 600 290V340H0Z"/><path fill="#fff" d="M0 296C110 306 190 327 300 327S490 306 600 296V341H0Z"/>';
+const dots=a=>a.map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff"/>`).join('');
+const glow=(x,y,k=1)=>[[96,'#a85a2c'],[72,'#F46801'],[48,'#F7B15C'],[28,'#FFE9BF']].map(([r,c])=>`<circle cx="${x}" cy="${y}" r="${r*k}" fill="${c}"/>`).join('');
+const cards={
+c:{name:'Christmas',title:'Merry Christmas',bg:'#0b2a4c',bits:['#fff','#F7B15C','#cfe5f2'],verse:'“For to us a child is born, to us a son is given.” Isaiah 9:6',
+ idea:'Merry Christmas! May the peace of the child Jesus fill your heart and your home, today and always. I thank God for you.',
+ art:()=>dots([[70,60,3],[140,130,2],[210,50,3],[400,60,2],[470,120,3],[540,50,3],[90,190,2],[520,190,2]])+'<path fill="#1a527f" d="M0 236C120 196 210 226 300 236S480 196 600 236V340H0Z"/><path fill="#6a3a30" d="M218 212 300 152 382 212V330H218Z"/>'+glow(300,262,.72)+'<path fill="#CD955F" d="M300 134 404 210 394 224 300 156 206 224 196 210Z"/><path fill="#8a5a38" d="M268 286 332 318M332 286 268 318" stroke="#8a5a38" stroke-width="7"/><path fill="#CD955F" d="M256 274H344L332 296H268Z"/><circle cx="282" cy="264" r="13" fill="#fff"/><circle cx="283" cy="265" r="8" fill="#6b4030"/><path fill="#fff" d="M296 258q30-4 36 16H292Z"/><path fill="#fff" d="M300 22C303 66 309 74 350 79 309 84 303 94 300 146 297 94 291 84 250 79 291 74 297 66 300 22Z"/><path fill="#F46801" d="M300 54 307 72 325 79 307 86 300 104 293 86 275 79 293 72Z"/>'},
+n:{name:'New Year',title:'Happy New Year',bg:'#134877',bits:['#F46801','#F7B15C','#fff','#2f7fb5'],verse:'“Behold, I am doing a new thing.” Isaiah 43:19',
+ idea:'Happy New Year! May the God of Possibilities open every door that is meant for you and make a way where there seems to be none.',
+ art:y=>[...Array(13)].map((_,i)=>`<path d="M300 290 288-60H312Z" fill="#F7B15C" fill-opacity=".22" transform="rotate(${(i-6)*14} 300 290)"/>`).join('')+glow(300,290,1.05)+'<path fill="#cfe5f2" d="M0 110C70 150 60 220 170 262 210 280 240 300 260 340H0Z"/><path fill="#2f7fb5" d="M0 122C62 160 54 228 164 272 204 288 230 308 248 340H0Z"/><path fill="#1f6296" d="M0 176C50 200 60 256 140 292 170 306 190 320 200 340H0Z"/><path fill="#cfe5f2" d="M600 110C530 150 540 220 430 262 390 280 360 300 340 340H600Z"/><path fill="#2f7fb5" d="M600 122C538 160 546 228 436 272 396 288 370 308 352 340H600Z"/><path fill="#1f6296" d="M600 176C550 200 540 256 460 292 430 306 410 320 400 340H600Z"/>'+(y<0?'':`<text x="300" y="138" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="132" letter-spacing="-4" fill="#fff">${y}</text>`)},
+t:{name:'Thank you',title:'Thank You',bg:'#F46801',bits:['#134877','#fff','#F7B15C'],verse:'“We give thanks to God always for you all.” 1 Thessalonians 1:2',
+ idea:'Thank you for your kindness. What you did meant more to me than you know. May God reward you and never leave you without help.',
+ art:()=>'<circle cx="300" cy="150" r="190" fill="#f98330"/><circle cx="300" cy="150" r="130" fill="#134877"/><svg x="231" y="50" width="138" height="200" viewBox="11.8 -.2 98.23 142.4"><path fill="#fff" d="m64.56 45.27-4.02 15.5-.34 1.33-1.37.06-25.95.97 12.05-23.96 1.3.57 9.26 4.07-8.57-.41-7.96 15.81 18.35-.69 2.65-10.19-6.68 4.1-1.78 4.02-1.01-2.32-3.6 2.2-1.92-3.14 6.58-4.02-4.02-1.55L55.1 47l4.08-2.5-28.34-17.24L14.48 47.2l46.8 64.85 45.83-64.94L93.85 27.9zM88.77 21.7l-7.92-3.72 5.55.28-1-1.47h-.02L79.7 8.52l3.03-2.09 4.58 6.63 1.7-3.3-.03 5.72 4.68 6.79 2.84-11.7L76.24 0l2.47 22.05 12.94 3.82zM36.54 101.32l-.45-.17-.28-.4L23.2 83.04l-1.6 2.3v8.07l9.45 15.98-12.4-14.61-.25-.29-.05-.66V67.9c-1.6-2.22-5.02-7.05-6.34-8.89v43.27l21.49 30.18.3.43v.53l-.12 8.58h16.16c0-2.87.12-28.4.12-29.37l-5.97-8.38zM109.8 59c-1.3 1.84-4.74 6.65-6.35 8.9v25.92l-.05.66-.25.29-12.4 14.6 9.44-15.97v-8.07l-1.59-2.3-12.62 17.72-.28.4-.45.17-7.45 2.93-5.97 8.39L71.7 142H87.9l.1-8.62v-.51l.31-.41 21.5-30.18V64.51c-.02-1.08 0-4.17 0-5.5"/></svg>'},
+b:{name:'Birthday',title:'Happy Birthday',bg:'#2f7fb5',bits:['#F46801','#fff','#F7B15C','#0b2a4c'],verse:'“The Lord bless you and keep you.” Numbers 6:24',
+ idea:'Happy birthday! Thank God for the gift of your life. May this new year bring you good health, joy and answered prayers.',
+ art:()=>dots([[80,70,6],[150,150,4],[500,60,6],[540,160,4],[110,230,5],[470,210,5]])+'<path fill="#0b2a4c" d="M170 208H430V330H170Z"/><path fill="#134877" d="M210 136H390V212H210Z"/><path fill="#fff" d="M210 136H390V158q-15 18-30 0-15 18-30 0-15 18-30 0-15 18-30 0-15 18-30 0-15 18-30 0ZM170 208H430V232q-16 20-32.5 0-16 20-32.5 0-16 20-32.5 0-16 20-32.5 0-16 20-32.5 0-16 20-32.5 0-16 20-32.5 0-16 20-32.5 0Z"/>'+[250,300,350].map(x=>`<path fill="#F7B15C" d="M${x-6} 90h12v46h-12Z"/><path fill="#F46801" d="M${x} 46q22 26 0 40-22-14 0-40Z"/><path fill="#FFE9BF" d="M${x} 64q9 12 0 19-9-7 0-19Z"/>`).join('')},
+e:{name:'Encourage',title:'You Are in My Prayers',bg:'#6a3a30',bits:['#F7B15C','#FFE9BF'],verse:'“Be strong and of good courage.” Joshua 1:9',
+ idea:'I know this season is not easy, but you are not alone. I am praying for you, and God is closer than you think.',
+ art:()=>glow(300,126,1.35)+'<path fill="#fff" d="M264 170H336V330H264Z"/><path fill="#d9e6ef" d="M312 170H336V330H312Z"/><path fill="#fff" d="M264 170q36-18 72 0 0 40-9 40t-9-20-9-4-9 18-9-20-9-8-9 4-9-10Z"/><path d="M300 164V146" stroke="#0b2a4c" stroke-width="5"/><path fill="#F46801" d="M300 62q46 56 0 92-46-36 0-92Z"/><path fill="#fff" d="M300 100q22 30 0 50-22-20 0-50Z"/>'}
+};
+const art=(k,y=YEAR)=>`<svg viewBox="0 0 600 340" role="img" aria-label="${cards[k].name} card"><rect width="600" height="340" fill="${cards[k].bg}"/>${cards[k].art(+y||YEAR)}${wave}</svg>`;
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;e.textContent=s;return e};
+const build=([k,to,msg,from,y])=>{const b=el('article','card','');b.innerHTML=art(k,y);const i=el('div','','');
+ i.append(el('h3','',cards[k].title));if(to)i.append(el('p','s','Dear '+to+','));i.append(el('p','m',msg),el('p','s',from?'With love, '+from:'From someone who is praying for you'),el('p','v',cards[k].verse.replace('” ','”\n')));b.append(i);return b};
+const enc=a=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(a)))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+const dec=h=>{try{const a=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(h.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))));
+ return Array.isArray(a)&&Object.hasOwn(cards,a[0])&&a.slice(1,4).every(x=>typeof x=='string')?[a[0],a[1].slice(0,40),a[2].slice(0,500),a[3].slice(0,40),a[4]]:null}catch{return null}};
+
+const first=d.getMonth()==11&&d.getDate()<27?'c':(d.getMonth()==11||d.getMonth()==0)?'n':'t';
+$('pick').insertAdjacentHTML('beforeend',Object.keys(cards).map(k=>`<label><input type="radio" name="k" id="k-${k}" value="${k}"${k==first?' checked':''}>${art(k)}${cards[k].name}</label>`).join(''));
+const kind=()=>document.querySelector('[name=k]:checked').value;
+const read=()=>[kind(),$('to').value.trim(),$('msg').value.trim(),$('from').value.trim(),YEAR];
+const draw=()=>{const a=read();if(!a[1])a[1]='friend';if(!a[2])a[2]='Your message will show here.';$('prev').replaceChildren(build(a));$('count').textContent=500-$('msg').value.length+' letters left'};
+$('form').addEventListener('input',()=>{draw();$('done').hidden=true;$('err').hidden=true});
+$('idea').onclick=()=>{const ids=Object.values(cards).map(c=>c.idea),m=$('msg');
+ if(m.value.trim()&&!ids.includes(m.value)){$('err').textContent='You have already written a message. Clear it first if you want an idea.';$('err').hidden=false;return}
+ m.value=cards[kind()].idea;m.dispatchEvent(new Event('input',{bubbles:true}))};
+$('form').onsubmit=e=>{e.preventDefault();const a=read(),miss=!a[1]?['to','Please write the name of the person it is for.']:!a[2]?['msg','Please write a message, or press “Give me an idea”.']:null;
+ if(miss){$('err').textContent=miss[1];$('err').hidden=false;$(miss[0]).focus();return}
+ const url=SITE+'#'+enc(a);$('link').value=url;$('wa').href='https://wa.me/?text='+encodeURIComponent(a[1]+', I have a surprise for you. Tap to open it: '+url);
+ $('note').textContent=LIVE?'Copy the link and send it to '+a[1]+'.':'This is a preview, so the link will only work after the page goes on the website. Press “See it open” to try it now.';
+ $('done').hidden=false;$('done').focus();$('done').scrollIntoView({block:'nearest'})};
+$('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText($('link').value)}catch{$('link').select();ok=document.execCommand('copy')}
+ $('copy').textContent=ok?'Copied':'Press and hold the link to copy';setTimeout(()=>$('copy').textContent='Copy link',2200)};
+
+// Music box: [first bar's pickup in beats, beats a bar, seconds a beat, melody, bass]. All are old tunes, free to use.
+const tunes={
+c:[0,3,.44,'67 1.5 69 .5 67 1 64 3 67 1.5 69 .5 67 1 64 3 74 2 74 1 71 3 72 2 72 1 67 3','48 48 48 48 43 43 48 48'],
+n:[1,4,.37,'60 1 65 1.5 65 .5 65 1 69 1 67 1.5 65 .5 67 1 69 1 65 1.5 65 .5 69 1 72 1 74 3 74 1 72 1.5 69 .5 69 1 65 1 67 1.5 65 .5 67 1 69 1 65 1.5 62 .5 62 1 60 1 65 3','53 48 53 46 53 48 46 53'],
+t:[0,4,.34,'64 1 64 1 65 1 67 1 67 1 65 1 64 1 62 1 60 1 60 1 62 1 64 1 64 1.5 62 .5 62 2 64 1 64 1 65 1 67 1 67 1 65 1 64 1 62 1 60 1 60 1 62 1 64 1 62 1.5 60 .5 60 2','48 43 48 43 48 43 48 48'],
+b:[1,3,.42,'60 .75 60 .25 62 1 60 1 65 1 64 2 60 .75 60 .25 62 1 60 1 67 1 65 2 60 .75 60 .25 72 1 69 1 65 1 64 1 62 1 70 .75 70 .25 69 1 65 1 67 1 65 3','53 48 48 53 53 46 53 53'],
+e:[1,3,.4,'62 1 67 2 71 .5 67 .5 71 2 69 1 67 2 64 1 62 2 62 1 67 2 71 .5 67 .5 71 2 69 1 74 2 71 1 74 2 71 .5 67 .5 71 2 69 1 67 2 64 1 62 2 62 1 67 2 71 .5 67 .5 71 2 69 1 67 3','43 43 48 43 43 50 50 43 43 48 43 43 50 43']};
+let ctx,vol,sound=true;
+const hush=()=>{if(ctx){ctx.close();ctx=null}};
+const play=k=>{hush();const C=window.AudioContext||window.webkitAudioContext;if(!C)return;try{ctx=new C();ctx.resume();vol=ctx.createGain();vol.gain.value=sound?1:0;vol.connect(ctx.destination);
+ const note=(m,at,len,g)=>[[1,1],[2,.35],[4,.12]].forEach(([h,a])=>{const o=ctx.createOscillator(),e=ctx.createGain();o.frequency.value=440*2**((m-69)/12)*h;e.gain.setValueAtTime(0,at);e.gain.linearRampToValueAtTime(g*a,at+.008);e.gain.exponentialRampToValueAtTime(.0001,at+len/Math.sqrt(h));o.connect(e).connect(vol);o.start(at);o.stop(at+len+.1)});
+ const [up,bar,beat,mel,bass]=tunes[k],t0=ctx.currentTime+.75,n=mel.split(' ').map(Number);let t=0;
+ for(let i=0;i<n.length;i+=2){note(n[i]+12,t0+t*beat,Math.max(1.3,n[i+1]*beat*1.5),.2);t+=n[i+1]}
+ bass.split(' ').forEach((m,i)=>{const at=t0+(up+i*bar)*beat;note(+m+12,at,1.9,.12);note(+m+19,at+beat,1.5,.06)})}catch{ctx=null}};
+$('snd').onclick=()=>{sound=!sound;$('snd').textContent=sound?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',sound);if(ctx)vol.gain.value=sound?1:0};
+
+// Draws the opened card as a picture
+const pic=src=>new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=src});
+const picture=async([k,to,msg,from,y])=>{y=+y||YEAR;const W=1080,A=612,F='"Bricolage Grotesque",system-ui,sans-serif',c=document.createElement('canvas'),x=c.getContext('2d');
+ await document.fonts?.ready;
+ const blocks=[[cards[k].title,700,76,84,26],[to?'Dear '+to+',':'',700,42,54,26],[msg,400,42,60,30],[from?'With love, '+from:'From someone who is praying for you',700,42,54,46],[cards[k].verse.replace('” ','”\n'),400,32,44,0]];
+ const lines=[];let h=A+30;
+ for(const [t,w,s,l,gap] of blocks){if(!t)continue;x.font=`${w} ${s}px ${F}`;
+  for(const para of t.split('\n')){let row='';for(const word of para.split(' ')){let v=word;while(x.measureText(v).width>880){let n=v.length-1;while(x.measureText(v.slice(0,n)).width>880)n--;if(row){lines.push([row,x.font,h+=l,s]);row=''}lines.push([v.slice(0,n),x.font,h+=l,s]);v=v.slice(n)}
+   if(row&&x.measureText(row+' '+v).width>880){lines.push([row,x.font,h+=l,s]);row=v}else row=row?row+' '+v:v}
+   lines.push([row,x.font,h+=l,s])}h+=gap}
+ h+=60;const foot=190;c.width=W;c.height=h+foot;x.fillStyle='#fff';x.fillRect(0,0,W,h+foot);
+ const xml=art(k,-1).replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="612" ');
+ x.drawImage(await pic('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(xml)),0,0,W,A);
+ x.textAlign='center';if(k=='n'){x.fillStyle='#fff';x.font=`700 238px ${F}`;x.fillText(y,W/2,248)}
+ for(const [t,f,at,s] of lines){x.font=f;x.fillStyle=s==32?'#3b556d':'#0b2a4c';x.fillText(t,W/2,at)}
+ x.fillStyle='#134877';x.fillRect(0,h,W,foot);x.fillStyle='#F46801';x.fillRect(0,h,W,8);
+ const g=await pic('../assets/logo-map-white.svg');x.drawImage(g,W/2-227,h+38,454,130);
+ return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(),'image/png'))};
+let opened;
+$('save').onclick=async()=>{const b=$('save');b.disabled=true;b.textContent='Preparing';let say='Saved';
+ try{const u=URL.createObjectURL(await picture(opened)),l=el('a','','');l.href=u;l.download='SRO-'+cards[opened[0]].name.toLowerCase().replace(/ /g,'-')+'-card.png';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}catch{say='Could not save. Take a screenshot'}
+ b.textContent=say;b.disabled=false;setTimeout(()=>b.textContent='Download card',2600)};
+
+let timer;
+const receive=a=>{clearTimeout(timer);hush();opened=a;$('make').hidden=true;$('open').hidden=false;$('shut').hidden=false;$('full').hidden=true;$('env').classList.remove('go');$('env').disabled=false;
+ document.querySelectorAll('.bit').forEach(b=>b.remove());$('hi').textContent=(a[1]||'Hello')+', you have a card';$('slip').innerHTML=art(a[0],a[4]);scrollTo(0,0);
+ $('env').onclick=()=>{$('env').disabled=true;$('env').classList.add('go');play(a[0]);timer=setTimeout(()=>{$('shut').hidden=true;$('show').replaceChildren(build(a));$('full').hidden=false;$('show').focus({preventScroll:true});scrollTo(0,0);
+  const c=cards[a[0]].bits;for(let i=0;i<46;i++){const b=el('i','bit','');b.style.cssText=`left:${Math.random()*100}%;background:${c[i%c.length]};--x:${Math.random()*120-60}px;--r:${Math.random()*900-450}deg;animation-duration:${2.6+Math.random()*2.6}s;animation-delay:${Math.random()*1.2}s`;b.onanimationend=()=>b.remove();$('open').append(b)}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1500)}};
+const home=()=>{clearTimeout(timer);hush();$('open').hidden=true;$('make').hidden=false;scrollTo(0,0)};
+$('try').onclick=()=>receive(read());
+$('again').onclick=()=>{if(location.hash)history.replaceState(null,'',location.pathname);home()};
+const route=()=>{const a=location.hash.length>1&&dec(location.hash.slice(1));if(a)receive(a);else home()};
+addEventListener('hashchange',route);draw();route();
+document.fonts?.ready.then(draw);
+}
+</script>
+</body>
+</html>
