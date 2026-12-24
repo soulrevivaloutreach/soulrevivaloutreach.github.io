@@ -1,0 +1,48 @@
+/* Shared by every page of the Soul Revival Outreach website */
+:root{color-scheme:light;--blue:#134877;--night:#0b2a4c;--orange:#F46801;--sky:#2f7fb5;--ink:#0b2a4c;--pale:#e4eef6;--soft:#3b556d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 "Bricolage Grotesque",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.05;font-weight:700;text-wrap:balance}p{text-wrap:pretty}
+img,svg{max-width:100%}
+button,input,textarea{font:inherit;color:inherit}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:0;border-radius:12px;background:var(--orange);color:var(--night);font-weight:700;text-decoration:none;cursor:pointer}
+.btn.b2{background:var(--blue);color:#fff}.btn.b3{background:#fff;color:var(--night)}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+[hidden]{display:none!important}
+.pat{background:var(--blue) url(pattern.svg) 50% 0/150px 150px}
+
+/* Menu */
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 28px;max-width:1160px;margin:0 auto;padding:20px;color:#fff;position:relative;z-index:3}
+.top img{display:block;width:min(250px,62vw);height:auto}
+.top nav{display:flex;flex-wrap:wrap;gap:0 22px}
+.top nav a{color:#fff;font-weight:600;text-decoration:none;padding:10px 0;border-bottom:3px solid transparent}
+.top nav a:hover,.top nav a[aria-current]{border-color:var(--orange)}
+
+/* The moving waves. Each layer is one wave repeated, and drifts by exactly one wave, so the loop never shows. */
+.sea{--p:max(100vw,900px);position:relative;height:clamp(96px,13vw,180px);margin-bottom:-1px;overflow:hidden;pointer-events:none}
+.sea i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*2);background:repeat-x 0 0/var(--p) 100%;animation:drift 40s linear infinite,swell 7s ease-in-out infinite alternate;will-change:transform}
+.sea i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 110' preserveAspectRatio='none'%3E%3Cpath fill='%231f6296' d='M0 4C182 4 318 44 500 44S818 4 1000 4V110H0Z'/%3E%3C/svg%3E");background-position-x:calc(var(--p)*.38);animation-duration:64s,9s;animation-direction:reverse,alternate}
+.sea i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 110' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 14C182 14 318 58 500 58S818 14 1000 14V110H0Z'/%3E%3Cpath fill='%232f7fb5' d='M0 20C182 20 318 64 500 64S818 20 1000 20V110H0Z'/%3E%3C/svg%3E");animation-duration:36s,7s}
+.sea i:nth-child(3){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 110' preserveAspectRatio='none'%3E%3Cpath fill='%23F46801' d='M0 50C182 50 318 88 500 88S818 50 1000 50V110H0Z'/%3E%3Cpath fill='%23fff' d='M0 57C182 57 318 95 500 95S818 57 1000 57V110H0Z'/%3E%3C/svg%3E");background-position-x:calc(var(--p)*.08);animation-duration:48s,8s}
+.sea.dark i:nth-child(3){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 110' preserveAspectRatio='none'%3E%3Cpath fill='%23F46801' d='M0 50C182 50 318 88 500 88S818 50 1000 50V110H0Z'/%3E%3Cpath fill='%230b2a4c' d='M0 57C182 57 318 95 500 95S818 57 1000 57V110H0Z'/%3E%3C/svg%3E")}
+@keyframes drift{to{transform:translateX(calc(var(--p)*-1))}}
+@keyframes swell{from{translate:0 0}to{translate:0 9px}}
+
+/* Foot of every page */
+.foot{background:var(--night);color:#fff;padding:26px 20px 44px;text-align:center}
+.foot img{display:block;width:min(270px,70vw);height:auto;margin:0 auto 18px}
+.foot nav{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;margin-top:10px}
+.foot a{color:#fff;padding:10px 0;font-weight:600}
+
+/* Phones: everything a size smaller. Boxes people type in stay at 16px, or iPhones zoom in. */
+@media(max-width:600px){
+body{font-size:15px;line-height:1.5}
+button,.btn{min-height:44px;padding:8px 16px;border-radius:10px}
+input,textarea{font-size:16px}
+.top{padding:14px 16px 8px;gap:4px 18px;justify-content:center}.top img{width:176px}.top nav{gap:0 18px;justify-content:center}.top nav a{padding:9px 0 5px;font-size:14.5px}
+.sea{height:84px;--p:max(150vw,640px)}
+.foot{padding:18px 16px 32px;font-size:14px}.foot img{width:176px;margin-bottom:12px}
+}
+
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
