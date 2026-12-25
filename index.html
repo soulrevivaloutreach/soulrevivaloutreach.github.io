@@ -8,8 +8,10 @@
 <meta property="og:title" content="Soul Revival Outreach">
 <meta property="og:description" content="Raising leaders, bringing souls into intimacy with Christ.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/font.css">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="prefetch" href="cards/"><link rel="prefetch" href="frames/">
+<script src="assets/site.js" defer></script>
 </head>
 <body>
 
@@ -21,9 +23,8 @@
 .hero .say p{font-size:clamp(17px,2.2vw,21px);max-width:34em;margin:20px auto 26px}
 .go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 .sun{position:absolute;left:50%;bottom:calc(var(--s)*.62);width:clamp(620px,62vw,900px);max-width:none;transform:translateX(-50%);overflow:visible;z-index:0}
-.rays{transform-origin:500px 330px;animation:turn 160s linear infinite}
-.disc{animation:rise 9s ease-in-out infinite alternate}
-@keyframes turn{to{transform:rotate(360deg)}}@keyframes rise{to{transform:translateY(-12px)}}
+.disc{animation:rise 9s ease-in-out infinite alternate;will-change:transform}
+@keyframes rise{to{transform:translateX(-50%) translateY(-12px)}}
 .hero .sea{margin-top:auto;z-index:1;height:var(--s)}
 </style>
 <div class="hero pat">
@@ -32,7 +33,7 @@
 <div class="say"><h1>Raising leaders, bringing souls into intimacy with Christ</h1>
 <p>2027 is our year with the God of Possibilities, who makes a way in the sea.</p>
 <div class="go"><a class="btn" href="cards/">Send a surprise card</a><a class="btn b3" href="frames/">Make your photo</a></div></div>
-<svg class="sun" viewBox="0 0 1000 420" aria-hidden="true"><g class="rays" id="rays" fill="#F7B15C" fill-opacity=".1"></g><g class="disc"><circle cx="500" cy="330" r="190" fill="#a85a2c" fill-opacity=".55"/><circle cx="500" cy="330" r="146" fill="#F46801"/><circle cx="500" cy="330" r="102" fill="#F7B15C"/><circle cx="500" cy="330" r="62" fill="#FFE9BF"/></g></svg>
+<svg class="sun" viewBox="0 0 1000 420" aria-hidden="true"><g id="rays" fill="#F7B15C" fill-opacity=".1"></g></svg><svg class="sun disc" viewBox="0 0 1000 420" aria-hidden="true"><circle cx="500" cy="330" r="190" fill="#a85a2c" fill-opacity=".55"/><circle cx="500" cy="330" r="146" fill="#F46801"/><circle cx="500" cy="330" r="102" fill="#F7B15C"/><circle cx="500" cy="330" r="62" fill="#FFE9BF"/></svg>
 <div class="sea" aria-hidden="true"><i></i><i></i><i></i></div>
 </div>
 
