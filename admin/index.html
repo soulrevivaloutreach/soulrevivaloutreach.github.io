@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SRO intentions admin</title>
+<link rel="icon" href="../assets/icon.svg?v=2" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/font.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<style>
+.bar{background:var(--night);color:#fff}.bar>div{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.bar img{display:block;width:180px;height:auto}.bar button{min-height:44px;background:#fff;font-size:15px;padding:6px 16px}
+main{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
+h1{font-size:clamp(28px,5vw,44px)}
+#gate{max-width:440px;margin:8vh auto;text-align:center}#gate p{margin:12px 0 24px}#gate .bad{color:#a33200;font-weight:600;margin:18px 0 0}
+#demo{background:#fff1e7;border-radius:12px;padding:12px 16px;margin-bottom:22px}
+.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:22px 0 18px}
+.tools label b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
+.tools select,.tools input{font-family:inherit;color:inherit;min-height:46px;padding:8px 12px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font-size:16px;width:100%}
+.tools label:last-child{flex:1 1 200px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;border-top:2px solid var(--pale);border-bottom:2px solid var(--pale)}
+.acts button{min-height:44px;font-size:16px;padding:8px 16px}.pale{background:var(--pale)}.red{background:#a33200;color:#fff}
+#count{font-weight:700;margin-right:auto}
+#list{list-style:none;margin:0;padding:0}
+#list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:18px 0;border-bottom:1px solid #c9d9e6}
+#list h2{font-size:20px}#list .k{font-size:15px;color:var(--soft)}#list .m{white-space:pre-line;overflow-wrap:anywhere;max-width:68ch;margin-top:4px}
+#list .side{display:flex;gap:8px;align-items:start;grid-row:1/4;grid-column:2}#list button{min-height:44px;font-size:15px;padding:6px 14px}
+#none{padding:44px 0;text-align:center;color:var(--soft)}
+#say{font-weight:600;margin-top:12px}#say:empty{display:none}
+dialog{border:0;border-radius:18px;padding:26px;max-width:420px;color:var(--ink)}dialog::backdrop{background:#0b2a4ca8}dialog h2{font-size:24px;margin-bottom:10px}dialog div{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+#sheet{display:none}
+@media(max-width:600px){main{padding:20px 16px 48px}.bar>div{padding:10px 16px}.bar img{width:150px}.tools{gap:10px;margin:16px 0 14px}.tools label{flex:1 1 40%}.acts{gap:8px}#count{flex-basis:100%}.acts button{font-size:14.5px;padding:8px 12px}#list li{grid-template-columns:minmax(0,1fr);padding:14px 0}#list .side{grid-row:auto;grid-column:1;margin-top:8px}}
+@media print{
+@page{size:A4;margin:16mm}
+body{font-size:12pt;color:#000}.bar,main,dialog{display:none!important}
+#sheet{display:block}#sheet .h{display:flex;justify-content:space-between;align-items:center;border-bottom:2pt solid #000;padding-bottom:4mm;margin-bottom:6mm}
+#sheet img{width:52mm;height:auto;filter:brightness(0)}#sheet .h div{text-align:right}#sheet h1{font-size:20pt}#sheet h2{font-size:15pt;margin:6mm 0 3mm;break-after:avoid}
+#sheet article{break-inside:avoid;margin-bottom:4.5mm}#sheet article p{white-space:pre-line;overflow-wrap:anywhere}
+}
+</style>
+<div class="bar"><div><img src="../assets/logo-map-white.svg" alt="Soul Revival Outreach" width="648" height="185"><button id="out" type="button" hidden>Sign out</button></div></div>
+<main>
+<section id="gate"><h1>Intentions</h1><p>Leaders, sign in with your approved Gmail to see the intentions people have sent.</p><button id="in" type="button" disabled>Sign in with Google</button><p class="bad" id="bad" role="alert" hidden></p></section>
+<section id="desk" hidden>
+<p id="demo" hidden>This is a preview with made up names, so you can try every button. The real page will ask for your Gmail first.</p>
+<h1>Intentions</h1>
+<div class="tools">
+<label><b>Show</b><select id="kind"><option value="">Everything</option><option value="prayer">Prayer requests</option><option value="august">August Camp</option><option value="december">December Camp</option></select></label>
+<label><b>Status</b><select id="state"><option value="new">Not yet prayed</option><option value="done">Prayed for</option><option value="">All</option></select></label>
+<label><b>Search</b><input id="find" type="search" placeholder="A name or a word"></label>
+</div>
+<div class="acts"><span id="count"></span><button type="button" id="print">Print</button><button type="button" id="csv" class="btn b2">Export for Excel</button><button type="button" id="copy" class="pale">Copy</button><button type="button" id="all" class="pale"></button><button type="button" id="fresh" class="pale">Refresh</button></div>
+<p id="say" role="status"></p>
+<ul id="list"></ul><p id="none" hidden></p>
+</section>
+</main>
+<dialog id="ask"><h2 id="askh"></h2><p id="askp"></p><div><button type="button" class="red" id="yes"></button><button type="button" class="pale" id="no">Cancel</button></div></dialog>
+<div id="sheet"></div>
+<!-- key.js holds one line, the Firebase web key of the group: window.SRO_KEY = '...' -->
+<script src="../assets/key.js" onerror="window.SRO_KEY=''"></script>
+<script type="module">
+// The page itself holds no intentions. They come from Firestore only after a leader named in the Firestore rules signs in.
+const $=i=>document.getElementById(i),LIVE=location.hostname.endsWith('github.io');
+const ROOT='https://firestore.googleapis.com/v1/projects/soul-revival-outreach/databases/(default)/documents/intentions';
+const kinds={prayer:'Prayer request',august:'August Camp',december:'December Camp'},heads={prayer:'Prayer requests',august:'August Camp intentions',december:'December Camp intentions'};
+const day=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+let rows=[],user=null,auth,fb;
+const say=t=>{$('say').textContent=t};
+const bad=t=>{$('bad').textContent=t;$('bad').hidden=!t};
+
+const call=async(path,o={})=>{const q=await fetch(ROOT+path,{...o,headers:{Authorization:'Bearer '+await user.getIdToken(),'Content-Type':'application/json'}});if(!q.ok)throw Object.assign(new Error(q.status),{code:q.status});return q.json()};
+const store=LIVE?{
+ async load(){const all=[];let t='';do{const j=await call('?pageSize=300'+(t&&'&pageToken='+encodeURIComponent(t)));for(const d of j.documents||[]){const f=d.fields||{},g=k=>f[k]?.stringValue||'';all.push({id:d.name.split('/').pop(),kind:g('kind'),name:g('name'),msg:g('msg'),done:f.done?.booleanValue===true,at:new Date(d.createTime)})}t=j.nextPageToken||''}while(t);return all},
+ mark:(r,v)=>call('/'+r.id+'?updateMask.fieldPaths=done',{method:'PATCH',body:JSON.stringify({fields:{done:{booleanValue:v}}})}),
+ drop:r=>call('/'+r.id,{method:'DELETE'})
+}:{
+ async load(){return rows.length?rows:[['prayer','Adaeze Okafor','For my mother, that God will strengthen her and keep her in good health.',0],['prayer','Emeka Johnson','Thanksgiving for my new job. I waited two years and God answered.',1],['august','Chioma Eze','That this camp will bring my brother back to the Church.\nFor peace in our family.',1],['december','Tobi Adeyemi','For a closer walk with God and the grace to pray every day.',2],['prayer','Ngozi Peters','For all students writing exams, that they will remember what they have learnt.',3],['august','David Musa','For journey mercies for everyone travelling to camp.',9,1]].map(([kind,name,msg,ago,done],i)=>({id:'s'+i,kind,name,msg,done:!!done,at:new Date(Date.now()-ago*864e5)}))},
+ async mark(){},async drop(){}
+};
+
+const shown=()=>{const k=$('kind').value,s=$('state').value,q=$('find').value.trim().toLowerCase();return rows.filter(r=>(!k||r.kind==k)&&(!s||r.done==(s=='done'))&&(!q||(r.name+' '+r.msg).toLowerCase().includes(q))).sort((a,b)=>b.at-a.at)};
+const el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+const button=(c,s,f)=>{const b=el('button',c,s);b.type='button';b.onclick=f;return b};
+const draw=()=>{const a=shown(),done=$('state').value=='done';
+ $('count').textContent=a.length==1?'1 intention':a.length+' intentions';
+ for(const i of ['print','csv','copy','all'])$(i).disabled=!a.length,$(i).style.opacity=a.length?1:.45;
+ $('all').textContent=done?'Delete these':'Mark these as prayed for';$('all').hidden=!$('state').value;$('all').className=done?'red':'pale';
+ $('list').replaceChildren(...a.map(r=>{const l=el('li'),s=el('div','side');
+  s.append(button('pale',r.done?'Put back':'Prayed for',()=>change([r],!r.done)),button('pale','Delete',()=>remove([r])));
+  l.append(el('h2','',r.name),el('p','k',(kinds[r.kind]||r.kind)+', '+day(r.at)),el('p','m',r.msg),s);return l}));
+ $('none').hidden=!!a.length;$('none').textContent=rows.length?'Nothing matches what you chose above.':'No intentions yet. Share the form with the group and they will show here.'};
+const load=async()=>{say('Loading');try{rows=await store.load();say('')}catch(e){if(e.code==403||e.code==401){close();bad('This Gmail is not allowed to see the intentions. Sign in with an approved Gmail.');return}say('They did not load. Check your internet and press Refresh.')}draw()};
+
+// Works through the list a few at a time and keeps what succeeded
+const each=async(a,f)=>{let ok=0;const q=[...a];await Promise.all([1,2,3,4].map(async()=>{for(let r;r=q.shift();)try{await f(r);ok++}catch{}}));return ok};
+const change=async(a,v)=>{say('Saving');const ok=await each(a,async r=>{await store.mark(r,v);r.done=v});draw();say(ok<a.length?(a.length-ok)+' did not save. Please try again.':v?(ok==1?a[0].name+' is now under Prayed for.':ok+' are now under Prayed for.'):'Put back.')};
+const sure=(h,p,y)=>new Promise(r=>{$('askh').textContent=h;$('askp').textContent=p;$('yes').textContent=y;let v=false;$('yes').onclick=()=>{v=true;$('ask').close()};$('no').onclick=()=>$('ask').close();$('ask').onclose=()=>r(v);$('ask').showModal();$('no').focus()});
+const remove=async a=>{if(!await sure(a.length==1?'Delete this intention?':'Delete '+a.length+' intentions?',(a.length==1?'The intention from '+a[0].name:'They')+' will be removed for good. You cannot bring '+(a.length==1?'it':'them')+' back.','Delete'))return;
+ say('Deleting');const gone=new Set(),ok=await each(a,async r=>{await store.drop(r);gone.add(r)});rows=rows.filter(r=>!gone.has(r));draw();say(ok<a.length?(a.length-ok)+' did not delete. Please try again.':'Deleted.')};
+$('all').onclick=async()=>{const a=shown();if($('state').value=='done')remove(a);else if(await sure('Mark '+(a.length==1?'1 intention':a.length+' intentions')+' as prayed for?','They will move to Prayed for. Nothing is deleted.','Mark them'))change(a,true)};
+for(const i of ['kind','state','find'])$(i).addEventListener('input',()=>{say('');draw()});
+$('fresh').onclick=load;
+
+const groups=a=>Object.keys(kinds).map(k=>[k,a.filter(r=>r.kind==k).reverse()]).filter(g=>g[1].length);
+$('copy').onclick=async()=>{const t=groups(shown()).map(([k,a])=>heads[k]+'\n\n'+a.map((r,i)=>i+1+'. '+r.name+'\n'+r.msg).join('\n\n')).join('\n\n\n');try{await navigator.clipboard.writeText(t);say('Copied. You can paste it anywhere.')}catch{say('Copying is blocked here. Use Export or Print.')}};
+$('csv').onclick=()=>{const c=v=>'"'+(/^\s*[=+\-@]/.test(v)?"'":'')+v.replace(/"/g,'""')+'"';
+ const t='\ufeff'+[['Date','For','Name','Intention','Status'],...shown().map(r=>[day(r.at),kinds[r.kind]||r.kind,r.name,r.msg,r.done?'Prayed for':'Not yet prayed'])].map(r=>r.map(c).join(',')).join('\r\n');
+ const u=URL.createObjectURL(new Blob([t],{type:'text/csv;charset=utf-8'})),l=el('a');l.href=u;l.download='SRO-intentions-'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('Exported. Open the file with Excel or Google Sheets.')};
+const sheet=()=>{const s=$('sheet'),h=el('div','h'),i=el('img'),d=el('div'),a=groups(shown());i.src='../assets/logo-map-white.svg';i.alt='';d.append(el('h1','','Intentions'),el('p','',day(new Date())));h.append(i,d);
+ s.replaceChildren(h,...a.flatMap(([k,x])=>[el('h2','',heads[k]),...x.map((r,n)=>{const b=el('article');b.append(el('b','',n+1+'. '+r.name),el('p','',r.msg));return b})]))};
+addEventListener('beforeprint',sheet);addEventListener('afterprint',()=>$('sheet').replaceChildren());
+$('print').onclick=async()=>{sheet();try{await $('sheet').querySelector('img').decode()}catch{}print()};
+
+const open=()=>{$('gate').hidden=true;$('desk').hidden=false;$('out').hidden=!LIVE;load()};
+const close=()=>{rows=[];$('list').replaceChildren();$('desk').hidden=$('out').hidden=true;$('gate').hidden=false};
+if(!LIVE){$('demo').hidden=false;open()}
+else if(!window.SRO_KEY)bad('Sign in is not set up yet. The key file is missing.');
+else try{
+ const V='https://www.gstatic.com/firebasejs/11.10.0/';
+ const [{initializeApp},m]=await Promise.all([import(V+'firebase-app.js'),import(V+'firebase-auth.js')]);fb=m;
+ auth=fb.getAuth(initializeApp({apiKey:window.SRO_KEY,authDomain:'soul-revival-outreach.firebaseapp.com',projectId:'soul-revival-outreach'}));
+ $('in').disabled=false;
+ fb.onAuthStateChanged(auth,u=>{user=u;if(u){bad('');open()}else close()});
+ $('in').onclick=async()=>{bad('');const g=new fb.GoogleAuthProvider();g.setCustomParameters({prompt:'select_account'});try{await fb.signInWithPopup(auth,g)}catch(e){if(!/closed-by-user|cancelled/.test(e.code))bad(e.code=='auth/popup-blocked'?'Your browser blocked the sign in window. Allow pop ups and try again.':'Sign in did not work ('+(e.code||'no connection')+'). Please try again.')}};
+ $('out').onclick=()=>fb.signOut(auth);
+}catch{bad('Sign in did not load. Check your internet and open this page again.')}
+</script>
+</body>
+</html>
