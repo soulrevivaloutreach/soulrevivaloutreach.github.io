@@ -7,9 +7,10 @@
 <meta name="claude:search" content="A greeting card maker for Soul Revival Outreach. Pick a Christmas, New Year, thank you, birthday or encouragement card, write a message and get a link to send. Opening the link shows an envelope that opens with the card inside. Blue and orange e-card, surprise card or virtual card page.">
 <meta property="og:title" content="You have a card from someone special">
 <meta property="og:description" content="Tap to open your envelope. Sent through Soul Revival Outreach.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/font.css">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
 </head>
 <body>
 
@@ -100,7 +101,7 @@ h2{font-size:26px;margin-bottom:14px}
 #open .acts{justify-content:center;margin-top:24px}
 #open .small{color:#fff}
 #snd{position:absolute;top:14px;right:14px;min-height:44px;padding:6px 16px;font-size:15px;background:#fff;z-index:5}
-.bit{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards;pointer-events:none}
+.bit{position:absolute;top:-24px;width:10px;height:16px;border-radius:3px;animation:fall linear forwards;will-change:transform;pointer-events:none}
 @keyframes fall{to{transform:translate(var(--x),110vh) rotate(var(--r))}}
 @media (prefers-reduced-motion:reduce){.bit{display:none}}
 @media(max-width:600px){#open{padding:58px 14px 12px}#open h1{font-size:27px}.env{width:min(270px,74vw);margin:86px auto 10px}#open .acts{margin-top:10px}#open .small{font-size:12px;margin-top:6px}#snd{top:8px;right:12px;min-height:40px;font-size:14px}}
@@ -161,7 +162,7 @@ const first=d.getMonth()==11&&d.getDate()<27?'c':(d.getMonth()==11||d.getMonth()
 $('pick').insertAdjacentHTML('beforeend',Object.keys(cards).map(k=>`<label><input type="radio" name="k" id="k-${k}" value="${k}"${k==first?' checked':''}>${art(k)}${cards[k].name}</label>`).join(''));
 const kind=()=>document.querySelector('[name=k]:checked').value;
 const read=()=>[kind(),$('to').value.trim(),$('msg').value.trim(),$('from').value.trim(),YEAR];
-const draw=()=>{const a=read();if(!a[1])a[1]='friend';if(!a[2])a[2]='Your message will show here.';$('prev').replaceChildren(build(a));$('count').textContent=500-$('msg').value.length+' letters left'};
+const draw=()=>{const a=read();if(!a[1])a[1]='friend';if(!a[2])a[2]='Your message will show here.';const c=build(a),o=$('prev').firstElementChild;if(o&&o.dataset.k==a[0])o.lastElementChild.replaceWith(c.lastElementChild);else{c.dataset.k=a[0];$('prev').replaceChildren(c)}$('count').textContent=500-$('msg').value.length+' letters left'};
 $('form').addEventListener('input',()=>{draw();$('done').hidden=true;$('err').hidden=true});
 $('idea').onclick=()=>{const ids=Object.values(cards).map(c=>c.idea),m=$('msg');
  if(m.value.trim()&&!ids.includes(m.value)){$('err').textContent='You have already written a message. Clear it first if you want an idea.';$('err').hidden=false;return}
@@ -224,7 +225,7 @@ let timer;
 const receive=a=>{clearTimeout(timer);hush();opened=a;$('make').hidden=true;$('open').hidden=false;$('shut').hidden=false;$('full').hidden=true;$('env').classList.remove('go');$('env').disabled=false;
  document.querySelectorAll('.bit').forEach(b=>b.remove());$('hi').textContent=(a[1]||'Hello')+', you have a card';$('tip').textContent='Turn up your sound, then tap the envelope.';$('env').hidden=$('snd').hidden=false;$('retry').hidden=true;$('slip').innerHTML=art(a[0],a[4]);scrollTo(0,0);
  $('env').onclick=()=>{$('env').disabled=true;$('env').classList.add('go');play(a[0]);timer=setTimeout(()=>{$('shut').hidden=true;$('show').replaceChildren(build(a));$('full').hidden=false;snug();$('show').focus({preventScroll:true});scrollTo(0,0);
-  const c=cards[a[0]].bits;for(let i=0;i<46;i++){const b=el('i','bit','');b.style.cssText=`left:${Math.random()*100}%;background:${c[i%c.length]};--x:${Math.random()*120-60}px;--r:${Math.random()*900-450}deg;animation-duration:${2.6+Math.random()*2.6}s;animation-delay:${Math.random()*1.2}s`;b.onanimationend=()=>b.remove();$('open').append(b)}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1500)}};
+  const c=cards[a[0]].bits;for(let i=0;i<28;i++){const b=el('i','bit','');b.style.cssText=`left:${Math.random()*100}%;background:${c[i%c.length]};--x:${Math.random()*120-60}px;--r:${Math.random()*900-450}deg;animation-duration:${2.6+Math.random()*2.6}s;animation-delay:${Math.random()*1.2}s`;b.onanimationend=()=>b.remove();$('open').append(b)}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1500)}};
 const home=()=>{clearTimeout(timer);hush();$('open').hidden=true;$('make').hidden=false;scrollTo(0,0)};
 $('try').onclick=()=>receive(read());
 $('again').onclick=()=>{if(location.hash)history.replaceState(null,'',location.pathname);home()};
