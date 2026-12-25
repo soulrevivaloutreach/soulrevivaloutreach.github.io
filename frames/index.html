@@ -8,8 +8,9 @@
 <meta property="og:title" content="Make your Soul Revival photo">
 <meta property="og:description" content="Add your picture, choose a frame and save it for your profile or status.">
 <link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/font.css">
 <link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
 </head>
 <body>
 <style>
@@ -72,7 +73,7 @@ const fit=(x,t,w,s,max)=>{do{x.font=`${w} ${s}px ${F}`;s-=2}while(x.measureText(
 const wave=(x,y,amp,col,H)=>{x.fillStyle=col;x.beginPath();x.moveTo(0,y);x.bezierCurveTo(196,y,344,y+amp,540,y+amp);x.bezierCurveTo(736,y+amp,884,y,1080,y);x.lineTo(1080,H);x.lineTo(0,H);x.fill()};
 const person=(x,[a,b,w,h])=>{x.fillStyle='#cfe5f2';x.fillRect(a,b,w,h);const c=a+w/2,s=Math.min(w,h)/900,m=b+h*.44;x.fillStyle='#9fc3dc';x.beginPath();x.arc(c,m-60*s,135*s,0,7);x.fill();x.beginPath();x.ellipse(c,m+420*s,290*s,300*s,0,0,7);x.fill()};
 const arcText=(x,t,cx,cy,r,s)=>{x.font=`700 ${s}px ${F}`;x.textAlign='center';x.textBaseline='middle';const ws=[...t].map((_,i)=>x.measureText(t.slice(0,i+1)).width),all=ws.at(-1);[...t].forEach((c,i)=>{const mid=(ws[i]+(ws[i-1]||0))/2-all/2,a=Math.PI/2-mid/r;x.save();x.translate(cx+r*Math.cos(a),cy+r*Math.sin(a));x.rotate(a-Math.PI/2);x.fillText(c,0,0);x.restore()});x.textBaseline='alphabetic'};
-const draw=(c,f,pic)=>{const [W,H]=size(f),x=c.getContext('2d');if(c.width!=W)c.width=W;if(c.height!=H)c.height=H;x.clearRect(0,0,W,H);const h=hole(f);
+const draw=(c,f,pic,k=1)=>{const [W,H]=size(f),x=c.getContext('2d');if(c.width!=W*k)c.width=W*k;if(c.height!=H*k)c.height=H*k;x.setTransform(k,0,0,k,0,0);x.clearRect(0,0,W,H);const h=hole(f);
  const inside=()=>{if(!pic){person(x,h);return}const k=Math.max(h[2]/pic.width,h[3]/pic.height)*zoom;x.fillStyle='#fff';x.fillRect(...h);x.drawImage(pic,h[0]+h[2]/2-pic.width*k/2+ox,h[1]+h[3]/2-pic.height*k/2+oy,pic.width*k,pic.height*k)};
  const nm=$('name').value.trim();
  if(f.kind=='ring'){x.fillStyle='#134877';x.fillRect(0,0,W,H);x.save();x.beginPath();x.arc(540,540,410,0,7);x.clip();inside();x.restore();
@@ -85,14 +86,14 @@ const draw=(c,f,pic)=>{const [W,H]=size(f),x=c.getContext('2d');if(c.width!=W)c.
   x.textAlign='center';x.fillStyle='#fff';fit(x,nm?nm+' will be at the':f.small,500,42,900);x.fillText(nm?nm+' will be at the':f.small,540,1166);fit(x,f.big,700,122,960);x.fillText(f.big,540,1276);
   if(logo){x.fillStyle=f.col;x.beginPath();x.roundRect(40,40,370,124,18);x.fill();x.drawImage(logo,62,57,326,93)}
   x.fillStyle='#fff';x.font=`500 26px ${F}`;x.fillText('@soulrevivaloutreach',540,1324)}};
-const render=()=>draw(cv,now,photo);
+let due=0;const render=()=>{due||=requestAnimationFrame(()=>{due=0;draw(cv,now,photo)})};
 $('pick').insertAdjacentHTML('beforeend',frames.map((f,i)=>`<label><input type="radio" name="f" value="${i}"${i?'':' checked'}><canvas></canvas>${f.label}</label>`).join(''));
-const thumbs=()=>document.querySelectorAll('#pick canvas').forEach((c,i)=>draw(c,frames[i],null));
+const thumbs=()=>document.querySelectorAll('#pick canvas').forEach((c,i)=>draw(c,frames[i],null,.25));
 $('pick').onchange=e=>{now=frames[e.target.value];ox=oy=0;hold();render()};
 const say=t=>{$('msg').textContent=t;$('msg').hidden=!t};
 const hold=()=>{if(!photo)return;const h=hole(now),k=Math.max(h[2]/photo.width,h[3]/photo.height)*zoom,mx=(photo.width*k-h[2])/2,my=(photo.height*k-h[3])/2;ox=Math.max(-mx,Math.min(mx,ox));oy=Math.max(-my,Math.min(my,oy))};
 const use=async file=>{if(!file)return;say('Opening your picture');const u=URL.createObjectURL(file),i=await load(u);URL.revokeObjectURL(u);if(!i||!i.naturalWidth){say('This picture could not be opened. Please choose a JPG or PNG, or take a screenshot of it and use that.');return}
- const k=Math.min(1,2200/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
+ const k=Math.min(1,1800/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
  photo=c;zoom=1;ox=oy=0;$('zoom').value=1;cv.classList.remove('empty');$('zoomer').hidden=$('turn').hidden=$('out').hidden=false;$('add').textContent='Change picture';$('add').classList.add('pale');say('Drag the picture to move it.');render()};
 $('add').onclick=()=>$('file').click();$('file').onchange=e=>{use(e.target.files[0]);e.target.value=''};
 cv.onclick=()=>{if(!photo)$('file').click()};
@@ -106,7 +107,7 @@ cv.onpointerdown=e=>{if(!photo)return;cv.setPointerCapture(e.pointerId);pts.set(
 cv.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;const k=cv.width/cv.clientWidth/pts.size;ox+=(e.clientX-p[0])*k;oy+=(e.clientY-p[1])*k;pts.set(e.pointerId,[e.clientX,e.clientY]);
  if(pts.size==2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap){const z=Math.max(1,Math.min(4,zoom*d/gap));ox*=z/zoom;oy*=z/zoom;zoom=z;$('zoom').value=z}gap=d}hold();render()};
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
-const blob=()=>new Promise((r,n)=>cv.toBlob(b=>b?r(b):n(),'image/jpeg',.93)),file=async()=>new File([await blob()],'SRO-'+now.id+'.jpg',{type:'image/jpeg'});
+const blob=()=>new Promise((r,n)=>{draw(cv,now,photo);cv.toBlob(b=>b?r(b):n(),'image/jpeg',.93)}),file=async()=>new File([await blob()],'SRO-'+now.id+'.jpg',{type:'image/jpeg'});
 $('save').onclick=async()=>{try{const u=URL.createObjectURL(await blob()),a=document.createElement('a');a.href=u;a.download='SRO-'+now.id+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('Saved. Look in your downloads or gallery.')}catch{say('It could not be saved. Please take a screenshot.')}};
 try{if(navigator.canShare?.({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]}))$('share').hidden=false}catch{}
 $('share').onclick=async()=>{try{await navigator.share({files:[await file()],text:'#SoulRevivalOutreach'})}catch(e){if(e.name!='AbortError')say('Sharing did not work here. Please save the picture instead.')}};
