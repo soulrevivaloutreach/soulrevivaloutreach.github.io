@@ -7,84 +7,44 @@
 <meta name="description" content="Soul Revival Outreach exists for the spiritual uplifting of individuals, raising leaders and bringing men and women into a deeper intimacy with Christ.">
 <meta property="og:title" content="The vision of Soul Revival Outreach">
 <meta property="og:description" content="Evangelism, outreach and love.">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/font.css">
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/look.css">
+<script src="../assets/look.js" defer></script>
 </head>
-<body>
+<body class="pg">
 <style>
-.head{color:#fff;text-align:center}.head h1{font-size:clamp(36px,6.4vw,64px);max-width:15em;margin:0 auto;padding:20px 20px 0}
-.head p{max-width:32em;margin:16px auto 12px;padding:0 20px}
-.w{max-width:1080px;margin:0 auto;padding:0 20px}
-.mission{padding-top:26px;padding-bottom:clamp(44px,7vw,80px)}
-.mission p{font-size:clamp(24px,3.6vw,38px);line-height:1.25;font-weight:600;max-width:24em;text-wrap:balance}
-.mission span{color:#b54c00}
-.three{display:grid;gap:34px;padding-bottom:clamp(48px,8vw,92px)}
-.three svg{width:64px;height:64px;display:block;margin-bottom:12px;fill:none;stroke:var(--blue);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.three h2{font-size:30px;margin-bottom:8px}
-@media(min-width:760px){.three{grid-template-columns:repeat(3,minmax(0,1fr));gap:48px}}
-.goals{background:var(--pale);padding:clamp(44px,7vw,84px) 0}
-.goals h2,.fish h2,.give h2,.come h2{font-size:clamp(30px,4.6vw,48px)}
-.goals ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:26px 56px}
-@media(min-width:760px){.goals ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.goals b{display:block;font-size:22px;line-height:1.25;margin-bottom:4px}
-/* Fishers of men: the boat rides on the same moving waves as the rest of the site */
-.boat{position:relative;background:var(--pale);height:clamp(250px,34vw,400px);overflow:hidden}
-.boat .sea{position:absolute;left:0;right:0;bottom:0;height:clamp(110px,14vw,170px)}
-.boat>svg{position:absolute;left:50%;bottom:clamp(62px,8.4vw,104px);width:clamp(230px,30vw,370px);height:auto;margin-left:calc(clamp(230px,30vw,370px)/-2);animation:ride 7s ease-in-out infinite alternate;will-change:transform;transform-origin:50% 90%}
-@keyframes ride{from{transform:translateY(5px) rotate(-2.2deg)}to{transform:translateY(-5px) rotate(2.2deg)}}
-.fish{background:var(--night);color:#fff;padding:6px 0 clamp(52px,8vw,96px)}
-.fish .q{margin:12px 0 0;font-size:19px;max-width:36em}
-.fish dl{margin:30px 0 0;display:grid;gap:26px 40px}
-@media(min-width:760px){.fish dl{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.fish dt{font-size:22px;font-weight:700;color:#F7B15C;margin-bottom:4px}.fish dd{margin:0}
-.give{padding-top:clamp(48px,8vw,92px);padding-bottom:clamp(48px,8vw,92px)}
-.give>p{max-width:40em;margin:12px 0 26px}
-.give table{width:100%;border-collapse:collapse;text-align:left}
-.give th{font-size:clamp(24px,3.4vw,36px);width:34%;padding:16px 16px 16px 0;vertical-align:baseline;line-height:1.1}.give td{padding:16px 0;vertical-align:baseline}
-.give td a{color:var(--blue);font-weight:600}.give tr+tr{border-top:2px solid var(--pale)}
-.come{background:var(--orange);color:var(--night);text-align:center;padding:clamp(48px,8vw,90px) 20px}
-.come p{max-width:36em;margin:14px auto 26px}.come div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-@media(max-width:600px){
-.head h1{font-size:28px;padding-top:12px}.head p{margin:10px auto 4px}
-.mission{padding-top:10px;padding-bottom:36px}.mission p{font-size:22px}
-.three{gap:24px;padding-bottom:40px}.three div{display:grid;grid-template-columns:46px minmax(0,1fr);gap:0 16px}.three svg{width:46px;height:46px;grid-row:1/3}.three h2{font-size:21px;margin-bottom:2px}
-.goals{padding:36px 0 30px}.goals h2,.fish h2,.give h2,.come h2{font-size:26px}.goals ul{gap:18px;margin-top:18px}.goals b,.fish dt{font-size:18px}
-.fish{padding-bottom:42px}.fish .q{font-size:15.5px}.fish dl{gap:16px;margin-top:20px}
-.give{padding-top:40px;padding-bottom:36px}.give>p{margin:8px 0 14px}.give th{font-size:20px;width:31%;padding:12px 12px 12px 0}.give td{padding:12px 0}
-.come{padding:40px 18px}.come p{margin:10px auto 18px}}
+main{display:grid;gap:clamp(40px,6vw,72px);padding-top:6px}
+.top1 .ph{height:clamp(250px,33vw,430px);border-radius:34px 34px 0 0;--h:clamp(56px,9vw,112px)}
+h1{font-size:clamp(30px,4.6vw,58px);max-width:17em;margin-top:14px}.quote{margin-top:16px;font-size:19px;color:var(--soft);max-width:36em}
+.three{display:grid;gap:28px 48px}@media(min-width:820px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}.three h2{font-size:28px;margin-bottom:7px}.three p{color:var(--soft);font-size:18px}
+.goals{background:var(--pale);border-radius:34px;padding:clamp(28px,4.4vw,56px)}.goals h2,.fish h2,.offer h2{font-size:clamp(28px,3.6vw,44px)}
+.goals ul{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:24px 56px}@media(min-width:820px){.goals ul{grid-template-columns:repeat(2,minmax(0,1fr))}}.goals b{display:block;font-size:21px;line-height:1.25;margin-bottom:4px}
+.fish .ph{min-height:440px;--h:100px}.fish>div:last-child{align-self:center}.fish .q{margin-top:14px;font-size:18px;color:var(--soft)}
+.fish dl{margin:26px 0 0;display:grid;gap:20px 36px}@media(min-width:600px){.fish dl{grid-template-columns:repeat(2,minmax(0,1fr))}}.fish dt{font-size:21px;font-weight:700;margin-bottom:3px}.fish dd{margin:0;color:var(--soft)}
+.offer>p{max-width:40em;margin:12px 0 20px;font-size:18px;color:var(--soft)}.offer table{width:100%;border-collapse:collapse;text-align:left}.offer th{font-size:clamp(20px,2.6vw,30px);width:30%;padding:16px 16px 16px 0;vertical-align:baseline;line-height:1.1}.offer td{padding:16px 0;vertical-align:baseline;font-size:18px}.offer td a{color:var(--blue);font-weight:600}.offer tr+tr{border-top:1px solid #c9d9e6}
+@media(max-width:699px){main{padding-top:0}.top1{margin:0 -20px}.top1 .ph{border-radius:0;height:240px}.top1>div:last-child{padding:0 20px}h1{margin-top:6px}.quote{font-size:16px;margin-top:10px}.three{gap:18px}.three h2{font-size:21px;margin-bottom:3px}.three p,.offer td,.offer>p,.fish .q{font-size:16px}.goals{border-radius:26px}.goals ul{gap:18px;margin-top:18px}.goals b,.fish dt{font-size:18px}.fish .ph{min-height:240px;--h:50px}.fish dl{gap:16px;margin-top:18px}}
 </style>
-<header class="head pat">
-<div class="top"><a href="../"><img src="../assets/logo-map-white.svg" alt="Soul Revival Outreach home" width="648" height="185"></a>
-<nav aria-label="Main"><a href="./" aria-current="page">Vision</a><a href="../devotional/">Devotional</a><a href="../#share">Share</a><a href="../intentions/">Intentions</a><a href="../members/">Members</a></nav></div>
-<h1>When Christ is lifted up, He draws everyone to Himself</h1>
-<p>“And I, if I be lifted up from the earth, will draw all men unto me.” John 12:32</p>
-<div class="sea" aria-hidden="true"><i></i><i></i><i></i></div>
-</header>
-<main>
-<section class="w mission"><p>We exist for the <span>spiritual uplifting</span> of individuals, <span>raising leaders</span>, and bringing men and women into a <span>deeper intimacy with Christ</span>.</p></section>
-<section class="w three">
-<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 26H20L46 12V48L20 36H10ZM20 36 25 54H33L29 39"/><path stroke="#F46801" d="M54 22v16"/></svg><h2>Evangelism</h2><p>We share the love of Christ with people who are looking for hope and direction.</p></div>
-<div><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="20" cy="18" r="8"/><path d="M6 54V46a14 14 0 0 1 28 0V54"/><g stroke="#F46801"><circle cx="46" cy="24" r="7"/><path d="M42 40a12 12 0 0 1 16 11V54"/></g></svg><h2>Outreach</h2><p>We answer the needs around us and become a source of encouragement and support.</p></div>
-<div><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 56C4 38 6 12 22 12c6 0 9 4 10 8 1-4 4-8 10-8 16 0 18 26-10 44Z"/><path stroke="#F46801" d="M32 28V42M26 34H38"/></svg><h2>Love</h2><p>We let the character of Christ show in how we treat one another and how we serve.</p></div>
-</section>
-<section class="goals"><div class="w"><h2>What we are working towards</h2><ul>
+<header class="shell"><a class="logo" href="../"><img src="../assets/logo-blue.svg" alt="Soul Revival Outreach home" width="291" height="142"></a><nav aria-label="Main"><a href="../" class="first"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.500a.5.5 0 0 1-.5.5H15v-5.500H9V20H4.500a.5.5 0 0 1-.5-.5Z"/></svg></span>Home</a><a href="../devotional/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13.500c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500ZM12 6.500V20"/></svg></span>Devotional</a><a href="../intentions/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c2.300 2.400 3.200 4 3.200 5.500a3.200 3.200 0 0 1-6.400 0c0-1.500.9-3.100 3.200-5.500ZM12 11.200v2.300M8.500 13.500h7V21h-7Z"/></svg></span>Pray</a><a href="../share/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12.500V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6.500"/></svg></span>Share</a><a href="../vision/" class="big" aria-current="page"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></span>Who we are</a><a href="../members/" class="join"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 6.200a3 3 0 0 1 0 5.600M17.500 14.200A6 6 0 0 1 21 19"/></svg></span>Join</a></nav><a class="give" href="../give/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/></svg>Give</a></header>
+<main class="wrap">
+<section class="top1"><div class="ph"><img src="../assets/cross.jpg" alt="Friends making a cross with their hands against the sky" style="object-position:50% 30%" onerror="this.remove()"><div class="wv white" aria-hidden="true"><i></i><i></i><i></i></div></div><div><h1>Raising leaders, bringing souls into intimacy with Christ</h1><p class="quote">“And I, if I be lifted up from the earth, will draw all men unto me.” John 12:32</p></div></section>
+<section class="three"><div><h2>Evangelism</h2><p>We share the love of Christ with people who are looking for hope and direction.</p></div><div><h2>Outreach</h2><p>We answer the needs around us and become a source of encouragement and support.</p></div><div><h2>Love</h2><p>We let the character of Christ show in how we treat one another and how we serve.</p></div></section>
+<section class="goals"><div><h2>What we are working towards</h2><ul>
 <li><b>Spiritual growth</b>A personal relationship with God that goes beyond religious activities, built on prayer, scripture and fellowship.</li>
 <li><b>Raising leaders</b>People who lead by serving, with humility, responsibility, wisdom and love.</li>
 <li><b>Christian community</b>A family where you find love, acceptance, accountability and encouragement.</li>
 <li><b>Deeper intimacy with Christ</b>Seeking Him daily and letting our lives reflect what He teaches.</li>
 </ul></div></section>
-<div class="boat" aria-hidden="true"><svg viewBox="0 0 370 270"><path d="M182 20V196" stroke="#6a3a30" stroke-width="8" stroke-linecap="round"/><path fill="#fff" d="M172 30V172H62Q150 120 172 30Z"/><path fill="#F46801" d="M194 44V172H290Q214 132 194 44Z"/><path stroke="#134877" stroke-width="7" stroke-linecap="round" d="M133 118V152M119 131H147"/><path fill="#6a3a30" d="M30 192H340Q326 250 276 262H92Q44 250 30 192Z"/><path fill="#CD955F" d="M24 184H346L341 202H29Z"/></svg><div class="sea dark"><i></i><i></i><i></i></div></div>
-<section class="fish"><div class="w"><h2>We are fishers of men</h2><p class="q">“Follow me, and I will make you fishers of men.” Matthew 4:19. A fisherman does not sit in one place and wait for the fish to come. He goes out.</p>
+<section class="side fish"><div class="ph"><img src="../assets/cliff.jpg" alt="One friend helping another up a mountain at sunrise" style="object-position:50% 50%" onerror="this.remove()"><div class="wv" aria-hidden="true"><i></i><i></i><i></i></div></div><div><h2>We are fishers of men</h2><p class="q">“Follow me, and I will make you fishers of men.” Matthew 4:19. A fisherman does not sit in one place and wait for the fish to come. He goes out.</p>
 <dl><div><dt>We prepare</dt><dd>Prayer, scripture and good character come first. We let Christ change us before we speak to others.</dd></div>
 <div><dt>We go out</dt><dd>Our aim is to bring souls closer to Christ, never to be noticed ourselves.</dd></div>
 <div><dt>We understand</dt><dd>Everyone has a story and a struggle. We come with love and patience, not judgement.</dd></div>
 <div><dt>We keep going</dt><dd>Some days the net is empty. We stay faithful, because it is God who gives the increase.</dd></div></dl></div></section>
-<section class="w give"><h2>Everyone has something to give</h2><p>We are one body with many parts. The eye cannot say it does not need the hand. Whatever you bring, there is a place for it here.</p>
+<section class="offer"><h2>Everyone has something to give</h2><p>We are one body with many parts. The eye cannot say it does not need the hand. Whatever you bring, there is a place for it here.</p>
 <table><tr><th scope="row">Time</th><td>Being present and available for God’s work, in meetings, prayers and projects.</td></tr><tr><th scope="row">Treasure</th><td>Resources and support that carry the mission to more people. <a href="../give/">See what we need</a>.</td></tr><tr><th scope="row">Talent</th><td>The gifts God has given you, used to serve others.</td></tr></table></section>
-<section class="come"><h2>There is room for you</h2><p>Rich or poor, educated or not, near to God or far away, nobody is beyond His reach. Come and grow with us.</p><div><a class="btn b2" href="https://chat.whatsapp.com/CqRxQoHBaj9FOpSdefeyh7">Join us on WhatsApp</a><a class="btn b3" href="../intentions/">Send a prayer request</a></div></section>
+<section class="band new"><div><h2>There is a place for you here</h2><p>Join the media team, the teaching and evangelism team, or music and singing.</p></div><div class="acts"><a class="btn" href="../members/">Join a team</a><a class="btn b3" href="../give/">Support the work</a></div><div class="wv night" aria-hidden="true"><i></i><i></i><i></i></div></section>
 </main>
-<footer class="foot"><img src="../assets/logo-map-white.svg" alt="" width="648" height="185"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="../privacy/">Privacy</a><a href="../">Home</a><a href="../intentions/">Intentions</a><a href="../cards/">Cards</a><a href="../frames/">Photo frames</a><a href="../give/">Give</a><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a></nav></footer>
+<footer class="foot"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="../vision/">Who we are</a><a href="https://chat.whatsapp.com/CqRxQoHBaj9FOpSdefeyh7">WhatsApp</a><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a><a href="https://www.youtube.com/channel/UClNKVDB2SZu8RLSF257xCcw">YouTube</a><a href="https://t.me/soulrevivaloutreach">Telegram</a><a href="https://twitter.com/SROUTREACH">X</a><a href="../privacy/">Privacy</a></nav></footer>
 </body>
 </html>
