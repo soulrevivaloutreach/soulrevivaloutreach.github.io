@@ -21,7 +21,7 @@ button,.btn{display:inline-flex;align-items:center;justify-content:center;min-he
 
 /* The moving waves. Each layer is one wave repeated, and drifts by exactly one wave, so the loop never shows. */
 .sea{--p:max(100vw,900px);position:relative;height:clamp(96px,13vw,180px);margin-bottom:-1px;overflow:hidden;pointer-events:none}
-.sea i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--p)*2);background:repeat-x 0 0/var(--p) 100%;animation:drift 40s linear infinite,swell 7s ease-in-out infinite alternate;will-change:transform}
+.sea i{position:absolute;left:0;top:0;bottom:-3px;width:calc(var(--p)*2);background:repeat-x 0 0/var(--p) 100%;animation:drift 40s linear infinite,swell 7s ease-in-out infinite alternate;will-change:transform}
 .rest,.rest *{animation-play-state:paused!important}
 .sea i:nth-child(1){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 110' preserveAspectRatio='none'%3E%3Cpath fill='%231f6296' d='M0 4C182 4 318 44 500 44S818 4 1000 4V110H0Z'/%3E%3C/svg%3E");background-position-x:calc(var(--p)*.38);animation-duration:64s,9s;animation-direction:reverse,alternate}
 .sea i:nth-child(2){background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 110' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 14C182 14 318 58 500 58S818 14 1000 14V110H0Z'/%3E%3Cpath fill='%232f7fb5' d='M0 20C182 20 318 64 500 64S818 20 1000 20V110H0Z'/%3E%3C/svg%3E");animation-duration:36s,7s}
