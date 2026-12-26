@@ -105,9 +105,9 @@ cv.onpointermove=e=>{const p=pts.get(e.pointerId);if(!p)return;const k=cv.width/
  if(pts.size==2){const [a,b]=[...pts.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(gap){const z=Math.max(1,Math.min(4,zoom*d/gap));ox*=z/zoom;oy*=z/zoom;zoom=z;$('zoom').value=z}gap=d}hold();render()};
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);gap=0};
 const blob=()=>new Promise((r,n)=>{draw(cv,now,photo);cv.toBlob(b=>b?r(b):n(),'image/jpeg',.93)}),file=async()=>new File([await blob()],'SRO-'+now.id+'.jpg',{type:'image/jpeg'});
-$('save').onclick=async()=>{try{const u=URL.createObjectURL(await blob()),a=document.createElement('a');a.href=u;a.download='SRO-'+now.id+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('Saved. Look in your downloads or gallery.')}catch{say('It could not be saved. Please take a screenshot.')}};
+$('save').onclick=async()=>{try{const u=URL.createObjectURL(await blob()),a=document.createElement('a');a.href=u;a.download='SRO-'+now.id+'.jpg';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('Saved. Look in your downloads or gallery.');window.sroCount?.('frame')}catch{say('It could not be saved. Please take a screenshot.')}};
 try{if(navigator.canShare?.({files:[new File(['x'],'x.jpg',{type:'image/jpeg'})]}))$('share').hidden=false}catch{}
-$('share').onclick=async()=>{try{await navigator.share({files:[await file()],text:'#SoulRevivalOutreach'})}catch(e){if(e.name!='AbortError')say('Sharing did not work here. Please save the picture instead.')}};
+$('share').onclick=async()=>{try{await navigator.share({files:[await file()],text:'#SoulRevivalOutreach'});window.sroCount?.('frame')}catch(e){if(e.name!='AbortError')say('Sharing did not work here. Please save the picture instead.')}};
 const all=()=>{thumbs();render()};all();
 Promise.all([load('../assets/logo-map-white.svg'),load('../assets/logo-icon-white.svg'),...['400','500','700'].map(w=>document.fonts?.load(w+' 40px "Bricolage Grotesque"').catch(()=>{}))]).then(([a,b])=>{logo=a;badge=b;all()});
 // An example picture until the person adds their own
