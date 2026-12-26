@@ -70,7 +70,7 @@ const link = (u, t) => { const a = el('a', '', t); a.href = go(u); return a; };
 const row = (o, q) => {
   const r = el('div', 'r'), a = link(o.url, ''), t = el('div'); t.append(lit(el('b'), o.title, q), lit(el('small'), o.line, q)); a.append(svg(o.icon), t); r.append(a);
   if (Array.isArray(o.chips)) { const c = el('div', 'chips'); c.append(...o.chips.map(([n, u]) => link(u, n))); r.append(c); }
-  if (o.chips == 'bank') bank().then(b => { if (!b) return; const c = el('div', 'chips'), k = el('button', '', 'Copy account number'); k.type = 'button'; k.onclick = async () => { try { await navigator.clipboard.writeText(b.number); k.textContent = 'Copied: ' + b.name; } catch { k.textContent = b.number + ', ' + b.bank; } }; c.append(k); r.append(c); });
+  if (o.chips == 'bank') bank().then(b => { if (!b) return; const c = el('div', 'chips'), k = el('button', '', 'Copy account number'); k.type = 'button'; k.onclick = async () => { try { await navigator.clipboard.writeText(b.number); k.textContent = 'Copied: ' + b.name; window.sroCount?.('copied'); } catch { k.textContent = b.number + ', ' + b.bank; } }; c.append(k); r.append(c); });
   return r;
 };
 let bk; const bank = () => bk ||= db.get('site', 'bank').catch(() => null);
