@@ -12,9 +12,9 @@ const call = async (url, method = 'GET', body) => {
   if (!q.ok) throw Object.assign(new Error('Firestore ' + q.status), { code: q.status });
   return q.json();
 };
-const wrap = v => typeof v == 'boolean' ? { booleanValue: v } : { stringValue: String(v) };
+const wrap = v => typeof v == 'boolean' ? { booleanValue: v } : v instanceof Date ? { timestampValue: v.toISOString() } : { stringValue: String(v) };
 const pack = o => ({ fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, wrap(v)])) });
-const open = d => ({ ...Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, v.booleanValue ?? v.stringValue ?? ''])), id: d.name.split('/').pop(), at: new Date(d.createTime) });
+const open = d => ({ ...Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, v.booleanValue ?? v.stringValue ?? v.timestampValue ?? ''])), id: d.name.split('/').pop(), at: new Date(d.createTime) });
 
 const at = (coll, id) => `${DOCS}/${coll}/${encodeURIComponent(id)}`;
 
@@ -39,9 +39,12 @@ const live = {
 };
 export const db = LIVE ? live : (await import('./demo.js')).db;
 
-// Firestore answers these only for admins, so a refusal means the person is not one
-export const isAdmin = () => db.list('admins').then(() => true, () => false);
-export const isMainAdmin = () => db.get('owners', 'check').then(() => true, () => false);
+// What this person may do: 'main', 'admin', 'writer' or nothing. The Firestore rules enforce it.
+export const access = async email => {
+  if (await db.get('owners', 'check').then(() => true, () => false)) return 'main';
+  const a = await db.get('admins', email.toLowerCase()).catch(() => null);
+  return a ? a.role || 'admin' : '';
+};
 
 // Calls back with the signed in person, or null, each time that changes
 export const start = async change => {
