@@ -7,80 +7,92 @@
 <title>SRO admin</title>
 <link rel="icon" href="../assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/font.css">
-<link rel="stylesheet" href="../assets/look2.css">
+<link rel="stylesheet" href="../assets/look4.css">
+<script src="../assets/look3.js" type="module"></script>
 </head>
 <body>
 <style>
-.bar{background:var(--night);color:#fff}.bar>div{max-width:1100px;margin:0 auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.bar span{display:flex;gap:18px;align-items:center}.bar a{color:#fff;font-weight:600}
-.bar img{display:block;width:180px;height:auto}.bar button{min-height:44px;background:#fff;font-size:15px;padding:6px 16px}
-main{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
-h1{font-size:clamp(28px,5vw,44px)}
-#gate{max-width:440px;margin:8vh auto;text-align:center}#gate p{margin:12px 0 24px}#gate .bad{color:#a33200;font-weight:600;margin:18px 0 0}
-#demo{background:#fff1e7;border-radius:12px;padding:12px 16px;margin-bottom:22px}
-.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin:22px 0 18px}
-.tools label b{display:block;font-size:15px;font-weight:600;margin-bottom:4px}
-.tools select,.tools input{font-family:inherit;color:inherit;min-height:46px;padding:8px 12px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font-size:16px;width:100%}
-.tools label:last-child{flex:1 1 200px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:14px 0;border-top:2px solid var(--pale);border-bottom:2px solid var(--pale)}
-.acts button{min-height:44px;font-size:16px;padding:8px 16px}.pale{background:var(--pale)}.red{background:#a33200;color:#fff}
-.count{font-weight:700;margin-right:auto}
-.rows{list-style:none;margin:0;padding:0}
-.rows li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:18px 0;border-bottom:1px solid #c9d9e6}
-.rows h2{font-size:20px}.rows .k{font-size:15px;color:var(--soft)}.rows .m{white-space:pre-line;overflow-wrap:anywhere;max-width:68ch;margin-top:4px}
-.rows .side{display:flex;gap:8px;align-items:start;grid-row:1/6;grid-column:2}.rows button{min-height:44px;font-size:15px;padding:6px 14px}
-.none{padding:44px 0;text-align:center;color:var(--soft)}
-#say{font-weight:600;margin-top:12px}#say:empty{display:none}
-.rows .n{background:#fff1e7;border-radius:8px;padding:8px 12px;margin-top:8px;white-space:pre-line;overflow-wrap:anywhere;justify-self:start}
-.rows .btn{min-height:44px;font-size:15px;padding:6px 14px;color:var(--ink)}
-.tabs{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}.tabs button{background:none;border-radius:0;padding:4px 0;min-height:48px;font-size:clamp(20px,3vw,28px);border-bottom:4px solid transparent}.tabs [aria-pressed=true]{border-color:var(--orange)}#fresh{margin-left:auto;font-size:16px;text-decoration:underline;text-underline-offset:4px}
-#p-giving form{max-width:680px;margin:26px 0 40px}#p-giving h2{font-size:24px}#p-giving .hint{margin:4px 0 16px}#p-giving label{display:block;margin-bottom:14px}#p-giving b{display:block;margin-bottom:4px}
-#p-giving label input,#p-giving label textarea,.gt,.need input:not([type]){width:100%;padding:10px 13px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font:inherit;color:inherit}#babroad{min-height:84px}
-#p-giving fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}.gt{font-weight:700!important;margin-bottom:8px}.need{display:flex;gap:10px;align-items:center;margin-bottom:8px}.need [type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--orange)}.need button,#p-giving fieldset>button{min-height:44px;font-size:15px;padding:6px 14px}.told{font-weight:600;margin-top:12px}
-.cal{margin-top:18px}.calh{display:flex;align-items:center;justify-content:space-between;gap:10px}.calh h2{font-size:24px}.calh button{min-height:44px;font-size:15px;padding:6px 14px}#dready{text-align:center;color:var(--soft);margin:4px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.grid i{font-style:normal;font-size:14px;text-align:center;color:var(--soft)}
-.grid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;min-height:78px;padding:8px;border-radius:10px;background:#fff;border:2px solid #c9d9e6;text-align:left;font-weight:400;overflow:hidden}.grid button span{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.grid .full{background:#fff1e7;border-color:#F7B15C}.grid .now b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--orange)}.grid .on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
-#dform{max-width:720px;margin-top:34px;scroll-margin-top:16px}#dform h2{font-size:26px}#dform .hint{margin:4px 0 18px}#dform label,.edit,.picbox{display:block;margin-bottom:18px}#dform b{display:block;margin-bottom:4px}
-#dform label input,select#ar{width:100%;padding:11px 14px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font:inherit;color:inherit}#dverse{min-height:84px}
-.row{display:flex;flex-wrap:wrap;gap:10px}.picbox img{display:block;max-width:100%;max-height:300px;border-radius:12px;margin-bottom:10px}
-.bar2{display:flex;flex-wrap:wrap;gap:4px;background:var(--pale);border:2px solid #9db8cd;border-bottom:0;border-radius:10px 10px 0 0;padding:6px}.bar2 button{min-height:44px;padding:4px 12px;font-size:15px;background:none;border-radius:8px}.bar2 button:hover{background:#fff}
-#dbody{border:2px solid #9db8cd;border-radius:0 0 10px 10px;min-height:260px;padding:14px 16px;overflow-wrap:anywhere}#dbody b,.words b,.words strong{display:inline;margin:0}
-#dbody>*+*,.words>*+*,.words div>*+*{margin-top:.8em}#dbody h3,.words h3{font-size:1.3em}#dbody ul,#dbody ol,.words ul,.words ol{padding-left:1.3em;margin-bottom:0}#dbody blockquote,.words blockquote{margin-left:0;margin-right:0;padding:12px 16px;background:#fff1e7;border-radius:10px}
-#dsay{font-weight:600;margin-top:12px;min-height:1.5em}dialog input{width:100%;padding:11px 14px;border:2px solid #9db8cd;border-radius:10px;font:inherit}
-#dview{max-width:680px;max-height:86vh;overflow:auto}#dview .words{display:block;margin:0 0 20px}#dview .words div{display:block;margin-top:0}#dview img{width:100%;height:auto;border-radius:12px}
-@media(max-width:600px){.grid{gap:4px}.grid button{min-height:48px;padding:4px 6px;align-items:center;justify-content:center}.grid button span{display:none}.calh h2{font-size:20px}.grid i{font-size:12px}#dform h2{font-size:21px}.row button{font-size:15px;padding:8px 14px}.bar2 button{padding:4px 9px;font-size:14px}}
-.hint{max-width:62ch;color:var(--soft);margin:18px 0 0}
-#rform,#aform{max-width:680px;margin:26px 0 20px}#rform h2,#aform h2{font-size:22px;margin-bottom:12px}#rform label,#aform label{display:block;margin-bottom:14px}#rform b,#aform b{display:block;margin-bottom:4px}#rform div,#aform div{display:flex;gap:10px}
-#rform input,#aform input,textarea{width:100%;padding:11px 14px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font:inherit;color:inherit;display:block}textarea{min-height:150px;resize:vertical}dialog textarea{margin-top:14px;min-height:120px}
-dialog{border:0;border-radius:18px;padding:26px;max-width:460px;width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#0b2a4ca8}dialog h2{font-size:24px;margin-bottom:10px}dialog div{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+body{background:#f3f7fa;font-size:16px}
+/* Smaller buttons than the website, still easy to tap */
+main button,main .btn,dialog button,.adm button,.adm a{min-height:40px;padding:6px 16px;border-radius:20px;font-size:15px;font-weight:600;gap:7px}
+.pale{background:var(--pale)}.red{background:#a33200;color:#fff}.line{background:#fff;box-shadow:inset 0 0 0 1.5px #b9ccdb}.quiet{background:none;color:var(--soft)}main .quiet:hover,main .line:hover{background:var(--pale)}
+main .ic{width:19px;height:19px}main .btn.pale{color:var(--ink)}
+#in{min-height:50px;padding:8px 26px;font-size:17px}
+/* The menu */
+.adm a{color:var(--ink);text-decoration:none;display:flex;align-items:center}.adm .lg{padding:0;border-radius:6px}.adm .lg img{display:block;height:44px;width:auto}
+.adm nav button{background:none;color:var(--soft);font-weight:500}.adm nav span{display:flex}.adm nav [aria-pressed=true]{color:var(--ink);font-weight:700}.adm .me{color:var(--soft)}
+body:has(#desk[hidden]) .adm nav{display:none}
+main{padding:20px}h1{font-size:30px}.head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+@media(max-width:899px){
+.adm{display:contents}.strip{position:sticky;top:0;z-index:20;height:60px;padding:0 14px;background:#fff;border-bottom:1px solid #d5e2ec;display:flex;align-items:center;gap:4px}.strip .lg{margin-right:auto}.strip .site{background:var(--pale)}.strip .me{display:none}.strip #out{background:none;color:var(--soft);padding:6px 10px}.strip #out .ic{display:none}
+.adm nav{position:fixed;left:0;right:0;bottom:0;z-index:30;height:70px;padding:5px 2px 7px;display:flex;background:#fff;border-top:1px solid #d5e2ec}
+.adm nav button{flex:1 1 0;flex-direction:column;gap:2px;padding:0;min-height:0;border-radius:12px;font-size:clamp(11px,3.1vw,13px);line-height:1.25}.adm nav span{width:48px;height:30px;border-radius:15px;align-items:center;justify-content:center}.adm nav [aria-pressed=true]{color:var(--blue)}.adm nav [aria-pressed=true] span{background:#ffd9bd}
+main{padding:18px 16px 96px}h1{font-size:26px}}
+@media(min-width:900px){
+.adm{position:fixed;left:0;top:0;bottom:0;width:236px;background:#fff;border-right:1px solid #d5e2ec;padding:24px 14px;display:flex;flex-direction:column;overflow-y:auto}
+.strip{display:contents}.strip .lg{padding:0 10px;margin-bottom:26px}.strip .lg img{height:52px}.adm nav{order:1;display:grid;gap:3px}.strip .site{order:2;margin-top:auto}.strip .me{order:3}.strip #out{order:4}
+.adm nav button,.strip a:not(.lg),.strip #out{justify-content:flex-start;gap:12px;min-height:44px;padding:0 14px;border-radius:14px;font-size:16px;background:none}.adm nav button:hover,.strip a:not(.lg):hover,.strip #out:hover{background:var(--pale)}.adm nav [aria-pressed=true],.adm nav [aria-pressed=true]:hover{background:#ffd9bd}.strip .site{font-weight:600}.strip #out{color:var(--soft);font-weight:500}.strip .me{font-weight:500}
+main{margin-left:236px;padding:30px clamp(24px,3.4vw,52px) 60px;max-width:1240px}}
+#gate{max-width:420px;margin:8vh auto;text-align:center;background:#fff;border-radius:26px;padding:40px 28px}#gate p{margin:10px 0 22px}#gate .bad{color:#a33200;font-weight:600;margin:16px 0 0}#gate .back{margin:18px 0 0}#gate a{color:var(--blue);font-weight:600}
+#demo{background:var(--peach);border-radius:14px;padding:10px 16px;margin-bottom:18px;font-size:15px}
+/* Short messages float above the menu, so they are seen wherever you are */
+#say{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;z-index:40;width:max-content;max-width:min(520px,calc(100vw - 32px));background:var(--night);color:#fff;border-radius:16px;padding:12px 20px;font-weight:600;font-size:15px;line-height:1.4;box-shadow:0 8px 26px #0514284d}#say:empty{display:none}@media(max-width:899px){#say{bottom:84px}}
+.glance{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}.glance:empty{display:none}.glance button{flex-direction:column;align-items:flex-start;justify-content:flex-start;text-align:left;gap:3px;padding:15px 18px;border-radius:18px;background:#fff;font-weight:500}.glance b{font-size:27px;line-height:1}.glance span{font-size:14.5px;color:var(--soft);line-height:1.3}.glance .warn b{color:#b54c00}
+@media(max-width:700px){.glance{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:16px}.glance button{padding:12px 14px;border-radius:16px}.glance b{font-size:22px}.glance span{font-size:13.5px}}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:end}.tools label{flex:0 1 190px}.tools label:last-child{flex:1 1 200px}.tools b{display:block;font-size:14px;font-weight:600;margin-bottom:4px;color:var(--soft)}.tools select,.tools input{width:100%;min-height:42px;padding:9px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;color:inherit}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 12px}.count{font-weight:700;margin-right:auto}
+@media(max-width:700px){.tools label{flex:1 1 calc(50% - 5px)}.acts{gap:6px}.count{flex-basis:100%}.acts button{padding:6px 12px;font-size:14.5px}}
+/* Lists */
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:10px}.rows li{background:#fff;border-radius:18px;padding:16px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 24px;align-items:start}
+.rows h2{font-size:18px;line-height:1.25}.rows .k{font-size:14.5px;color:var(--soft)}.rows .m{white-space:pre-line;overflow-wrap:anywhere;max-width:68ch;margin-top:6px}.rows .n{background:var(--peach);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px;white-space:pre-line;overflow-wrap:anywhere;justify-self:start}
+.rows .side{display:flex;flex-wrap:wrap;gap:6px;align-items:center;grid-row:1/8;grid-column:2;max-width:none}.rows .side .quiet{padding:6px 10px}
+.rows dl{margin:10px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px 22px}.rows dt{font-size:13.5px;color:var(--soft)}.rows dd{margin:0;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+@media(max-width:700px){.rows li{grid-template-columns:minmax(0,1fr);padding:14px 16px;border-radius:16px}.rows .side{grid-row:auto;grid-column:1;margin-top:10px}.rows .side .quiet{margin-left:auto}.rows dl{grid-template-columns:1fr 1fr;gap:8px 16px}}
+.none{padding:44px 20px;text-align:center;color:var(--soft);background:#fff;border-radius:18px}.hint{max-width:62ch;color:var(--soft);font-size:15px;margin:0 0 16px}
+/* Forms */
+#rform,#aform,#bform,#nform,#dform,.cal{background:#fff;border-radius:22px;padding:22px 24px}#rform,#aform{max-width:760px;margin-bottom:18px}
+main form h2,.calh h2{font-size:21px;margin-bottom:12px}main form label{display:block;margin-bottom:14px}main form label b,#dlabel{display:block;font-size:15px;font-weight:600;margin-bottom:5px}
+main form input:not([type=checkbox]),main form textarea,main form select,dialog input,dialog textarea{display:block;width:100%;min-height:44px;padding:9px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font:inherit;font-size:16px;color:inherit}main textarea{min-height:130px;resize:vertical}dialog textarea{margin-top:14px;min-height:110px}#rform div,#aform div,.row{display:flex;flex-wrap:wrap;gap:8px}
+.told,#dsay{font-weight:600;margin-top:10px;font-size:15px}
+#p-giving:not([hidden]){display:grid;gap:16px;align-items:start}@media(min-width:1180px){#p-giving{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}#p-giving:has(>.hint){grid-template-columns:1fr}}#babroad,#dverse{min-height:80px}
+#ngroups{display:grid;gap:14px 28px}@media(min-width:760px){#ngroups{grid-template-columns:repeat(2,minmax(0,1fr))}}#ngroups fieldset{border:0;margin:0;padding:0;min-width:0}.gt{font-weight:700!important;margin-bottom:8px}.need{display:flex;gap:8px;align-items:center;margin-bottom:6px}.need [type=checkbox]{width:22px;height:22px;flex:none;accent-color:var(--orange);margin:0}.need button{background:none;color:var(--soft);padding:6px 8px;font-size:14px}#nform .row{margin-top:16px}
+/* Devotional desk */
+#p-devotional:not([hidden]){display:grid;gap:16px;align-items:start}#p-devotional>.hint{margin:0;grid-column:1/-1}@media(min-width:1180px){#p-devotional{grid-template-columns:380px minmax(0,1fr)}.cal{position:sticky;top:24px}}
+.cal{padding:18px}.calh{display:flex;align-items:center;justify-content:space-between;gap:8px}.calh h2{margin:0;font-size:19px;text-align:center}.calh button{padding:6px 12px;font-size:14px;min-height:38px}#dready{text-align:center;color:var(--soft);font-size:14.5px;margin:4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.grid i{font-style:normal;font-size:12.5px;text-align:center;color:var(--soft)}.grid button{min-height:44px;padding:0;border-radius:12px;background:#f3f7fa;font-weight:400}.grid button span{display:none}.grid .full{background:#ffd9bd}.grid .now{box-shadow:inset 0 0 0 2px var(--orange)}.grid .on{background:var(--blue);color:#fff}
+#dform{scroll-margin-top:76px}#dform h2{margin-bottom:2px}#dform .hint{margin-bottom:16px}.edit,.picbox{margin-bottom:14px}.picbox img{display:block;max-width:100%;max-height:240px;border-radius:14px;margin-bottom:10px}
+.bar2{display:flex;flex-wrap:wrap;gap:2px;background:var(--pale);border:1.5px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;padding:4px}.bar2 button{min-height:36px;padding:4px 11px;font-size:14px;background:none;border-radius:9px}.bar2 button:hover{background:#fff}
+#dbody{border:1.5px solid var(--line);border-radius:0 0 12px 12px;min-height:240px;padding:14px 16px;overflow-wrap:anywhere}#dbody b,.words b,.words strong{display:inline;margin:0}
+#dbody>*+*,.words>*+*,.words div>*+*{margin-top:.8em}#dbody h3,.words h3{font-size:1.3em}#dbody ul,#dbody ol,.words ul,.words ol{padding-left:1.3em;margin-bottom:0}#dbody blockquote,.words blockquote{margin-left:0;margin-right:0;padding:12px 16px;background:var(--peach);border-radius:12px}#dsay{min-height:1.5em}
+@media(max-width:700px){#rform,#aform,#bform,#nform,#dform{padding:18px 16px;border-radius:18px}.cal{padding:14px 12px;border-radius:18px}.grid{gap:4px}.grid button{min-height:40px}}
+dialog{border:0;border-radius:24px;padding:24px;max-width:460px;width:calc(100% - 32px);color:var(--ink)}dialog::backdrop{background:#0b2a4ca8}dialog h2{font-size:22px;margin-bottom:8px}dialog>div:last-child:not(.words){display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+#dview{max-width:680px;max-height:86vh;overflow:auto}#dview .words{margin:0 0 20px}#dview img{width:100%;height:auto;border-radius:14px}
 #sheet{display:none}
-@media(max-width:600px){.tabs{gap:2px 16px}.tabs button{font-size:16px;min-height:44px}#fresh{font-size:14px}main{padding:20px 16px 48px}.bar>div{padding:10px 16px}.bar img{width:150px}.tools{gap:10px;margin:16px 0 14px}.tools label{flex:1 1 40%}.acts{gap:8px}.count{flex-basis:100%}.acts button{font-size:14.5px;padding:8px 12px}.rows li{grid-template-columns:minmax(0,1fr);padding:14px 0}.rows .side{grid-row:auto;grid-column:1;margin-top:8px}}
 @media print{
 @page{size:A4;margin:16mm}
-body{font-size:12pt;color:#000}.bar,main,dialog{display:none!important}
+body{font-size:12pt;color:#000}.adm,#say,main,dialog{display:none!important}
 #sheet{display:block}#sheet .h{display:flex;justify-content:space-between;align-items:center;border-bottom:2pt solid #000;padding-bottom:4mm;margin-bottom:6mm}
 #sheet img{width:52mm;height:auto;filter:brightness(0)}#sheet .h div{text-align:right}#sheet h1{font-size:20pt}#sheet h2{font-size:15pt;margin:6mm 0 3mm;break-after:avoid}
 #sheet article{break-inside:avoid;margin-bottom:4.5mm}#sheet article p{white-space:pre-line;overflow-wrap:anywhere}
 }
 </style>
-<div class="bar"><div><img src="../assets/logo-map-white.svg" alt="Soul Revival Outreach" width="648" height="185"><span><a href="../members/">Members page</a><button id="out" type="button" hidden>Sign out</button></span></div></div>
+<header class="adm"><div class="strip"><a class="lg" href="../"><img src="../assets/logo-blue.svg" alt="Soul Revival Outreach, go to the website" width="291" height="142"></a><a class="site" href="../"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.500a.5.5 0 0 1-.5.5H15v-5.500H9V20H4.500a.5.5 0 0 1-.5-.5Z"/></svg>Website</a><a class="me" href="../members/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/></svg>My page</a><button id="out" type="button" hidden><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h9"/></svg>Sign out</button></div><nav aria-label="Dashboard"><button type="button" id="t-intentions"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c2.300 2.400 3.200 4 3.200 5.500a3.200 3.200 0 0 1-6.400 0c0-1.500.9-3.100 3.200-5.500ZM12 11.200v2.300M8.500 13.500h7V21h-7Z"/></svg></span>Intentions</button><button type="button" id="t-members"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 6.200a3 3 0 0 1 0 5.600M17.500 14.200A6 6 0 0 1 21 19"/></svg></span>Members</button><button type="button" id="t-devotional"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13.500c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500ZM12 6.500V20"/></svg></span>Devotional</button><button type="button" id="t-reading"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.500h8l4 4V20.500H6ZM9 11h6M9 14.500h6"/></svg></span>Reading</button><button type="button" id="t-giving"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/></svg></span>Giving</button><button type="button" id="t-admins"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M18 12v3.500"/></svg></span>Admins</button></nav></header>
 <main>
-<section id="gate"><h1>Admin dashboard</h1><p>Sign in with the Google account that was made an admin.</p><button id="in" type="button" disabled>Sign in with Google</button><p class="bad" id="bad" role="alert" hidden></p></section>
+<section id="gate"><h1>Admin dashboard</h1><p>Sign in with the Google account that was made an admin.</p><button id="in" type="button" disabled>Sign in with Google</button><p class="bad" id="bad" role="alert" hidden></p><p class="back"><a href="../">Go back to the website</a></p></section>
 <section id="desk" hidden>
 <p id="demo" hidden>This is a preview with made up names, so you can try every button. The real page will ask for your Gmail first.</p>
-<div class="tabs" role="group" aria-label="Choose what to see"><button type="button" id="t-intentions">Intentions</button><button type="button" id="t-members">Members</button><button type="button" id="t-devotional">Devotional</button><button type="button" id="t-reading">Reading</button><button type="button" id="t-giving">Giving</button><button type="button" id="t-admins">Admins</button><button type="button" id="fresh">Refresh</button></div>
-<p id="say" role="status"></p>
-<div id="p-intentions"><div class="tools">
+<div class="head"><h1 id="th">Intentions</h1><button type="button" id="fresh" class="quiet"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.100-5M19 4v4h-4"/></svg>Refresh</button></div>
+
+<div id="p-intentions"><div class="glance" id="glance"></div><div class="tools">
 <label><b>Show</b><select id="kind"><option value="">Everything</option><option value="prayer">Prayer requests</option><option value="august">August Camp</option><option value="december">December Camp</option></select></label>
 <label><b>Status</b><select id="state"><option value="new">Not yet prayed</option><option value="done">Prayed for</option><option value="">All</option></select></label>
 <label><b>Search</b><input id="find" type="search" placeholder="A name or a word"></label>
 </div>
-<div class="acts"><span class="count" id="count"></span><button type="button" id="print">Print</button><button type="button" id="csv" class="btn b2">Export for Excel</button><button type="button" id="copy" class="pale">Copy</button><button type="button" id="all" class="pale"></button></div>
+<div class="acts"><span class="count" id="count"></span><button type="button" id="all" class="pale"></button><button type="button" id="print" class="line">Print</button><button type="button" id="csv" class="line">Export</button><button type="button" id="copy" class="line">Copy</button></div>
 <p class="hint" id="soon" hidden>These are deleted by themselves 7 days after you mark them, so members have time to see that we prayed. You can delete them sooner.</p><ul class="rows" id="list"></ul><p class="none" id="none" hidden></p></div>
 <div id="p-members" hidden><div class="tools">
 <label><b>Country</b><select id="mc"></select></label><label><b>Birthday in</b><select id="mm"></select></label><label><b>Team</b><select id="mg"></select></label><label><b>Wants to receive</b><select id="mw"></select></label><label><b>Search</b><input id="mf" type="search" placeholder="A name, town or number"></label></div>
-<div class="acts"><span class="count" id="mcount"></span><button type="button" id="mcsv" class="btn b2">Export for Excel</button><button type="button" id="mcopy" class="pale">Copy their emails</button></div>
+<div class="acts"><span class="count" id="mcount"></span><button type="button" id="mcsv" class="line">Export</button><button type="button" id="mcopy" class="line">Copy their emails</button></div>
 <ul class="rows" id="mlist"></ul><p class="none" id="mnone" hidden></p></div>
 <div id="p-devotional" hidden></div>
 <div id="p-reading" hidden><form id="rform"><h2 id="rh">Add a page for members</h2><label><b>Title</b><input id="rt" maxlength="100"></label><label><b>Words</b><textarea id="rb" maxlength="20000"></textarea></label><div><button id="rs">Add page</button><button type="button" class="pale" id="rc" hidden>Cancel</button></div></form>
@@ -92,23 +104,25 @@ body{font-size:12pt;color:#000}.bar,main,dialog{display:none!important}
 <ul class="rows" id="alist"></ul><p class="none" id="anone" hidden>No other admins yet.</p></div>
 </section>
 </main>
+<p id="say" role="status"></p>
 <div id="sheet"></div>
 <script type="module">
 // This page holds nothing itself. Everything comes from Firestore, and only for the leaders named in the Firestore rules.
 import {fillCountries,country} from '../assets/places.js';
+import {today,shift} from '../assets/words.js';
 import {giving} from '../assets/giving.js';
 import {devotionals} from '../assets/devotional.js';
 import {LIVE,db,access,start,signIn,signOut,$,el,button,day,kinds,talents,months,sure} from '../assets/sro.js';
 const heads={prayer:'Prayer requests',august:'August Camp intentions',december:'December Camp intentions'};
 const wants={daily:'Daily devotional',monthly:'Monthly message',greet:'Birthday and goodwill wishes',events:'Camps, meetings and events'};
 let rows=[],people=[],pages=[],admins=[],main=false,tab='intentions';
-const say=t=>{$('say').textContent=t},bad=t=>{$('bad').textContent=t;$('bad').hidden=!t};
+let hush;const say=t=>{clearTimeout(hush);$('say').textContent=t;if(t&&!/^(Loading|Saving|Deleting)|not |blocked|Please/.test(t))hush=setTimeout(()=>{$('say').textContent=''},6000)},bad=t=>{$('bad').textContent=t;$('bad').hidden=!t};
 const off=(ids,no)=>{for(const i of ids)$(i).disabled=no,$(i).style.opacity=no?.45:1};
 const has=(q,...t)=>t.join(' ').toLowerCase().includes(q.trim().toLowerCase());
 
 const save=(name,lines)=>{const c=v=>'"'+(/^\s*[=+\-@]/.test(v)&&!/^\+[\d ]+$/.test(v)?"'":'')+String(v).replace(/"/g,'""')+'"',u=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.map(c).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),l=el('a');
  l.href=u;l.download='SRO-'+name+'-'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('Exported. Open the file with Excel or Google Sheets.')};
-const copy=async t=>{try{await navigator.clipboard.writeText(t);say('Copied. You can paste it anywhere.')}catch{say('Copying is blocked here. Use Export for Excel.')}};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);say('Copied. You can paste it anywhere.')}catch{say('Copying is blocked here. Use Export instead.')}};
 // Works through a list a few at a time and keeps what succeeded
 const each=async(a,f)=>{let ok=0;const q=[...a];await Promise.all([1,2,3,4].map(async()=>{for(let r;r=q.shift();)try{await f(r);ok++}catch{}}));return ok};
 
@@ -116,9 +130,9 @@ const each=async(a,f)=>{let ok=0;const q=[...a];await Promise.all([1,2,3,4].map(
 const shown=()=>{const k=$('kind').value,s=$('state').value;return rows.filter(r=>(!k||r.kind==k)&&(!s||!!r.done==(s=='done'))&&has($('find').value,r.name,r.msg)).sort((a,b)=>b.at-a.at)};
 const drawI=()=>{const a=shown(),done=$('state').value=='done';
  $('count').textContent=a.length==1?'1 intention':a.length+' intentions';off(['print','csv','copy','all'],!a.length);
- $('soon').hidden=!done;$('all').textContent=done?'Delete these':'Mark these as prayed for';$('all').hidden=!$('state').value;$('all').className=done?'red':'pale';
+ $('soon').hidden=!done;$('all').textContent=done?'Delete these':'Mark all prayed for';$('all').hidden=!$('state').value;$('all').className=done?'red':'pale';
  $('list').replaceChildren(...a.map(r=>{const l=el('li'),s=el('div','side');
-  s.append(button('pale',r.done?'Put back':'Prayed for',()=>change([r],!r.done)));if(r.uid)s.append(button('pale',r.note?'Change note':'Add a note',()=>note(r)));s.append(button('pale','Delete',()=>remove([r])));
+  s.append(button('pale',r.done?'Put back':'Prayed for',()=>change([r],!r.done)));if(r.uid)s.append(button('line',r.note?'Change note':'Add a note',()=>note(r)));s.append(button('quiet','Delete',()=>remove([r])));
   l.append(el('h2','',r.name),el('p','k',(kinds[r.kind]||r.kind)+', '+day(r.at)+(r.country?', '+country(r.country):'')+(r.uid?', member':'')),el('p','m',r.msg));if(r.note)l.append(el('p','n','Note: '+r.note));l.append(s);return l}));
  $('none').hidden=!!a.length;$('none').textContent=rows.length?'Nothing matches what you chose above.':'No intentions yet. Share the form with everyone and they will show here.'};
 const change=async(a,v)=>{say('Saving');const ok=await each(a,async r=>{const o={done:v,when:v?new Date().toISOString().slice(0,10):''};await db.edit('intentions',r.id,o);Object.assign(r,o)});drawI();say(ok<a.length?(a.length-ok)+' did not save. Please try again.':v?(ok==1?a[0].name+' is now under Prayed for.':ok+' are now under Prayed for.'):'Put back.')};
@@ -148,11 +162,11 @@ const spaced=t=>t.replace(/(\d{3})(?=\d)/g,'$1 ');
 const chat=p=>'https://wa.me/'+p.replace(/^\+/,'').replace(/^0/,'234');
 const drawM=()=>{const a=folk();$('mcount').textContent=a.length==1?'1 member':a.length+' members';off(['mcsv','mcopy'],!a.length);
  $('mlist').replaceChildren(...a.map(p=>{const l=el('li'),s=el('div','side'),w=el('a','btn pale','WhatsApp');w.href=chat(p.adult===false?p.gphone||'':p.phone);w.target='_blank';w.rel='noopener';if(p.adult===false)w.textContent='WhatsApp guardian';
-  if(main&&p.adult!==false&&!admins.some(a=>a.id==p.email.toLowerCase()))s.append(button('pale','Make admin',()=>promote(p.email,p.name)));
-  s.append(w,button('pale','Remove',async()=>{if(await sure('Remove '+p.name+'?','Their details will be deleted for good. They can join again later.','Remove'))try{await db.drop('members',p.id);people=people.filter(x=>x!=p);drawM();say('Removed.')}catch{say('Not removed. Please try again.')}}));
-  l.append(el('h2','',p.name),el('p','k',[p.phone,p.email,p.city,country(p.country)].filter(Boolean).join(', ')));
+  if(main&&p.adult!==false&&!admins.some(a=>a.id==p.email.toLowerCase()))s.append(button('line','Make admin',()=>promote(p.email,p.name)));
+  s.prepend(w);s.append(button('quiet','Remove',async()=>{if(await sure('Remove '+p.name+'?','Their details will be deleted for good. They can join again later.','Remove'))try{await db.drop('members',p.id);people=people.filter(x=>x!=p);drawM();say('Removed.')}catch{say('Not removed. Please try again.')}}));
+  l.append(el('h2','',p.name),el('p','k',[p.city,country(p.country)].filter(Boolean).join(', ')));
   if(p.adult===false)l.append(el('p','n','Under 18. Guardian: '+p.gname+', '+p.gphone));
-  const more=[p.birthday&&'Birthday: '+born(p),p.gifts&&'Team: '+p.gifts,'Wants: '+(Object.keys(wants).filter(k=>p[k]).map(k=>wants[k]).join(', ')||'no messages')].filter(Boolean).join('\n');l.append(el('p','m',more),s);return l}));
+  const dl=el('dl');for(const [a,b] of [['Phone',p.phone],['Email',p.email],['Birthday',born(p)],['Team',p.gifts],['Wants',Object.keys(wants).filter(k=>p[k]).map(k=>wants[k]).join(', ')||'No messages']])if(b){const d=el('div');d.append(el('dt','',a),el('dd','',b));dl.append(d)}l.append(dl,s);return l}));
  $('mnone').hidden=!!a.length;$('mnone').textContent=people.length?'Nobody matches what you chose above.':'No members yet. Share the Members page and they will show here.'};
 for(const i of ['mc','mm','mg','mw','mf'])$(i).addEventListener('input',()=>{say('');drawM()});
 $('mcopy').onclick=()=>copy(folk().map(p=>p.email).join(', '));
@@ -161,7 +175,7 @@ $('mcsv').onclick=()=>save('members',[['Name','Phone','Email','Country','State a
 /* Reading */
 let editing=null;
 const drawR=()=>{pages.sort((a,b)=>a.at-b.at);$('rlist').replaceChildren(...pages.map(p=>{const l=el('li'),s=el('div','side');
-  s.append(button('pale','Change',()=>{editing=p;$('rt').value=p.title;$('rb').value=p.body;$('rh').textContent='Change this page';$('rs').textContent='Save';$('rc').hidden=false;$('rt').focus()}),button('pale','Delete',async()=>{if(await sure('Delete this page?','Members will no longer see “'+p.title+'”.','Delete'))try{await db.drop('reading',p.id);pages=pages.filter(x=>x!=p);if(editing==p)clear();drawR();say('Deleted.')}catch{say('It did not delete. Please try again.')}}));
+  s.append(button('line','Change',()=>{editing=p;$('rt').value=p.title;$('rb').value=p.body;$('rh').textContent='Change this page';$('rs').textContent='Save';$('rc').hidden=false;$('rt').focus()}),button('quiet','Delete',async()=>{if(await sure('Delete this page?','Members will no longer see “'+p.title+'”.','Delete'))try{await db.drop('reading',p.id);pages=pages.filter(x=>x!=p);if(editing==p)clear();drawR();say('Deleted.')}catch{say('It did not delete. Please try again.')}}));
   l.append(el('h2','',p.title),el('p','m',p.body.length>220?p.body.slice(0,220)+'…':p.body),s);return l}));$('rnone').hidden=!!pages.length};
 const clear=()=>{editing=null;$('rform').reset();$('rh').textContent='Add a page for members';$('rs').textContent='Add page';$('rc').hidden=true};
 $('rc').onclick=clear;
@@ -170,22 +184,30 @@ $('rform').onsubmit=async e=>{e.preventDefault();const o={title:$('rt').value.tr
 
 /* Admins */
 const drawA=()=>{$('aform').hidden=!main;$('only').hidden=main;$('alist').replaceChildren(...admins.sort((a,b)=>a.name.localeCompare(b.name)).map(a=>{const l=el('li'),s=el('div','side');
-  if(main)s.append(button('pale','Remove',async()=>{if(await sure('Remove '+a.name+'?','They will not be able to open this page any more. Their member account stays.','Remove'))try{await db.drop('admins',a.id);admins=admins.filter(x=>x!=a);drawA();drawM();say(a.name+' can no longer open the dashboard.')}catch{say('It did not work. Please try again.')}}));
+  if(main)s.append(button('quiet','Remove',async()=>{if(await sure('Remove '+a.name+'?','They will not be able to open this page any more. Their member account stays.','Remove'))try{await db.drop('admins',a.id);admins=admins.filter(x=>x!=a);drawA();drawM();say(a.name+' can no longer open the dashboard.')}catch{say('It did not work. Please try again.')}}));
   l.append(el('h2','',a.name),el('p','k',(a.role=='writer'?'Devotional writer, ':'Admin, ')+a.id+', since '+day(a.at)),s);return l}));$('anone').hidden=!!admins.length};
 const promote=async(email,name,role='admin')=>{const w=role=='writer';email=email.trim().toLowerCase();if(!await sure(w?'Let '+name+' write devotionals?':'Make '+name+' an admin?',email+(w?' will be able to write, change and delete devotionals, and nothing else.':' will be able to see every member’s details and every intention.'),w?'Yes, add them':'Make admin'))return false;
  try{const a=await db.put('admins',email,{name,role});admins=admins.filter(x=>x.id!=email).concat(a);drawA();drawM();say(name+(w?' can now write devotionals.':' is now an admin.')+' They will see the dashboard button on their Members page.');return true}catch{say('It did not work. Please try again.');return false}};
 $('aform').onsubmit=async e=>{e.preventDefault();const n=$('an').value.trim(),m=$('ae').value.trim();if(!n||!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(m)){say('Please write their name and a correct email.');return}if(await promote(m,n,$('ar').value))$('aform').reset()};
 
+/* What needs attention, at the top of the first page */
+const glance=async()=>{if(!people.length&&!rows.length&&!admins.length){$('glance').replaceChildren();return}
+ const t=today(),soon=Array.from({length:7},(_,i)=>shift(t,i).slice(5)),wait=rows.filter(r=>!r.done).length,cake=people.filter(p=>soon.includes(p.birthday)),word=await db.get('devotionals',t).catch(()=>null);
+ const tile=(big,small,run,warn)=>{const b=button(warn?'warn':'','',run);b.append(el('b','',big),el('span','',small));return b};
+ $('glance').replaceChildren(tile(wait,wait==1?'intention to pray for':'intentions to pray for',()=>{$('state').value='new';$('kind').value=$('find').value='';drawI()}),
+  tile(people.length,people.length==1?'member':'members',()=>go('members')),
+  tile(cake.length,cake.length==1?'birthday this week: '+cake[0].name.split(' ')[0]:'birthdays this week',()=>go('members')),
+  tile(word?'Ready':'Empty','today’s devotional',()=>go('devotional'),!word))};
 /* Moving around */
 const tabs=['intentions','members','devotional','reading','giving','admins'];let email='';
-const go=t=>{tab=t;say('');for(const x of tabs){$('p-'+x).hidden=x!=t;$('t-'+x).setAttribute('aria-pressed',x==t)}};
+const go=t=>{tab=t;say('');for(const x of tabs){$('p-'+x).hidden=x!=t;$('t-'+x).setAttribute('aria-pressed',x==t)}$('th').textContent=$('t-'+t).textContent;scrollTo(0,0);if(t=='intentions')glance()};
 for(const t of tabs)$('t-'+t).onclick=()=>go(t);
 const load=async()=>{say('Loading');try{const role=await access(email);if(!role)throw{code:403};main=role=='main';for(const t of tabs)$('t-'+t).hidden=role=='writer'&&t!='devotional';if(role=='writer')go('devotional');
  await devotionals.load();if(role=='writer'){say('');return}await giving.load(main);
  [rows,people,pages,admins]=await Promise.all(['intentions','members','reading','admins'].map(t=>db.list(t)));say('');
- const old=rows.filter(r=>r.done&&r.when&&Date.now()-new Date(r.when)>=7*864e5);if(old.length){const gone=new Set();await each(old,async r=>{await db.drop('intentions',r.id);gone.add(r)});rows=rows.filter(r=>!gone.has(r))}}catch(e){if(e.code==403||e.code==401){shut();bad('This account is not an admin. Ask a main admin to add you.');return}say('It did not load. Check your internet and press Refresh.')}drawI();drawM();drawR();drawA()};
+ const old=rows.filter(r=>r.done&&r.when&&Date.now()-new Date(r.when)>=7*864e5);if(old.length){const gone=new Set();await each(old,async r=>{await db.drop('intentions',r.id);gone.add(r)});rows=rows.filter(r=>!gone.has(r))}}catch(e){if(e.code==403||e.code==401){shut();bad('This account is not an admin. Ask a main admin to add you.');return}say('It did not load. Check your internet and press Refresh.')}drawI();drawM();drawR();drawA();glance()};
 $('fresh').onclick=load;
-const shut=()=>{rows=[];people=[];pages=[];admins=[];main=false;devotionals.clear();giving.clear();for(const i of ['list','mlist','rlist','alist'])$(i).replaceChildren();$('desk').hidden=$('out').hidden=true;$('gate').hidden=false};
+const shut=()=>{rows=[];people=[];pages=[];admins=[];main=false;devotionals.clear();giving.clear();for(const i of ['list','mlist','rlist','alist','glance'])$(i).replaceChildren();$('desk').hidden=$('out').hidden=true;$('gate').hidden=false};
 $('in').onclick=async()=>{bad('');bad(await signIn()||'')};$('out').onclick=()=>signOut();
 $('demo').hidden=LIVE;
 start(u=>{$('in').disabled=false;email=u?.email||'';if(!u){shut();return}bad('');$('gate').hidden=true;$('desk').hidden=false;$('out').hidden=!LIVE;go(tab);load()}).catch(()=>bad('Sign in did not load. Check your internet and open this page again.'));
