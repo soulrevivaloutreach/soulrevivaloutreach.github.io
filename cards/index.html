@@ -7,6 +7,7 @@
 <meta name="claude:search" content="A greeting card maker for Soul Revival Outreach. Pick a Christmas, New Year, thank you, birthday or encouragement card, write a message and get a link to send. Opening the link shows an envelope that opens with the card inside. Blue and orange e-card, surprise card or virtual card page.">
 <meta property="og:title" content="You have a card from someone special">
 <meta property="og:description" content="Tap to open your envelope. Sent through Soul Revival Outreach.">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/files/bricolage-grotesque-latin-wght-normal.woff2">
 <link rel="stylesheet" href="../assets/font.css">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/icon.svg?v=2" type="image/svg+xml">
@@ -15,8 +16,15 @@
 </head>
 <body>
 
-<div id="make" class="pg">
-<style>
+
+
+<header class="shell"><div class="topbar"><a class="logo" href="../"><img src="../assets/logo-blue.svg" alt="Soul Revival Outreach home" width="291" height="142"></a><button type="button" class="find" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><span>Search</span></button><a class="give" href="../give/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/></svg>Give</a></div><nav aria-label="Main"><a href="../" class="first"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.500a.5.5 0 0 1-.5.5H15v-5.500H9V20H4.500a.5.5 0 0 1-.5-.5Z"/></svg></span>Home</a><a href="../devotional/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13.500c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500ZM12 6.500V20"/></svg></span>Devotional</a><a href="../intentions/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c2.300 2.400 3.200 4 3.200 5.500a3.200 3.200 0 0 1-6.400 0c0-1.500.9-3.100 3.200-5.500ZM12 11.200v2.300M8.500 13.500h7V21h-7Z"/></svg></span>Pray</a><a href="../share/" aria-current="page"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12.500V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6.500"/></svg></span>Share</a><a href="../vision/" class="big"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></span>Who we are</a><a href="../members/" class="join"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 6.200a3 3 0 0 1 0 5.600M17.500 14.200A6 6 0 0 1 21 19"/></svg></span>Join</a></nav></header><script>(()=>{const g=k=>{try{return localStorage.getItem(k)}catch{return null}},I={me:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/>',join:'<circle cx="9" cy="9" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 6.200a3 3 0 0 1 0 5.600M17.500 14.200A6 6 0 0 1 21 19"/>'};
+window.sroMember=()=>{const on=!!g('sro-in'),pic=g('sro-face')||'',news=+g('sro-news')||0,a=document.querySelector('.shell .join'),d=document.documentElement;d.classList.toggle('member',on);if(!a)return;
+const s=a.querySelector('span'),face=on&&/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(pic),k=[on,face&&pic,news].join();if(s.dataset.k==k)return;s.dataset.k=k;a.lastChild.data=on?'Me':'Join';
+const svg='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+I[on?'me':'join']+'</svg>';
+if(face){const i=new Image(),kept=(g('sro-pic')||'').split('|');i.className='face-s';i.alt='';i.decoding='sync';i.referrerPolicy='no-referrer';i.onerror=()=>{i.outerHTML=svg};i.src=kept[0]==pic&&kept[1]?kept[1]:pic;s.replaceChildren(i)}else s.innerHTML=svg;
+if(on&&news){const n=document.createElement('i');n.className='dot';n.style.fontStyle='normal';n.textContent=news;n.setAttribute('aria-label',news+' new');s.append(n)}};window.sroMember()})()</script>
+<div class="view"><style>body:has(#open:not([hidden])) .shell{display:none}
 main{padding-top:6px;display:grid;gap:32px}.tool{display:grid;gap:36px}
 @media(min-width:900px){.tool{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:start}.look{position:sticky;top:104px}}
 h2{font-size:26px;margin-bottom:14px}
@@ -36,8 +44,7 @@ h2{font-size:26px;margin-bottom:14px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .small{font-size:15px;color:#3b556d;margin-top:14px}
 @media(max-width:699px){main{gap:18px;padding-top:0}.tool{gap:26px}h2,.pick legend{font-size:20px;margin-bottom:10px}.pick{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:20px}.pick label{font-size:12.5px}.pick svg{border-radius:7px}.f{margin-bottom:14px}.f b{margin-bottom:4px}.f input,.f textarea{font-size:16px;padding:9px 12px}.f textarea{min-height:116px}.row{margin-bottom:14px;font-size:13.5px}.row button{font-size:14px;min-height:40px}#done{padding:16px}#done p{margin-bottom:10px}#link{font-size:14px;padding:9px 10px;margin-bottom:10px}.acts{gap:8px}.acts>*{padding:8px 13px}.small{font-size:13px}}
-</style>
-<header class="shell"><div class="topbar"><a class="logo" href="../"><img src="../assets/logo-blue.svg" alt="Soul Revival Outreach home" width="291" height="142"></a><button type="button" class="find" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><span>Search</span></button><a class="give" href="../give/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/></svg>Give</a></div><nav aria-label="Main"><a href="../" class="first"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.500a.5.5 0 0 1-.5.5H15v-5.500H9V20H4.500a.5.5 0 0 1-.5-.5Z"/></svg></span>Home</a><a href="../devotional/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13.500c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500ZM12 6.500V20"/></svg></span>Devotional</a><a href="../intentions/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c2.300 2.400 3.200 4 3.200 5.500a3.200 3.200 0 0 1-6.400 0c0-1.500.9-3.100 3.200-5.500ZM12 11.200v2.300M8.500 13.500h7V21h-7Z"/></svg></span>Pray</a><a href="../share/" aria-current="page"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12.500V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6.500"/></svg></span>Share</a><a href="../vision/" class="big"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></span>Who we are</a><a href="../members/" class="join"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 6.200a3 3 0 0 1 0 5.600M17.500 14.200A6 6 0 0 1 21 19"/></svg></span>Join</a></nav></header>
+</style><div id="make" class="pg">
 <main class="wrap"><div class="ph cover full"><picture><source media="(min-width:700px)" srcset="../assets/touch-big.jpg"><img src="../assets/touch.jpg" alt="" style="object-position:50% 42%" onerror="const s=this.previousElementSibling;s?s.remove():this.remove()"></picture><div class="wv" aria-hidden="true"><i></i><i></i><i></i></div><div class="cap"><h1>Send a surprise card</h1><p>Write a message and send the link. They open an envelope.</p></div></div>
 <div class="tool">
 <form id="form" novalidate>
@@ -109,7 +116,7 @@ h2{font-size:26px;margin-bottom:14px}
 
 <script>
 {
-const $=i=>document.getElementById(i),SITE='https://soulrevivaloutreach.github.io/cards/';
+const root=document.querySelector('.view'),$=i=>root.querySelector('#'+i),upTop=()=>{if(root.isConnected)scrollTo(0,0)},SITE='https://soulrevivaloutreach.github.io/cards/';
 const LIVE=location.hostname.endsWith('github.io');
 const d=new Date(),YEAR=d.getMonth()>8?d.getFullYear()+1:d.getFullYear();
 const wave='<path fill="#cfe5f2" d="M0 268C110 280 190 308 300 308S490 280 600 268V340H0Z"/><path fill="#2f7fb5" d="M0 274C110 286 190 313 300 313S490 286 600 274V340H0Z"/><path fill="#F46801" d="M0 290C110 300 190 322 300 322S490 300 600 290V340H0Z"/><path fill="#fff" d="M0 296C110 306 190 327 300 327S490 306 600 296V341H0Z"/>';
@@ -210,13 +217,13 @@ $('save').onclick=async()=>{const b=$('save');b.disabled=true;b.textContent='Pre
 // Shrinks the opened card, first its picture and then its words, until it fits the screen without scrolling
 const snug=()=>{const c=$('show').firstElementChild;if(!c||$('full').hidden)return;let z=1,a=340;const st=getComputedStyle($('open')),pad=parseFloat(st.paddingTop)+parseFloat(st.paddingBottom),set=()=>{c.style.setProperty('--z',z);c.style.setProperty('--art',a)},tall=()=>$('full').offsetHeight+pad>innerHeight;set();
  while(tall()&&(z>.82||a>150)){if(a>240)a-=10;else if(z>.88)z-=.02;else if(a>150)a-=10;else z-=.02;set()}};
-addEventListener('resize',snug);
+addEventListener('resize',()=>{if(root.isConnected)snug()});
 let timer;
 const receive=a=>{clearTimeout(timer);hush();opened=a;$('make').hidden=true;$('open').hidden=false;$('shut').hidden=false;$('full').hidden=true;$('env').classList.remove('go');$('env').disabled=false;
- document.querySelectorAll('.bit').forEach(b=>b.remove());$('hi').textContent=(a[1]||'Hello')+', you have a card';$('tip').textContent='Turn up your sound, then tap the envelope.';$('env').hidden=$('snd').hidden=false;$('retry').hidden=true;$('slip').innerHTML=art(a[0],a[4]);scrollTo(0,0);
- $('env').onclick=()=>{$('env').disabled=true;$('env').classList.add('go');play(a[0]);timer=setTimeout(()=>{$('shut').hidden=true;$('show').replaceChildren(build(a));$('full').hidden=false;snug();$('show').focus({preventScroll:true});scrollTo(0,0);
+ document.querySelectorAll('.bit').forEach(b=>b.remove());$('hi').textContent=(a[1]||'Hello')+', you have a card';$('tip').textContent='Turn up your sound, then tap the envelope.';$('env').hidden=$('snd').hidden=false;$('retry').hidden=true;$('slip').innerHTML=art(a[0],a[4]);upTop();
+ $('env').onclick=()=>{$('env').disabled=true;$('env').classList.add('go');play(a[0]);timer=setTimeout(()=>{$('shut').hidden=true;$('show').replaceChildren(build(a));$('full').hidden=false;snug();$('show').focus({preventScroll:true});upTop();
   const c=cards[a[0]].bits;for(let i=0;i<28;i++){const b=el('i','bit','');b.style.cssText=`left:${Math.random()*100}%;background:${c[i%c.length]};--x:${Math.random()*120-60}px;--r:${Math.random()*900-450}deg;animation-duration:${2.6+Math.random()*2.6}s;animation-delay:${Math.random()*1.2}s`;b.onanimationend=()=>b.remove();$('open').append(b)}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1500)}};
-const home=()=>{clearTimeout(timer);hush();$('open').hidden=true;$('make').hidden=false;scrollTo(0,0)};
+const home=()=>{clearTimeout(timer);hush();$('open').hidden=true;$('make').hidden=false;upTop()};
 $('try').onclick=()=>receive(read());
 $('again').onclick=()=>{if(location.hash)history.replaceState(null,'',location.pathname);home()};
 const wait=(h,t,bad)=>{clearTimeout(timer);hush();$('make').hidden=true;$('open').hidden=$('shut').hidden=false;$('full').hidden=$('env').hidden=$('snd').hidden=true;$('retry').hidden=!bad;$('hi').textContent=h;$('tip').textContent=t};
@@ -227,9 +234,10 @@ const route=async()=>{const h=location.hash.slice(1),me=++turn;
  try{const a=await fetchCard(h);if(me!==turn)return;a?receive(a):wait('We could not find this card','Please check the link, or ask the person to send it again.',1)}
  catch{if(me===turn)wait('The card did not load','Please check your internet and try again.',1)}};
 $('r1').onclick=()=>route();$('r2').onclick=$('again').onclick;
-addEventListener('hashchange',route);draw();route();
+addEventListener('hashchange',()=>{if(root.isConnected)route()});root.addEventListener('srohide',()=>{clearTimeout(timer);hush()});draw();route();
 document.fonts?.ready.then(draw);
 }
 </script>
+</div>
 </body>
 </html>
