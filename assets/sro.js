@@ -14,7 +14,7 @@ const call = async (url, method = 'GET', body) => {
 };
 const wrap = v => typeof v == 'boolean' ? { booleanValue: v } : v instanceof Date ? { timestampValue: v.toISOString() } : { stringValue: String(v) };
 const pack = o => ({ fields: Object.fromEntries(Object.entries(o).map(([k, v]) => [k, wrap(v)])) });
-const open = d => ({ ...Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, v.booleanValue ?? v.stringValue ?? v.timestampValue ?? ''])), id: d.name.split('/').pop(), at: new Date(d.createTime) });
+const open = d => ({ ...Object.fromEntries(Object.entries(d.fields || {}).map(([k, v]) => [k, v.booleanValue ?? v.stringValue ?? (v.integerValue && +v.integerValue) ?? v.timestampValue ?? ''])), id: d.name.split('/').pop(), at: new Date(d.createTime) });
 
 const at = (coll, id) => `${DOCS}/${coll}/${encodeURIComponent(id)}`;
 
@@ -36,6 +36,8 @@ const live = {
   edit: (coll, id, o) => call(`${at(coll, id)}?${Object.keys(o).map(k => 'updateMask.fieldPaths=' + k).join('&')}`, 'PATCH', pack(o)).then(open),
   add: (coll, o) => call(`${DOCS}/${coll}`, 'POST', pack(o)).then(open),
   drop: (coll, id) => call(at(coll, id), 'DELETE'),
+  // Adds to the numbers kept for one day. Only admins may add more than one at a time.
+  tally: (day, o) => call(`${DOCS}:commit`, 'POST', { writes: [{ transform: { document: `projects/${PROJECT}/databases/(default)/documents/counts/${day}`, fieldTransforms: Object.entries(o).map(([k, n]) => ({ fieldPath: k, increment: { integerValue: String(n) } })) } }] }),
   // Several at once by their ids. The ones that do not exist are left out.
   some: async (coll, ids) => (await call(`${DOCS}:batchGet`, 'POST', { documents: ids.map(i => `projects/${PROJECT}/databases/(default)/documents/${coll}/${i}`) })).filter(x => x.found).map(x => open(x.found))
 };
