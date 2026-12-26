@@ -3,36 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Members | Soul Revival Outreach</title>
+<title>Join us | Soul Revival Outreach</title>
 <meta name="description" content="Join the Soul Revival Outreach family. Follow your intentions, read what we share and tell us how you would like to serve.">
 <meta property="og:title" content="Join the Soul Revival family">
 <meta property="og:description" content="Follow your intentions and grow with us.">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/font.css">
-<link rel="stylesheet" href="../assets/site.css">
-<script src="../assets/site.js" defer></script>
+<link rel="stylesheet" href="../assets/look.css">
+<script src="../assets/look.js" defer></script>
 </head>
-<body>
+<body class="pg">
 <style>
-.head{color:#fff;text-align:center}.head h1{font-size:clamp(34px,6.4vw,58px);padding:20px 20px 0;overflow-wrap:anywhere}.head p{max-width:32em;margin:12px auto 10px;padding:0 20px}
-main{max-width:1040px;margin:0 auto;padding:18px 20px 76px}
-h2{font-size:28px;margin-bottom:14px}
-#wait{text-align:center;padding:40px 0}
-.demo{background:#fff1e7;border-radius:12px;padding:12px 16px;margin-bottom:26px}
-/* Before signing in */
-#gate ul{list-style:none;margin:0 auto 34px;padding:0;max-width:760px;display:grid;gap:22px 48px}
-#gate li b{display:block;font-size:21px;line-height:1.25;margin-bottom:2px}
-#gate .in{text-align:center}#gate .in p{max-width:32em;margin:16px auto 0}
-@media(min-width:700px){#gate ul{grid-template-columns:1fr 1fr}}
+main{padding-top:6px}#hello{margin:18px 0 26px}#hello h1{font-size:clamp(30px,4.4vw,52px);overflow-wrap:anywhere}#hello p{margin-top:8px;color:var(--soft);font-size:18px}
+h2{font-size:28px;margin-bottom:14px}#wait{text-align:center;padding:40px 0}.demo{background:var(--peach);border-radius:16px;padding:12px 18px;margin-bottom:24px}
+#gate h1{font-size:clamp(32px,4.4vw,56px)}#gate .lead{margin:12px 0 22px}#gate>div:last-child{align-self:center;padding:10px 0}#gate .ph{min-height:640px;--h:130px}#in{width:100%;margin-top:18px}
+.trap{position:absolute;left:-9999px}.teams{border:0;margin:0;padding:0;display:grid;gap:10px}.teams label{position:relative;display:flex;align-items:center;gap:14px;min-height:74px;padding:12px 20px;border-radius:20px;background:var(--pale);cursor:pointer}
+.teams b{display:block;font-size:19px;line-height:1.25}.teams span{flex:1;font-size:16px;line-height:1.35}.teams i{flex:none;width:24px;height:24px;border-radius:50%;border:3px solid #5f7d96;background:#fff}.teams input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.teams label:has(:checked){background:var(--blue);color:#fff}.teams label:has(:checked) i{background:var(--orange);border-color:#fff}.teams label:has(:focus-visible){outline:3px solid var(--orange);outline-offset:2px}
+#gate .small{margin-top:12px;text-align:center}
 .bad{color:#a33200;font-weight:600}.small{font-size:15px;color:var(--soft)}
-.lead{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;background:var(--pale);border-radius:14px;padding:14px 18px;margin-bottom:28px;font-weight:600}
+#lead{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;background:var(--pale);border-radius:22px;padding:14px 18px;margin-bottom:28px;font-weight:600}
 .tel{display:flex;align-items:center;gap:10px}.tel>span{font-weight:600;min-width:3.2em}
 /* Forms */
 form{max-width:620px}
 #join form{margin:0 auto}
-.f{display:block;margin-bottom:18px}.f>b,legend{display:block;font-weight:600;margin-bottom:6px;padding:0}
-.f input,.f textarea,.f select,.pair select{width:100%;min-height:50px;padding:11px 14px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font:inherit;color:inherit}
-.f textarea{min-height:120px;resize:vertical;display:block}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
 .tick{display:flex;gap:12px;align-items:flex-start;padding:8px 0;cursor:pointer}
@@ -43,43 +38,38 @@ fieldset{border:0;margin:0 0 22px;padding:0;min-width:0}
 .two{display:grid;gap:48px}@media(min-width:900px){.two{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:72px}}
 .two section+section{margin-top:48px}
 #mine{list-style:none;margin:0;padding:0}
-#mine li{padding:18px 0;border-bottom:2px solid var(--pale)}#mine li:first-child{padding-top:0}
+#mine{display:grid;gap:12px}#mine li{padding:18px 20px;border-radius:22px;background:var(--pale)}
 #mine .m{white-space:pre-line;overflow-wrap:anywhere;margin:4px 0 0}
 .state{display:inline-flex;align-items:center;gap:8px;font-weight:700}
 .state::before{content:"";width:12px;height:12px;border-radius:50%;border:3px solid var(--sky)}
 .state.done::before{background:var(--orange);border-color:var(--orange)}
-.note{background:#fff1e7;border-radius:10px;padding:12px 14px;margin-top:12px;white-space:pre-line;overflow-wrap:anywhere}.note b{display:block}
+.note{background:#fff;border-radius:14px;padding:12px 14px;margin-top:12px;white-space:pre-line;overflow-wrap:anywhere}.note b{display:block}
 details{border-bottom:2px solid var(--pale)}summary{cursor:pointer;font-weight:700;font-size:19px;padding:14px 0}
 details p{white-space:pre-line;overflow-wrap:anywhere;padding-bottom:16px;max-width:64ch}
 .pale{background:var(--pale)}.red{background:#a33200;color:#fff}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 dl{margin:0 0 18px}dl div{padding:7px 0}dt{font-size:15px;color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
-.link{background:none;padding:0;min-height:44px;color:#a33200;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.link{background:none;padding:0;border-radius:4px;min-height:44px;color:#a33200;text-decoration:underline;text-underline-offset:4px;font-weight:600}
 .mail{background:var(--pale);border-radius:10px;padding:12px 14px;margin-bottom:18px}.mail b{display:block}.mail span{display:block;overflow-wrap:anywhere}.mail .link{color:var(--blue);min-height:36px}
 #said{font-weight:600;margin-bottom:22px}#said:empty{display:none}
 dialog{border:0;border-radius:18px;padding:26px;max-width:420px;color:var(--ink)}dialog::backdrop{background:#0b2a4ca8}dialog h2{font-size:24px;margin-bottom:10px}dialog div{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
-@media(max-width:600px){.head h1{font-size:28px;padding-top:12px}.head p{margin:8px auto 2px}main{padding:10px 16px 44px}h2{font-size:22px;margin-bottom:10px}#gate ul{gap:16px;margin-bottom:24px}#gate li b{font-size:18px}
-.f{margin-bottom:14px}.f input,.f textarea,.f select,.pair select{font-size:16px;min-height:46px;padding:8px 12px}.tick{padding:6px 0}.two{gap:36px}.two section+section{margin-top:36px}summary{font-size:17px;padding:12px 0}.small{font-size:13.5px}}
+@media(max-width:699px){#hello{margin:12px 0 20px}#hello p{font-size:16px;margin-top:4px}h2{font-size:21px;margin-bottom:10px}#gate{gap:14px}#gate .ph{min-height:150px;--h:52px;border-radius:0;margin:-6px -20px 0}#gate h1{font-size:30px}#gate .lead{margin:6px 0 14px}.teams label{min-height:70px;padding:10px 16px}.teams b{font-size:18px}.teams span{font-size:15px}.two{gap:36px}.two section+section{margin-top:36px}summary{font-size:17px;padding:12px 0}.small{font-size:14.5px}}
+@media(min-width:700px) and (max-width:959px){#gate .ph{min-height:340px}}
 </style>
-<header class="head pat">
-<div class="top"><a href="../"><img src="../assets/logo-map-white.svg" alt="Soul Revival Outreach home" width="648" height="185"></a>
-<nav aria-label="Main"><a href="../vision/">Vision</a><a href="../devotional/">Devotional</a><a href="../#share">Share</a><a href="../intentions/">Intentions</a><a href="./" aria-current="page">Members</a></nav></div>
-<h1 id="hi">You belong here</h1>
-<p id="sub">Join the Soul Revival family and grow with us.</p>
-<div class="sea" aria-hidden="true"><i></i><i></i><i></i></div>
-</header>
-<main>
+<header class="shell"><a class="logo" href="../"><img src="../assets/logo-blue.svg" alt="Soul Revival Outreach home" width="291" height="142"></a><nav aria-label="Main"><a href="../" class="first"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.500a.5.5 0 0 1-.5.5H15v-5.500H9V20H4.500a.5.5 0 0 1-.5-.5Z"/></svg></span>Home</a><a href="../devotional/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13.500c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500ZM12 6.500V20"/></svg></span>Devotional</a><a href="../intentions/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c2.300 2.400 3.200 4 3.200 5.500a3.200 3.200 0 0 1-6.400 0c0-1.500.9-3.100 3.200-5.500ZM12 11.200v2.300M8.500 13.500h7V21h-7Z"/></svg></span>Pray</a><a href="../share/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12.500V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6.500"/></svg></span>Share</a><a href="../vision/" class="big"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></span>Who we are</a><a href="../members/" class="join" aria-current="page"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 6.200a3 3 0 0 1 0 5.600M17.500 14.200A6 6 0 0 1 21 19"/></svg></span>Join</a></nav><a class="give" href="../give/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/></svg>Give</a></header>
+<main class="wrap">
+<div id="hello" hidden><h1 id="hi"></h1><p id="sub"></p></div>
 <p id="wait" role="status">One moment, please.</p>
 
-<section id="gate" hidden>
-<ul>
-<li><b>Follow your intentions</b>See when we have prayed for you, and read a note from the leaders.</li>
-<li><b>Hear from us</b>Choose the messages you want: devotionals, monthly notes, birthday wishes or events.</li>
-<li><b>Read with us</b>Teachings and guides that we share with members.</li>
-<li><b>Serve with us</b>Choose the media team, the teaching and evangelism team, or the music and singing team.</li>
-</ul>
-<div class="in"><button type="button" id="in">Continue with Google</button><p class="bad" id="bad" role="alert" hidden></p><p class="small">Your Google account gives us your email, so there is no new password to remember. We never see your Google password.</p><p class="small">It is free. You can still send cards, make photos and ask for prayers without an account.</p></div>
-</section>
+<section id="gate" class="side" hidden><div class="ph duo"><img src="../assets/together.jpg" alt="Hands of many people joined in a circle" style="object-position:50% 6%" onerror="this.remove()"><div class="wv sun" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<div><h1 id="gh">Where would you like to serve?</h1><p class="lead">We are one body with many parts. Whatever you bring, there is a place for it here.</p>
+<fieldset class="teams" id="teams"><legend class="trap">Choose a team</legend>
+<label><input type="radio" name="team" value="Media team"><span><b>Media</b>Film, take photos, edit and post</span><i></i></label>
+<label><input type="radio" name="team" value="Teaching and evangelism team"><span><b>Teaching and evangelism</b>Share the word and go out to people</span><i></i></label>
+<label><input type="radio" name="team" value="Music and singing team"><span><b>Music and singing</b>Sing, play and lead worship</span><i></i></label>
+<label><input type="radio" name="team" value=""><span><b>I am not sure yet</b>Join us and find your place</span><i></i></label></fieldset>
+<button type="button" id="in">Continue with Google</button><p class="bad" id="bad" role="alert" hidden></p>
+<p class="small"><b>Already a member? The same button signs you in.</b></p><p class="small">It is free. As a member you can follow your intentions and choose the messages you want. We never see your Google password.</p></div></section>
 
 <section id="join" hidden>
 <form id="form" novalidate>
@@ -125,13 +115,14 @@ dialog{border:0;border-radius:18px;padding:26px;max-width:420px;color:var(--ink)
 </div></div>
 </section>
 </main>
-<footer class="foot"><img src="../assets/logo-map-white.svg" alt="" width="648" height="185"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="../">Home</a><a href="../vision/">Vision</a><a href="../intentions/">Intentions</a><a href="../privacy/">Privacy</a><a href="../give/">Give</a><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a></nav></footer>
+<footer class="foot"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="../vision/">Who we are</a><a href="https://chat.whatsapp.com/CqRxQoHBaj9FOpSdefeyh7">WhatsApp</a><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a><a href="https://www.youtube.com/channel/UClNKVDB2SZu8RLSF257xCcw">YouTube</a><a href="https://t.me/soulrevivaloutreach">Telegram</a><a href="https://twitter.com/SROUTREACH">X</a><a href="../privacy/">Privacy</a></nav></footer>
 <script type="module">
 import {fillCountries,country,phoneCode,fullPhone} from '../assets/places.js';
 import {LIVE,db,access,start,signIn,signOut,removeUser,$,el,button,day,kinds,talents,months,sure} from '../assets/sro.js';
 let who=null,me=null,mine=[];
 const parts=['wait','gate','join','home'],show=p=>{for(const x of parts)$(x).hidden=x!=p};
-const title=(a,b)=>{$('hi').textContent=a;$('sub').textContent=b};
+const inside=v=>{try{v?localStorage.setItem('sro-in','1'):localStorage.removeItem('sro-in')}catch{}window.sroMember?.()};
+const title=(a,b)=>{$('hello').hidden=!a;$('hi').textContent=a;$('sub').textContent=b};
 const say=(i,t)=>{$(i).textContent=t;$(i).hidden=!t};
 fillCountries($('country'),'Choose your country');
 const dialled=()=>{$('code').textContent=/^\s*(\+|00)/.test($('phone').value)?'':phoneCode($('country').value);$('code').hidden=!$('code').textContent};
@@ -148,7 +139,7 @@ document.querySelectorAll('[name=age]').forEach(r=>r.onchange=()=>{$('kid').hidd
 const fill=()=>{const m=me||{};$('ft').textContent=me?'Change my details':'Tell us about yourself';$('save').textContent=me?'Save':'Join the family';$('back').hidden=!me;$('notnow').hidden=!!me;say('err','');
  $('mail').textContent=who.email;$('other').hidden=!!me;$('name').value=m.name||who.displayName||'';for(const k of ['phone','city','gname','gphone'])$(k).value=m[k]||'';if(m.country)$('country').value=m.country;dialled();
  const [bm,bd]=(m.birthday||'-').split('-');$('bm').value=bm;days();$('bd').value=bd;
- const g=(m.gifts||'').split(', ');$('gifts').querySelectorAll('input').forEach(i=>i.checked=g.includes(i.value));
+ let pick='';try{pick=sessionStorage.getItem('sro-team')||''}catch{}const g=(me?m.gifts||'':pick).split(', ');$('gifts').querySelectorAll('input').forEach(i=>i.checked=g.includes(i.value));
  for(const k of ['daily','monthly','greet','events'])$(k).checked=!!m[k];
  document.querySelectorAll('[name=age]').forEach(r=>r.checked=!!me&&(r.value=='1')==m.adult);$('kid').hidden=age()!='0';$('agree').checked=!!me};
 $('form').oninput=()=>say('err','');
@@ -170,7 +161,7 @@ const drawMine=()=>{mine.sort((a,b)=>b.at-a.at);$('none').hidden=!!mine.length;$
  if(r.note){const n=el('p','note');n.append(el('b','','From the leaders'),r.note);l.append(n)}
  l.append(button('link','Remove',async()=>{if(await sure('Remove this intention?','It will be deleted from your account and from the leaders’ list.','Remove'))try{await db.drop('intentions',r.id);mine=mine.filter(x=>x!=r);drawMine();$('said').textContent='Removed.'}catch{$('said').textContent='It was not removed. Please try again.'}}));
  return l}))};
-const home=async word=>{title('Welcome, '+first(),'We are glad you are here.');$('said').textContent=word||'';$('demo').hidden=LIVE;
+const home=async word=>{inside(true);title('Welcome, '+first(),'We are glad you are here.');$('said').textContent=word||'';$('demo').hidden=LIVE;
  const wants=[['daily','Daily devotional'],['monthly','Monthly message'],['greet','Birthday and goodwill wishes'],['events','Camps, meetings and events']].filter(([k])=>me[k]).map(x=>x[1]).join(', ');
  const [bm,bd]=(me.birthday||'').split('-');
  $('me').replaceChildren(...[['Name',me.name],['Email',me.email],['Phone',me.phone],['Country',country(me.country)],['State and town',me.city],['Birthday',bm?+bd+' '+months[bm-1]:''],['My team',me.gifts],['Messages I want',wants||'None']].filter(x=>x[1]).map(([a,b])=>{const d=el('div');d.append(el('dt','',a),el('dd','',b));return d}));
@@ -189,9 +180,9 @@ $('gone').onclick=async()=>{if(!await sure('Delete your account?','Your details 
  $('said').textContent='Deleting';$('said').scrollIntoView({block:'center'});
  try{for(const r of await db.mine('intentions'))await db.drop('intentions',r.id);await db.drop('members',who.uid);me=null}catch{$('said').textContent='Some of it was not deleted. Please check your internet and try again.';return}
  try{await removeUser()}catch{await signOut()}
- title('Your account is deleted','You are always welcome back.');show('gate')};
-$('in').onclick=async()=>{say('bad','');say('bad',await signIn()||'')};
-const arrive=async u=>{who=u;if(!u){me=null;$('lead').hidden=true;title('You belong here','Join the Soul Revival family and grow with us.');show('gate');return}
+ inside(false);title('Your account is deleted','You are always welcome back.');show('gate')};
+$('in').onclick=async()=>{say('bad','');try{sessionStorage.setItem('sro-team',document.querySelector('[name=team]:checked')?.value||'')}catch{}say('bad',await signIn()||'')};
+const arrive=async u=>{who=u;if(!u){me=null;$('lead').hidden=true;inside(false);title('','');show('gate');return}
  show('wait');try{me=await db.get('members',u.uid)}catch{$('wait').textContent='Your account did not load. Please check your internet and open this page again.';return}
  if(me)home();else{fill();title('Almost there','A few details, so we can know you and care for you.');show('join')}};
 start(arrive).catch(()=>{show('gate');say('bad','Sign in did not load. Please check your internet and open this page again.');$('in').disabled=true});
