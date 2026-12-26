@@ -13,6 +13,9 @@ button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10
 .pat{background:var(--blue) url(pattern.svg) 50% 0/150px 150px}
 .ic{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 
+/* Everything except the menu. It is swapped when you go to another page. */
+.view{display:contents}main:focus{outline:0}.face-s{background:var(--pale)}.shell .join span:not([data-k]) .ic{visibility:hidden}
+
 /* Finding your way. One menu: along the bottom on phones, down the side on tablets, across the top on computers. */
 .shell a{color:var(--ink);text-decoration:none}
 .logo img{display:block;height:42px;width:auto}
