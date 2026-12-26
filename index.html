@@ -4,116 +4,55 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Soul Revival Outreach</title>
-<meta name="description" content="Raising leaders, bringing souls into intimacy with Christ. Send a surprise card, make your photo and get to know Soul Revival Outreach.">
+<meta name="description" content="Raising leaders, bringing souls into intimacy with Christ. Read today’s devotional, ask for prayer, send a card and join Soul Revival Outreach.">
 <meta property="og:title" content="Soul Revival Outreach">
 <meta property="og:description" content="Raising leaders, bringing souls into intimacy with Christ.">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="assets/font.css">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="prefetch" href="cards/"><link rel="prefetch" href="frames/"><link rel="prefetch" href="intentions/">
-<script src="assets/site.js" defer></script>
+<link rel="stylesheet" href="assets/look.css">
+<link rel="prefetch" href="devotional/"><link rel="prefetch" href="intentions/"><link rel="prefetch" href="members/">
+<script src="assets/look.js" defer></script>
 </head>
-<body>
-
+<body class="pg">
 <style>
-.hero{--s:clamp(220px,25vw,330px);position:relative;overflow:hidden;color:#fff;min-height:min(100svh,960px);display:flex;flex-direction:column}
-.hero .top{width:100%}
-.hero .say{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:clamp(18px,4vh,48px) 20px clamp(110px,13vw,180px);text-align:center}
-.hero h1{font-size:clamp(38px,7.4vw,76px);letter-spacing:-.02em}
-.hero .say p{font-size:clamp(17px,2.2vw,21px);max-width:34em;margin:20px auto 26px}
-.go{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.sun{position:absolute;left:50%;bottom:calc(var(--s)*.62);width:clamp(620px,62vw,900px);max-width:none;transform:translateX(-50%);overflow:visible;z-index:0}
-.disc{animation:rise 9s ease-in-out infinite alternate;will-change:transform}
-@keyframes rise{to{transform:translateX(-50%) translateY(-12px)}}
-.hero .sea{margin-top:auto;z-index:1;height:var(--s)}
+main{display:grid;gap:32px;padding-top:6px}
+.hero{position:relative;display:flex;flex-direction:column;border-radius:34px;overflow:hidden;background:var(--night);color:#fff;text-decoration:none}
+.hero .ph{height:clamp(300px,33vw,430px);--h:clamp(80px,9vw,118px)}
+.hero .say{padding:4px 48px 42px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:22px 40px}.hero .say>div{flex:1 1 420px;display:flex;flex-direction:column;gap:9px}
+.hero p{font-size:19px}.hero .when{font-weight:600;color:var(--amber);font-size:18px}.hero h1{font-size:clamp(36px,4.8vw,64px);line-height:1.02;letter-spacing:-.02em}
+.do h2{font-size:26px;margin-bottom:16px}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}@media(min-width:1120px){.four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.four a{display:flex;flex-direction:column;gap:5px;padding:24px;border-radius:24px;background:var(--pale);color:var(--ink);text-decoration:none;transition:background .2s}.four a:hover{background:#d3e4f0}
+.four .ic{width:34px;height:34px;color:var(--blue);margin-bottom:12px}.four b{font-size:21px;line-height:1.2}.four span{color:var(--soft);font-size:16px;line-height:1.4}
+.about .ph{min-height:380px;--h:84px}.about>div:last-child{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}.about h2{font-size:clamp(28px,3.4vw,42px)}.about p{font-size:18px;color:var(--soft)}
+.meet{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px 40px;list-style:none;margin:0;padding:8px 0}.meet b{display:block;font-size:22px;line-height:1.25}.meet li{color:var(--soft)}.meet b{color:var(--ink)}
+@media(max-width:699px){main{gap:26px;padding-top:4px}.hero{border-radius:26px}.hero .ph{height:210px;--h:48px}.hero .say{padding:4px 20px 20px;gap:14px}.hero .say>div{flex-basis:100%;gap:6px}.hero h1{font-size:30px}.hero p{font-size:16px}.hero .when{font-size:15px}.hero .btn{width:100%}
+.do h2{font-size:20px;margin-bottom:12px}.four{gap:10px}.four a{flex-direction:row;align-items:center;gap:12px;min-height:76px;padding:12px 14px;border-radius:20px}.four .ic{width:28px;height:28px;margin:0}.four b{font-size:17px;font-weight:600}.four span{display:none}
+.about{gap:18px}.about .ph{min-height:220px;--h:50px}.about h2{font-size:26px}.about p{font-size:16px}.about>div:last-child{gap:12px}.meet{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 16px;font-size:15px;line-height:1.4}.meet b{font-size:18px}}
 </style>
-<div class="hero pat">
-<div class="top"><a href="./"><img src="assets/logo-map-white.svg" alt="Soul Revival Outreach home" width="648" height="185"></a>
-<nav aria-label="Main"><a href="vision/">Vision</a><a href="devotional/">Devotional</a><a href="#share">Share</a><a href="intentions/">Intentions</a><a href="members/">Members</a></nav></div>
-<div class="say"><h1>Raising leaders, bringing souls into intimacy with Christ</h1>
-<p>2027 is our year with the God of Possibilities, who makes a way in the sea.</p>
-<div class="go"><a class="btn" href="cards/">Send a surprise card</a><a class="btn b3" href="frames/">Make your photo</a></div></div>
-<svg class="sun" viewBox="0 0 1000 420" aria-hidden="true"><g id="rays" fill="#F7B15C" fill-opacity=".1"></g></svg><svg class="sun disc" viewBox="0 0 1000 420" aria-hidden="true"><circle cx="500" cy="330" r="190" fill="#a85a2c" fill-opacity=".55"/><circle cx="500" cy="330" r="146" fill="#F46801"/><circle cx="500" cy="330" r="102" fill="#F7B15C"/><circle cx="500" cy="330" r="62" fill="#FFE9BF"/></svg>
-<div class="sea" aria-hidden="true"><i></i><i></i><i></i></div>
-</div>
-
-<style>
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-.today{padding-top:clamp(20px,4vw,48px)}.today a{display:grid;border-radius:22px;overflow:hidden;background:#fff1e7;color:var(--ink);text-decoration:none}.today div{padding:26px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}.today h2{font-size:clamp(26px,3.6vw,40px)}.today p:first-child{font-weight:600;color:#b54c00}.today .btn{margin-top:10px}.today img{display:block;width:100%;height:100%;max-height:340px;object-fit:cover}@media(min-width:800px){.today a:has(img:not([hidden])){grid-template-columns:1fr 1fr}.today div{padding:36px;justify-content:center}}
-.do{padding-top:clamp(20px,4vw,48px);padding-bottom:clamp(48px,8vw,96px)}
-.do h2,.about h2,.join h2{font-size:clamp(32px,5vw,52px)}
-.do>p{margin:12px 0 34px;max-width:36em}
-.two{display:grid;gap:24px}@media(min-width:800px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tile{display:flex;flex-direction:column;border-radius:22px;overflow:hidden;text-decoration:none;color:var(--ink);background:var(--pale)}
-.tile svg{display:block;width:100%;height:auto}
-.tile div{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;flex:1}
-.tile h3{font-size:28px}.tile .btn{margin-top:auto}
-.tile p{margin-bottom:8px}
-@media(min-width:800px){.wide{grid-column:1/-1;flex-direction:row}.wide svg{width:50%}.wide div{justify-content:center}.wide .btn{margin-top:0}}
-.lift{transition:transform .5s cubic-bezier(.3,.9,.4,1)}.tile:hover .lift{transform:translateY(-14px)}
-</style>
-<main>
-<section class="wrap today" id="today" hidden><a href="devotional/"><img id="tpic" alt="" hidden><div><p>Today’s devotional</p><h2 id="tt"></h2><p id="tv"></p><span class="btn">Read it</span></div></a></section>
-<section class="wrap do" id="share"><h2>Something to share today</h2><p>Small ways to make someone smile and to tell your friends about us. They are free and need no account.</p>
-<div class="two">
-<a class="tile" href="cards/"><svg viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="560" height="320" fill="#134877"/><g class="lift"><rect x="150" y="46" width="260" height="190" rx="10" fill="#0b2a4c"/><path fill="#fff" d="M280 62C282 92 287 98 318 102 287 106 282 112 280 158 278 112 273 106 242 102 273 98 278 92 280 62Z"/><path fill="#F46801" d="M280 86 285 98 297 102 285 107 280 120 275 107 263 102 275 98Z"/><g fill="#fff"><circle cx="190" cy="84" r="3"/><circle cx="366" cy="78" r="3"/><circle cx="210" cy="132" r="2"/><circle cx="350" cy="136" r="2"/></g></g><path fill="#d4e4f0" d="M120 160 280 50 440 160V170H120Z" opacity="0"/><path fill="#fff" d="M116 146 280 254 444 146V300a12 12 0 0 1-12 12H128a12 12 0 0 1-12-12Z"/><path d="M122 306 244 232M438 306 316 232" stroke="#b9d0e2" stroke-width="3"/><circle cx="280" cy="254" r="26" fill="#F46801"/><path fill="#fff" d="M280 268c-26-16-16-30-7-28 4 1 6 4 7 6 1-2 3-5 7-6 9-2 19 12-7 28Z"/></svg>
-<div><h3>Surprise cards</h3><p>Write a message for someone. They get a link, open an envelope and your card plays them a tune.</p><span class="btn">Send a card</span></div></a>
-<a class="tile" href="frames/"><svg viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="560" height="320" fill="#F46801"/><circle cx="280" cy="160" r="190" fill="#f98330"/><g class="lift"><circle cx="280" cy="164" r="132" fill="#134877"/><clipPath id="c"><circle cx="280" cy="164" r="108"/></clipPath><g clip-path="url(#c)"><rect x="160" y="40" width="240" height="250" fill="#cfe5f2"/><path fill="#2f7fb5" d="M196 290c0-64 34-92 84-92s84 28 84 92Z"/><path fill="#6b4030" d="M262 176h36v34q-18 16-36 0Z"/><circle cx="280" cy="146" r="42" fill="#6b4030"/><path fill="#2b1712" d="M236 146c-6-60 94-60 88 0-8-26-28-30-44-30s-36 4-44 30Z"/><path d="M264 160q16 16 32 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g><circle cx="280" cy="164" r="110" fill="none" stroke="#fff" stroke-width="7"/><path fill="#134877" d="M166 236q114 44 228 0-34 60-114 60t-114-60Z"/><text x="280" y="280" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="22" fill="#fff">Soul Reviver</text></g></svg>
-<div><h3>Photo frames</h3><p>Put your picture in a Soul Revival frame for your profile or status. Your photo never leaves your phone.</p><span class="btn">Make your photo</span></div></a>
-<a class="tile wide" href="intentions/"><svg viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="560" height="320" fill="#0b2a4c"/><g class="lift"><g fill="none" stroke="#cfe5f2" stroke-width="8" stroke-linecap="round" opacity=".55"><path d="M246 152C214 116 268 90 240 40"/><path d="M280 142C312 104 254 80 286 24"/><path d="M314 152C342 120 296 92 326 48"/></g></g><path fill="#F7B15C" d="M218 182q62-38 124 0Z"/><path fill="#F46801" d="M244 182q36-22 72 0Z"/><path fill="#CD955F" d="M196 182H364q-4 62-56 72v14H252V254q-52-10-56-72Z"/><path fill="#CD955F" d="M230 264H330v12H230Z"/></svg>
-<div><h3>Send your intention</h3><p>Tell us what you want us to pray for. We pray over every intention and burn them with incense.</p><span class="btn">Write your intention</span></div></a>
-</div></section>
-
-<style>
-.about{background:var(--night);color:#fff;padding:10px 0 clamp(56px,8vw,104px)}
-.about .in{display:grid;gap:36px}@media(min-width:860px){.about .in{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px}}
-.about .t p{margin-top:18px;font-size:19px}.about .btn{margin-top:24px}
-.list{list-style:none;margin:0;padding:0;display:grid;gap:26px 28px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
-.list svg{width:56px;height:56px;display:block;margin-bottom:10px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
-.list b{display:block;font-size:23px;line-height:1.2}
-.flip{background:#fff}.flip .sea{height:clamp(90px,12vw,160px)}
-</style>
-<div class="flip"><div class="sea dark" aria-hidden="true"><i></i><i></i><i></i></div></div>
-<section class="about" id="about"><div class="wrap in"><div class="t"><h2>Who we are</h2>
-<p>Soul Revival Outreach is founded on evangelism, outreach and love. We help people grow closer to Christ, and we raise leaders who do the same for others.</p>
-<p>We are a family. People meet God here through faith, service, fellowship and genuine love.</p><a class="btn" href="vision/">Read our vision</a></div>
-<ul class="list">
-<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 16C24 9 13 9 5 12V52c8-3 19-3 27 3 8-6 19-6 27-3V12C51 9 40 9 32 16ZV55"/><path d="M45 20V38M39 26H51" stroke="#F46801"/></svg><b>Meetings</b>Prayer and teaching, week after week</li>
-<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M52 40A24 24 0 1 1 26 10 20 20 0 0 0 52 40Z"/><path fill="#F46801" stroke="none" d="M46 8 49 16 57 19 49 22 46 30 43 22 35 19 43 16Z"/></svg><b>All nights</b>Watching and praying together</li>
-<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12 60 54H4ZM27 5 32 12 37 5"/><path fill="#F46801" stroke="#F46801" d="M32 30 44 54H20Z"/></svg><b>Camps</b>Days set apart to meet God</li>
-<li><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 28C14 2 50 2 50 28M6 28H58L52 56H12ZM24 28 26 56M40 28 38 56"/><path d="M9 41H55" stroke="#F46801"/></svg><b>Picnics and recreation</b>Food, games and friendship</li>
-</ul></div></section>
-
-<style>
-.help{padding-top:clamp(44px,7vw,84px);padding-bottom:clamp(44px,7vw,84px)}.help h2{font-size:clamp(26px,4.4vw,46px)}.help p{max-width:38em;margin:12px 0 22px}
-.join{background:var(--orange);color:var(--night);text-align:center;padding:clamp(48px,8vw,92px) 20px}
-.join p{max-width:32em;margin:14px auto 26px;font-size:19px}
-.find{display:flex;flex-wrap:wrap;justify-content:center;gap:0 26px;margin-top:22px}.find a{color:inherit;font-weight:600;padding:11px 0;text-underline-offset:4px}
-</style>
-<section class="wrap help"><h2>Help us reach more people</h2><p>We are raising a media team to share the love of Christ online and at our outreaches. See the equipment we need and how you can give.</p><a class="btn b2" href="give/">Support the work</a></section>
-<section class="join" id="join"><h2>Come and pray with us</h2><p>You are welcome here, whether you have prayed all your life or are only starting. Join our WhatsApp group to know when we next meet, or open a free account to follow your intentions.</p><div class="go"><a class="btn b2" href="https://chat.whatsapp.com/CqRxQoHBaj9FOpSdefeyh7">Join us on WhatsApp</a><a class="btn b3" href="members/">Open an account</a></div>
-<nav class="find" aria-label="Find us online"><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a><a href="https://www.facebook.com/groups/787948219087094/">Facebook community</a><a href="https://www.youtube.com/channel/UClNKVDB2SZu8RLSF257xCcw">YouTube</a><a href="https://t.me/soulrevivaloutreach">Telegram</a><a href="https://twitter.com/SROUTREACH">X</a></nav></section>
-<style>
-@media(max-width:600px){
-.hero{--s:170px;min-height:min(92svh,680px)}.hero .say{padding:20px 18px 96px}.hero h1{font-size:31px}.hero .say p{font-size:15.5px;margin:12px auto 18px}.go{gap:8px}
-.do{padding-top:14px;padding-bottom:40px}.do h2,.about h2,.join h2{font-size:26px}.do>p{margin:8px 0 18px}.two{gap:14px}
-.tile{border-radius:16px}.tile>svg{aspect-ratio:560/250}.tile div{padding:16px 18px 18px;gap:6px}.tile h3{font-size:21px}.tile p{margin-bottom:6px}
-.flip .sea{height:80px}.about{padding-bottom:44px}.about .in{gap:26px}.about .t p{font-size:15.5px;margin-top:10px}
-.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;font-size:14px}.list svg{width:40px;height:40px;margin-bottom:6px}.list b{font-size:17px}
-.join{padding:40px 18px}.join p{font-size:15.5px;margin:10px auto 18px}}
-</style>
+<header class="shell"><a class="logo" href="./"><img src="assets/logo-blue.svg" alt="Soul Revival Outreach home" width="291" height="142"></a><nav aria-label="Main"><a href="./" class="first" aria-current="page"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.500a.5.5 0 0 1-.5.5H15v-5.500H9V20H4.500a.5.5 0 0 1-.5-.5Z"/></svg></span>Home</a><a href="devotional/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13.500c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500ZM12 6.500V20"/></svg></span>Devotional</a><a href="intentions/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c2.300 2.400 3.200 4 3.200 5.500a3.200 3.200 0 0 1-6.400 0c0-1.500.9-3.100 3.200-5.500ZM12 11.200v2.300M8.500 13.500h7V21h-7Z"/></svg></span>Pray</a><a href="share/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12.500V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6.500"/></svg></span>Share</a><a href="vision/" class="big"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></span>Who we are</a><a href="members/" class="join"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 6.200a3 3 0 0 1 0 5.600M17.500 14.200A6 6 0 0 1 21 19"/></svg></span>Join</a></nav><a class="give" href="give/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/></svg>Give</a></header>
+<main class="wrap">
+<section class="hero"><div class="ph"><img id="hp" src="assets/mountain.jpg" alt="Friends helping one another climb a mountain at sunrise" style="object-position:60% 34%" onerror="this.remove()" fetchpriority="high"><div class="wv" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<div class="say"><div><p class="when" id="hw">2027, our year with the God of Possibilities</p><h1 id="ht">He makes a way in the sea</h1><p id="hv">Isaiah 43:16</p></div><a class="btn" id="hb" href="devotional/">Open the devotional</a></div></section>
+<section class="do"><h2>What would you like to do?</h2><div class="four">
+<a href="intentions/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c2.300 2.400 3.200 4 3.200 5.500a3.200 3.200 0 0 1-6.400 0c0-1.500.9-3.100 3.200-5.500ZM12 11.200v2.300M8.500 13.500h7V21h-7Z"/></svg><b>Ask for prayer</b><span>We pray over every intention.</span></a>
+<a href="cards/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.500" width="18" height="13" rx="2"/><path d="m3.500 7 8.500 6.500L20.500 7"/></svg><b>Send a card</b><span>A surprise that opens with music.</span></a>
+<a href="frames/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8.500A1.500 1.500 0 0 1 5.500 7H8l1.500-2.500h5L16 7h2.500A1.500 1.500 0 0 1 20 8.500v9a1.500 1.500 0 0 1-1.500 1.500h-13A1.500 1.500 0 0 1 4 17.500Z"/><circle cx="12" cy="13" r="3.400"/></svg><b>Frame a photo</b><span>For your profile or your status.</span></a>
+<a href="members/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 6.200a3 3 0 0 1 0 5.600M17.500 14.200A6 6 0 0 1 21 19"/></svg><b>Join a team</b><span>Media, teaching or music.</span></a></div></section>
+<section class="band new"><div><h2>There is a place for you here</h2><p>Join the media team, the teaching and evangelism team, or music and singing.</p></div><div class="acts"><a class="btn" href="members/">Join a team</a><a class="btn b3" href="give/">Support the work</a></div><div class="wv night" aria-hidden="true"><i></i><i></i><i></i></div></section>
+<section class="side about" id="about"><div class="ph"><img src="assets/cross.jpg" alt="Friends making a cross with their hands against the sky" style="object-position:50% 38%" onerror="this.remove()"><div class="wv" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<div><h2>Raising leaders, bringing souls into intimacy with Christ</h2><p>Soul Revival Outreach is founded on evangelism, outreach and love. We are a family. People meet God here through faith, service, fellowship and genuine love.</p><div class="acts"><a class="btn b2" href="vision/">Read our vision</a><a class="btn b4" href="https://chat.whatsapp.com/CqRxQoHBaj9FOpSdefeyh7">Join us on WhatsApp</a></div></div></section>
+<ul class="meet"><li><b>Meetings</b>Prayer and teaching, week after week</li><li><b>All nights</b>Watching and praying together</li><li><b>Camps</b>Days set apart to meet God</li><li><b>Picnics and recreation</b>Food, games and friendship</li></ul>
 </main>
-<footer class="foot"><img src="assets/logo-map-white.svg" alt="" width="648" height="185"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="privacy/">Privacy</a><a href="intentions/">Intentions</a><a href="cards/">Cards</a><a href="frames/">Photo frames</a><a href="give/">Give</a><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a></nav></footer>
-<script>
-document.getElementById('rays').innerHTML=Array.from({length:24},(_,i)=>`<path d="M500 330 470-700H530Z" transform="rotate(${i*15} 500 330)"/>`).join('');
-</script>
+<footer class="foot"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="vision/">Who we are</a><a href="https://chat.whatsapp.com/CqRxQoHBaj9FOpSdefeyh7">WhatsApp</a><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a><a href="https://www.youtube.com/channel/UClNKVDB2SZu8RLSF257xCcw">YouTube</a><a href="https://t.me/soulrevivaloutreach">Telegram</a><a href="https://twitter.com/SROUTREACH">X</a><a href="privacy/">Privacy</a></nav></footer>
 <script type="module">
 // Shows today's devotional when there is one
 import {db} from './assets/sro.js';
 import {today} from './assets/words.js';
 const $=i=>document.getElementById(i),d=await db.get('devotionals',today()).catch(()=>null);
-if(d){$('tt').textContent=d.title;$('tv').textContent=d.verse?'“'+d.verse+'” '+(d.ref||''):'';$('today').hidden=false;
- if(d.shape){const p=await db.get('pictures',d.id).catch(()=>null);if(p&&/^data:image\//.test(p.data)){$('tpic').src=p.data;$('tpic').hidden=false}}}
+if(d){$('hw').textContent='Today, '+new Date(d.id+'T12:00').toLocaleDateString('en-GB',{day:'numeric',month:'long'});$('ht').textContent=d.title;$('hv').textContent=d.ref||'';$('hv').hidden=!d.ref;$('hb').textContent='Read today’s devotional';
+ if(d.shape){const p=await db.get('pictures',d.id).catch(()=>null);if(p&&/^data:image\//.test(p.data)){let i=$('hp');if(!i){i=new Image();document.querySelector('.hero .ph').prepend(i)}i.src=p.data;i.alt='';i.style.objectPosition='50% 40%'}}}
 </script>
 </body>
 </html>
