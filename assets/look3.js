@@ -43,3 +43,9 @@ if (seek) {
   seek.onclick = open;
   addEventListener('keydown', e => { if ((e.key == '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) || (e.key == 'k' && (e.ctrlKey || e.metaKey))) { if (!document.querySelector('dialog[open]')) { e.preventDefault(); open(); } } });
 }
+
+// Counts visits and what people do, as numbers only. Nothing about the person is kept.
+const tell = import('./count.js').catch(() => null);
+window.sroCount = (...k) => tell.then(c => c?.count(...k));
+if (!location.pathname.includes('/admin')) calm(() => tell.then(c => c?.view()));
+document.addEventListener('click', e => { if (e.target.closest?.('a[href*="chat.whatsapp.com"]')) window.sroCount('whatsapp'); });
