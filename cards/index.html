@@ -160,7 +160,7 @@ $('idea').onclick=()=>{const ids=Object.values(cards).map(c=>c.idea),m=$('msg');
 let made={};
 $('form').onsubmit=async e=>{e.preventDefault();const a=read(),miss=!a[1]?['to','Please write the name of the person it is for.']:!a[2]?['msg','Please write a message, or press “Give me an idea”.']:null;
  if(miss){$('err').textContent=miss[1];$('err').hidden=false;$(miss[0]).focus();return}
- const full=enc(a);if(made.full!==full||!made.short){$('go').disabled=true;$('go').textContent='Creating your card';made={full,short:null};try{if(LIVE)made.short=await store(a)}catch{}$('go').disabled=false;$('go').textContent='Create my card';if(enc(read())!==full)return}
+ const full=enc(a);if(made.full!==full||!made.short){$('go').disabled=true;$('go').textContent='Creating your card';made={full,short:null};try{if(LIVE)made.short=await store(a)}catch{}window.sroCount?.('card');$('go').disabled=false;$('go').textContent='Create my card';if(enc(read())!==full)return}
  const url=SITE+'#'+(made.short||full);$('link').value=url;$('wa').href='https://wa.me/?text='+encodeURIComponent(a[1]+', I have a surprise for you. Tap to open it: '+url);
  $('note').textContent=LIVE?'Copy the link and send it to '+a[1]+'.':'This is a preview, so the link will only work after the page goes on the website. Press “See it open” to try it now.';
  $('priv').textContent=made.short?'Your message is saved with Soul Revival Outreach so that the link can stay short. Anyone who has the link can read the card.':'Your message is kept inside the link and is not saved by us. Anyone who has the link can read the card.';
