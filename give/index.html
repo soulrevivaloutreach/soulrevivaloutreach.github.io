@@ -44,7 +44,7 @@ import {db,$,el} from '../assets/sro.js';
 import {loadNeeds} from '../assets/needs.js';
 db.get('site','bank').catch(()=>null).then(b=>{if(!b){$('wt').textContent='Write to us and we will tell you how to give.';$('wa').hidden=false;return}
  $('wait').hidden=true;$('have').hidden=false;$('num').textContent=b.number.replace(/^(\d{3})(\d{3})(\d{4})$/,'$1 $2 $3');$('bn').textContent=b.bank;$('an').textContent=b.name;if(b.abroad){$('abroad').textContent='From outside Nigeria: '+b.abroad;$('abroad').hidden=false}
- $('copy').onclick=async()=>{let t='Copied';try{await navigator.clipboard.writeText(b.number)}catch{t='Press and hold the number to copy'}$('copy').textContent=t;setTimeout(()=>$('copy').textContent='Copy account number',2200)}});
+ $('copy').onclick=async()=>{let t='Copied';try{await navigator.clipboard.writeText(b.number);window.sroCount?.('copied')}catch{t='Press and hold the number to copy'}$('copy').textContent=t;setTimeout(()=>$('copy').textContent='Copy account number',2200)}});
 $('needs').append(...(await loadNeeds()).map(g=>{const d=el('div'),u=el('ul');u.append(...g.items.map(i=>{const l=el('li',i.got?'got':'',i.name);if(i.got)l.append(el('span','','Received'));return l}));d.append(el('h3','',g.title),u);return d}));
 </script>
 </body>
