@@ -10,7 +10,7 @@
 <link rel="icon" href="assets/icon.svg?v=2" type="image/svg+xml">
 <link rel="stylesheet" href="assets/font.css">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="prefetch" href="cards/"><link rel="prefetch" href="frames/">
+<link rel="prefetch" href="cards/"><link rel="prefetch" href="frames/"><link rel="prefetch" href="intentions/">
 <script src="assets/site.js" defer></script>
 </head>
 <body>
@@ -29,7 +29,7 @@
 </style>
 <div class="hero pat">
 <div class="top"><a href="./"><img src="assets/logo-map-white.svg" alt="Soul Revival Outreach home" width="648" height="185"></a>
-<nav aria-label="Main"><a href="cards/">Cards</a><a href="frames/">Photo frames</a><a href="#about">About</a><a href="#join">Join us</a></nav></div>
+<nav aria-label="Main"><a href="cards/">Cards</a><a href="frames/">Photo frames</a><a href="intentions/">Intentions</a><a href="#join">Join us</a></nav></div>
 <div class="say"><h1>Raising leaders, bringing souls into intimacy with Christ</h1>
 <p>2027 is our year with the God of Possibilities, who makes a way in the sea.</p>
 <div class="go"><a class="btn" href="cards/">Send a surprise card</a><a class="btn b3" href="frames/">Make your photo</a></div></div>
@@ -48,6 +48,7 @@
 .tile div{padding:24px 26px 28px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;flex:1}
 .tile h3{font-size:28px}.tile .btn{margin-top:auto}
 .tile p{margin-bottom:8px}
+@media(min-width:800px){.wide{grid-column:1/-1;flex-direction:row}.wide svg{width:50%}.wide div{justify-content:center}.wide .btn{margin-top:0}}
 .lift{transition:transform .5s cubic-bezier(.3,.9,.4,1)}.tile:hover .lift{transform:translateY(-14px)}
 </style>
 <main>
@@ -57,6 +58,8 @@
 <div><h3>Surprise cards</h3><p>Write a message for someone. They get a link, open an envelope and your card plays them a tune.</p><span class="btn">Send a card</span></div></a>
 <a class="tile" href="frames/"><svg viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="560" height="320" fill="#F46801"/><circle cx="280" cy="160" r="190" fill="#f98330"/><g class="lift"><circle cx="280" cy="164" r="132" fill="#134877"/><clipPath id="c"><circle cx="280" cy="164" r="108"/></clipPath><g clip-path="url(#c)"><rect x="160" y="40" width="240" height="250" fill="#cfe5f2"/><path fill="#2f7fb5" d="M196 290c0-64 34-92 84-92s84 28 84 92Z"/><path fill="#6b4030" d="M262 176h36v34q-18 16-36 0Z"/><circle cx="280" cy="146" r="42" fill="#6b4030"/><path fill="#2b1712" d="M236 146c-6-60 94-60 88 0-8-26-28-30-44-30s-36 4-44 30Z"/><path d="M264 160q16 16 32 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></g><circle cx="280" cy="164" r="110" fill="none" stroke="#fff" stroke-width="7"/><path fill="#134877" d="M166 236q114 44 228 0-34 60-114 60t-114-60Z"/><text x="280" y="280" text-anchor="middle" font-family="Bricolage Grotesque,sans-serif" font-weight="700" font-size="22" fill="#fff">Soul Reviver</text></g></svg>
 <div><h3>Photo frames</h3><p>Put your picture in a Soul Revival frame for your profile or status. Your photo never leaves your phone.</p><span class="btn">Make your photo</span></div></a>
+<a class="tile wide" href="intentions/"><svg viewBox="0 0 560 320" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="560" height="320" fill="#0b2a4c"/><g class="lift"><g fill="none" stroke="#cfe5f2" stroke-width="8" stroke-linecap="round" opacity=".55"><path d="M246 152C214 116 268 90 240 40"/><path d="M280 142C312 104 254 80 286 24"/><path d="M314 152C342 120 296 92 326 48"/></g></g><path fill="#F7B15C" d="M218 182q62-38 124 0Z"/><path fill="#F46801" d="M244 182q36-22 72 0Z"/><path fill="#CD955F" d="M196 182H364q-4 62-56 72v14H252V254q-52-10-56-72Z"/><path fill="#CD955F" d="M230 264H330v12H230Z"/></svg>
+<div><h3>Send your intention</h3><p>Tell us what you want us to pray for. We pray over every intention and burn them with incense.</p><span class="btn">Write your intention</span></div></a>
 </div></section>
 
 <style>
@@ -96,7 +99,7 @@
 .join{padding:40px 18px}.join p{font-size:15.5px;margin:10px auto 18px}}
 </style>
 </main>
-<footer class="foot"><img src="assets/logo-map-white.svg" alt="" width="648" height="185"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="cards/">Cards</a><a href="frames/">Photo frames</a><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a></nav></footer>
+<footer class="foot"><img src="assets/logo-map-white.svg" alt="" width="648" height="185"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="intentions/">Intentions</a><a href="cards/">Cards</a><a href="frames/">Photo frames</a><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a></nav></footer>
 <script>
 document.getElementById('rays').innerHTML=Array.from({length:24},(_,i)=>`<path d="M500 330 470-700H530Z" transform="rotate(${i*15} 500 330)"/>`).join('');
 </script>
