@@ -1,0 +1,69 @@
+// The Frames tab of the dashboard. A leader uploads a finished design, shows where the photo and the name go, and publishes it.
+import { db, $, el, button, day, sure } from './sro.js';
+import { custom, paint, ready } from './designs.js';
+import { today } from './words.js';
+let all = [], e = null, sample = null, box, W, H;
+const load = s => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = s; });
+const note = t => { $('fsay').textContent = t; };
+const field = (label, input) => { const l = el('label'); l.append(el('b', '', label), input); return l; };
+const pick = (id, list) => { const s = el('select'); s.id = id; s.append(...list.map(([v, t]) => new Option(t, v))); return s; };
+const state = f => f.hidden ? 'Hidden' : f.until && f.until < today() ? 'Finished on ' + day(new Date(f.until + 'T12:00')) : 'Showing' + (f.until ? ' until ' + day(new Date(f.until + 'T12:00')) : '');
+
+const list = () => { const u = $('flist'); $('fnone').hidden = !!all.length; u.replaceChildren(...all.sort((a, b) => b.at - a.at).map(f => {
+  const l = el('li'), i = new Image(), t = el('div'), s = el('div', 'side'); i.src = f.thumb; i.alt = ''; t.append(el('h2', '', f.title), el('p', 'k', (f.group == 'event' ? 'Event' : 'Profile and status') + '. ' + state(f)));
+  s.append(button('line', 'Change', () => edit(f)), button('line', f.hidden ? 'Show' : 'Hide', async () => { try { await db.edit('frames', f.id, { hidden: !f.hidden }); f.hidden = !f.hidden; list(); note(f.hidden ? 'Hidden. People no longer see it.' : 'People can use it now.'); } catch { note('It did not save. Please try again.'); } }),
+    button('quiet', 'Delete', async () => { if (await sure('Delete “' + f.title + '”?', 'People will no longer be able to choose it. Pictures they already saved stay with them.', 'Delete')) try { await db.drop('frames', f.id); await db.drop('framepics', f.id).catch(() => {}); all = all.filter(x => x != f); list(); note('Deleted.'); } catch { note('It did not delete. Please try again.'); } }));
+  l.append(i, t, s); return l; })); };
+
+const page = () => { const p = $('p-frames'); p.replaceChildren();
+  p.append(el('p', 'hint', 'Upload the design for a camp or any event, and people can put their own photo and name on it. Your seven built in frames are always there.'));
+  const up = el('div', 'acts'), f = el('input'); f.type = 'file'; f.id = 'ffile'; f.accept = 'image/png,image/jpeg,image/webp'; f.hidden = true; f.onchange = () => { take(f.files[0]); f.value = ''; };
+  up.append(button('', 'Upload a design', () => f.click()), f); up.id = 'fup'; const say = el('p', 'told'); say.id = 'fsay'; say.setAttribute('role', 'status');
+  const u = el('ul', 'rows frs'); u.id = 'flist'; const none = el('p', 'none', 'Nothing uploaded yet.'); none.id = 'fnone'; const ed = el('div'); ed.id = 'fed'; ed.hidden = true; p.append(up, say, ed, u, none); };
+
+// Looks for the biggest see through space in the design, which is where the photo should go
+const space = i => { const w = 180, h = Math.round(w * H / W), c = el('canvas'); c.width = w; c.height = h; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(i, 0, 0, w, h); const d = x.getImageData(0, 0, w, h).data, seen = new Uint8Array(w * h); let best = null;
+  for (let s = 0; s < w * h; s++) { if (seen[s] || d[s * 4 + 3] > 60) continue; const q = [s]; seen[s] = 1; let n = 0, a = w, b = h, r = 0, t = 0;
+    while (q.length) { const p = q.pop(), px = p % w, py = p / w | 0; n++; a = Math.min(a, px); r = Math.max(r, px); b = Math.min(b, py); t = Math.max(t, py); for (const [m, ok] of [[p - 1, px > 0], [p + 1, px < w - 1], [p - w, py > 0], [p + w, py < h - 1]]) if (ok && !seen[m] && d[m * 4 + 3] <= 60) { seen[m] = 1; q.push(m); } }
+    if (!best || n > best.n) best = { n, a, b, r, t }; }
+  if (!best || best.n < w * h * .03) return null; const k = W / w; return { x: Math.max(0, best.a * k - k), y: Math.max(0, best.b * k - k), w: Math.min(W, (best.r - best.a + 3) * k), h: Math.min(H, (best.t - best.b + 3) * k) }; };
+// Small enough for the database, as sharp as possible
+const pack = (i, clear) => { let side = 1920; for (;;) { const k = Math.min(1, side / Math.max(i.naturalWidth, i.naturalHeight), 1440 / i.naturalWidth), c = el('canvas'); c.width = Math.round(i.naturalWidth * k); c.height = Math.round(i.naturalHeight * k); const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, c.width, c.height);
+  for (const q of clear ? [.94, .88, .8] : [.92, .86, .8]) { const d = c.toDataURL(clear ? 'image/webp' : 'image/jpeg', q); if (d.length < 900000) return d; if (d.startsWith('data:image/png')) break; } side *= .85; if (side < 700) return null; } };
+const clearIn = i => { const c = el('canvas'); c.width = c.height = 120; const x = c.getContext('2d'); x.drawImage(i, 0, 0, 120, 120); const d = x.getImageData(0, 0, 120, 120).data; for (let p = 3; p < d.length; p += 4) if (d[p] < 60) return true; return false; };
+const take = async file => { if (!file) return; note('Opening the design'); const u = URL.createObjectURL(file), i = await load(u); if (!i?.naturalWidth) { URL.revokeObjectURL(u); note('This file could not be opened. Please upload a PNG or a JPG.'); return; }
+  const clear = clearIn(i), data = pack(i, clear); URL.revokeObjectURL(u); if (!data) { note('This design is too heavy. Please save it as a JPG, or a smaller PNG, and try again.'); return; }
+  const pic = await load(data); W = pic.naturalWidth; H = pic.naturalHeight; if (Math.max(W, H) < 700) { note('This design is too small and will look blurry. Please export it at 1080 wide or more.'); return; } const s = clear && space(pic), z = Math.min(W, H) * .5;
+  if (e) { Object.assign(e, { pic, data, clear, shape: W + 'x' + H }); if (s) Object.assign(e.set.photo, s, { behind: true }); else e.set.photo.behind = false; fix(); build(); note('The picture is changed. Check the photo and the name, then save.'); return; }
+  e = { title: '', group: 'event', until: '', pic, data, clear, shape: W + 'x' + H, set: { photo: s ? { ...s, s: 'box', behind: true } : { x: (W - z) / 2, y: H * .22, w: z, h: z, s: 'circle', behind: false }, name: { on: true, x: W * .15, y: H * .8, w: W * .7, size: Math.round(W * .06), color: '#ffffff', align: 'center', bold: true } } };
+  build(); note(s ? 'We found the empty space in your design, and the photo sits there. Now place the name.' : 'Now drag the two boxes to where the photo and the name should go.'); };
+const edit = async f => { note('Opening'); try { const p = await db.get('framepics', f.id), pic = await load(p.data); if (!pic) throw 0; [W, H] = f.shape.split('x').map(Number); e = { ...f, until: f.until || '', pic, data: null, clear: clearIn(pic), set: JSON.parse(f.set) }; build(); note(''); } catch { note('It did not open. Please check your internet and try again.'); } };
+const fix = () => { for (const b of [e.set.photo, e.set.name]) { b.w = Math.min(b.w, W); if (b.h) b.h = Math.min(b.h, H); b.x = Math.max(0, Math.min(W - b.w, b.x)); b.y = Math.max(0, Math.min(H - (b.h || b.size), b.y)); } };
+
+let due = 0; const draw = () => { due ||= requestAnimationFrame(() => { due = 0; if (e) { paint($('fcan'), custom(e, e.pic), { pic: sample, name: 'Chidinma Okafor' }); place(); } }); };
+const place = () => { const f = (d, b, h) => { d.style.cssText = `left:${b.x / W * 100}%;top:${b.y / H * 100}%;width:${b.w / W * 100}%;height:${h / H * 100}%;border-radius:${b.s == 'circle' ? '50%' : 0}`; }; f(box.photo, e.set.photo, e.set.photo.h); f(box.name, e.set.name, e.set.name.size * 1.2); box.name.hidden = !e.set.name.on; };
+// Moves or sizes a box with a finger, a mouse or the arrow keys
+const grab = (d, k) => { const b = () => e.set[k], move = (dx, dy, size, from) => { const t = b(); if (size) { t.w = Math.max(60, Math.min(W - t.x, from.w + dx)); if (k == 'photo') { t.h = t.s == 'circle' ? t.w : Math.max(60, Math.min(H - t.y, from.h + dy)); if (t.y + t.h > H) t.w = t.h = H - t.y; } } else { t.x = from.x + dx; t.y = from.y + dy; } fix(); draw(); };
+  d.onpointerdown = p => { p.preventDefault(); d.focus({ preventScroll: true }); d.setPointerCapture(p.pointerId); const size = p.target != d, from = { ...b() }, a = p.clientX, c = p.clientY, z = W / $('fcan').clientWidth; d.onpointermove = m => move((m.clientX - a) * z, (m.clientY - c) * z, size, from); d.onpointerup = d.onpointercancel = () => { d.onpointermove = null; }; };
+  d.onkeydown = p => { const m = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[p.key]; if (!m) return; p.preventDefault(); move(m[0] * 8, m[1] * 8, p.shiftKey, { ...b() }); }; };
+const build = () => { const root = $('fed'); root.replaceChildren(); root.hidden = false; $('flist').hidden = $('fup').hidden = $('fnone').hidden = true;
+  const stage = el('div', 'stage'), can = el('canvas'), form = el('form'), n = e.set.name, ph = e.set.photo; can.id = 'fcan'; box = {}; stage.append(can);
+  for (const [k, t] of [['photo', 'Photo'], ['name', 'Name']]) { const d = el('div', 'bx ' + k); d.tabIndex = 0; d.setAttribute('role', 'group'); d.setAttribute('aria-label', t + ' box. Arrow keys move it, Shift and arrow keys change its size.'); d.append(el('span', '', t), el('i')); box[k] = d; grab(d, k); stage.append(d); }
+  const title = el('input'); title.id = 'ftitle'; title.maxLength = 40; title.value = e.title; title.placeholder = 'August Camp 2027';
+  const group = pick('fgroup', [['event', 'An event or a camp'], ['profile', 'Profile and status']]); group.value = e.group; const until = el('input'); until.type = 'date'; until.id = 'funtil'; until.value = e.until;
+  const shape = pick('fshape', [['circle', 'Round'], ['round', 'Soft corners'], ['box', 'Square corners']]); shape.value = ph.s; shape.onchange = () => { ph.s = shape.value; if (ph.s == 'circle') ph.w = ph.h = Math.min(ph.w, ph.h); draw(); };
+  const tick = (t, on, run) => { const l = el('label', 'tk'), i = el('input'); i.type = 'checkbox'; i.checked = on; i.onchange = () => { run(i.checked); draw(); show(); }; l.append(i, t); return l; };
+  const color = el('input'); color.type = 'color'; color.value = n.color; color.oninput = () => { n.color = color.value; draw(); }; const size = el('input'); size.type = 'range'; size.min = Math.round(W * .025); size.max = Math.round(W * .15); size.value = n.size; size.oninput = () => { n.size = +size.value; fix(); draw(); };
+  const align = pick('falign', [['left', 'Left'], ['center', 'Middle'], ['right', 'Right']]); align.value = n.align; align.onchange = () => { n.align = align.value; draw(); }; const weight = pick('fbold', [['1', 'Bold'], ['', 'Normal']]); weight.value = n.bold ? '1' : ''; weight.onchange = () => { n.bold = !!weight.value; draw(); };
+  const shapeF = field('Shape of the photo', shape), nameF = el('div', 'two'); nameF.append(field('Colour', color), field('Size', size), field('Line it up', align), field('Letters', weight));
+  const show = () => { shapeF.hidden = !!ph.behind; nameF.hidden = !n.on; };
+  form.append(el('h2', '', e.id ? 'Change this frame' : 'New frame'), field('What is it called?', title), field('Where should it show?', group), field('Last day to show it (you can leave it empty)', until), el('h3', '', 'The photo'));
+  if (e.clear) form.append(tick('My design has an empty space, so put the photo behind it', !!ph.behind, v => { ph.behind = v; })); form.append(shapeF, el('h3', '', 'The name'), tick('Let people add their name', n.on, v => { n.on = v; }), nameF);
+  const row = el('div', 'row'), go = el('button', '', e.id ? 'Save' : 'Publish'); go.id = 'fgo'; const other = button('line', 'Change the picture', () => $('ffile').click()); row.append(go, other, button('pale', 'Cancel', close)); const told = el('p', 'told'); told.id = 'fbad'; told.setAttribute('role', 'alert'); form.append(told, row); form.noValidate = true; form.onsubmit = save; root.append(stage, form); show(); paint(can, custom(e, e.pic), { pic: sample, name: 'Chidinma Okafor' }); place(); root.scrollIntoView({ block: 'start' }); };
+const close = () => { e = null; $('fed').hidden = true; $('fed').replaceChildren(); $('flist').hidden = $('fup').hidden = false; $('fnone').hidden = !!all.length; note(''); };
+const save = async x => { x.preventDefault(); const t = $('ftitle').value.trim(); if (!t) { $('fbad').textContent = 'Please give the frame a name.'; $('ftitle').focus(); return; } const go = $('fgo'); go.disabled = true; go.textContent = 'Saving'; $('fbad').textContent = '';
+  const c = el('canvas'), k = 260 / W; paint(c, custom(e, e.pic), { pic: sample, name: e.set.name.on ? 'Your name' : '' }, k); for (const s of [e.set.photo, e.set.name]) for (const q of ['x', 'y', 'w', 'h']) if (s[q] != null) s[q] = Math.round(s[q]);
+  const id = e.id || Array.from(crypto.getRandomValues(new Uint8Array(12)), b => 'abcdefghijkmnpqrstuvwxyz23456789'[b % 32]).join(''), o = { title: t, group: $('fgroup').value, until: $('funtil').value, shape: W + 'x' + H, set: JSON.stringify(e.set), thumb: c.toDataURL('image/jpeg', .8), hidden: !!e.hidden };
+  try { if (e.data) await db.put('framepics', id, { data: e.data }); const f = await db.put('frames', id, o), was = !!e.id; all = all.filter(q => q.id != id).concat({ ...f, id }); close(); list(); note(was ? 'Saved.' : 'Published. People can choose “' + t + '” on the Frame your photo page now.'); }
+  catch (q) { $('fbad').textContent = q.code == 403 ? 'The database did not accept it. The newest rules need to be pasted in Firebase first.' : 'It did not save. Please check your internet and try again.'; go.disabled = false; go.textContent = e.id ? 'Save' : 'Publish'; } };
+export const frames = { async load() { if (!$('flist')) page(); await ready; sample ||= await load(new URL('cross.jpg', import.meta.url).href); all = await db.list('frames'); if (!e) list(); }, clear() { all = []; e = null; $('p-frames').replaceChildren(); } };
