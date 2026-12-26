@@ -38,6 +38,7 @@ if (box.get('sro-in') && document.querySelector('.shell') && !document.getElemen
 // Search opens over the page, and is only fetched when someone wants it.
 const seek = document.querySelector('.find');
 if (seek) {
+  seek.setAttribute('aria-label', 'Search');
   const open = () => import('./search.js').then(s => s.open());
   seek.onclick = open;
   addEventListener('keydown', e => { if ((e.key == '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) || (e.key == 'k' && (e.ctrlKey || e.metaKey))) { if (!document.querySelector('dialog[open]')) { e.preventDefault(); open(); } } });
