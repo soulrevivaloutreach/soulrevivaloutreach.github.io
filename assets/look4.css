@@ -20,9 +20,10 @@ button,.btn{display:inline-flex;align-items:center;justify-content:center;gap:10
 .shell nav a{display:flex;align-items:center;justify-content:center;gap:4px;font-weight:500;color:var(--soft)}
 .shell nav a[aria-current]{color:var(--blue);font-weight:700}
 .shell nav span{display:flex;align-items:center;justify-content:center;border-radius:20px}
+.give[aria-current]{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--orange)}
 @media(max-width:1119px){
 .shell nav a{flex-direction:column;font-size:13px;line-height:1.3}.shell nav span{width:58px;height:32px}
-.shell nav a[aria-current] span{background:#ffd9bd}.shell nav .big{display:none}}
+.shell nav a:is([aria-current],.here){color:var(--blue);font-weight:700}.shell nav a:is([aria-current],.here) span{background:#ffd9bd}.shell nav .big{display:none}.shell nav a[aria-current] span:has(.face-s){background:none}}
 @media(max-width:699px){
 /* The top strip and the bottom bar are two separate things here, so scrolling one never redraws the other */
 .shell{display:contents}.pg{padding-bottom:78px}
