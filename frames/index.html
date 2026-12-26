@@ -52,7 +52,7 @@ h2{font-size:26px;margin-bottom:14px}
 <p class="small">Your picture stays on your phone. We do not receive it or keep it.</p>
 </div>
 </main>
-<footer class="foot"><img src="../assets/logo-map-white.svg" alt="" width="648" height="185"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="../">Home</a><a href="../cards/">Cards</a><a href="https://www.instagram.com/soulrevivaloutreach">@soulrevivaloutreach</a></nav></footer>
+<footer class="foot"><img src="../assets/logo-map-white.svg" alt="" width="648" height="185"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="../">Home</a><a href="../cards/">Cards</a><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a></nav></footer>
 
 <script>
 {
@@ -85,7 +85,7 @@ const draw=(c,f,pic,k=1)=>{const [W,H]=size(f),x=c.getContext('2d');if(c.width!=
   x.save();x.translate(540-48,1016);x.scale(1.5,1.5);x.lineWidth=4;x.lineCap=x.lineJoin='round';const [p,q,solid]=icons[f.icon];x.strokeStyle='#fff';x.stroke(new Path2D(p));x.strokeStyle=x.fillStyle='#F46801';if(solid)x.fill(new Path2D(q));x.stroke(new Path2D(q));x.restore();
   x.textAlign='center';x.fillStyle='#fff';fit(x,nm?nm+' will be at the':f.small,500,42,900);x.fillText(nm?nm+' will be at the':f.small,540,1166);fit(x,f.big,700,122,960);x.fillText(f.big,540,1276);
   if(logo){x.fillStyle=f.col;x.beginPath();x.roundRect(40,40,370,124,18);x.fill();x.drawImage(logo,62,57,326,93)}
-  x.fillStyle='#fff';x.font=`500 26px ${F}`;x.fillText('@soulrevivaloutreach',540,1324)}};
+  x.fillStyle='#fff';x.font=`500 26px ${F}`;x.fillText('soulrevivaloutreach.github.io',540,1324)}};
 let due=0;const render=()=>{due||=requestAnimationFrame(()=>{due=0;draw(cv,now,photo)})};
 $('pick').insertAdjacentHTML('beforeend',frames.map((f,i)=>`<label><input type="radio" name="f" value="${i}"${i?'':' checked'}><canvas></canvas>${f.label}</label>`).join(''));
 const thumbs=()=>document.querySelectorAll('#pick canvas').forEach((c,i)=>draw(c,frames[i],null,.25));
