@@ -26,6 +26,7 @@ h2{font-size:28px;margin-bottom:14px}
 @media(min-width:700px){#gate ul{grid-template-columns:1fr 1fr}}
 .bad{color:#a33200;font-weight:600}.small{font-size:15px;color:var(--soft)}
 .lead{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;background:var(--pale);border-radius:14px;padding:14px 18px;margin-bottom:28px;font-weight:600}
+.tel{display:flex;align-items:center;gap:10px}.tel>span{font-weight:600;min-width:3.2em}
 /* Forms */
 form{max-width:620px}
 #join form{margin:0 auto}
@@ -62,7 +63,7 @@ dialog{border:0;border-radius:18px;padding:26px;max-width:420px;color:var(--ink)
 </style>
 <header class="head pat">
 <div class="top"><a href="../"><img src="../assets/logo-map-white.svg" alt="Soul Revival Outreach home" width="648" height="185"></a>
-<nav aria-label="Main"><a href="../vision/">Vision</a><a href="../cards/">Cards</a><a href="../frames/">Frames</a><a href="../intentions/">Intentions</a><a href="./" aria-current="page">Members</a></nav></div>
+<nav aria-label="Main"><a href="../vision/">Vision</a><a href="../devotional/">Devotional</a><a href="../#share">Share</a><a href="../intentions/">Intentions</a><a href="./" aria-current="page">Members</a></nav></div>
 <h1 id="hi">You belong here</h1>
 <p id="sub">Join the Soul Revival family and grow with us.</p>
 <div class="sea" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -85,8 +86,9 @@ dialog{border:0;border-radius:18px;padding:26px;max-width:420px;color:var(--ink)
 <h2 id="ft">Tell us about yourself</h2>
 <div class="mail"><b>Your email</b><span id="mail"></span><button type="button" class="link" id="other">Use a different email</button></div>
 <label class="f"><b>Your full name</b><input id="name" maxlength="60" autocomplete="name"></label>
-<label class="f"><b>Phone or WhatsApp number</b><input id="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="0803 000 0000"></label>
-<label class="f"><b>Town or city (optional)</b><input id="city" maxlength="60" autocomplete="address-level2"></label>
+<label class="f"><b>Which country do you live in?</b><select id="country" autocomplete="country"></select></label>
+<label class="f"><b>State or region, and town (optional)</b><input id="city" maxlength="80" placeholder="Edo State, Benin City"></label>
+<label class="f"><b>Phone or WhatsApp number</b><span class="tel"><span id="code"></span><input id="phone" type="tel" maxlength="20" autocomplete="tel"></span></label>
 <fieldset><legend>Your birthday (day and month only)</legend><div class="pair"><select id="bm" aria-label="Month"></select><select id="bd" aria-label="Day"></select></div></fieldset>
 <fieldset><legend>Which team would you like to serve in? (optional)</legend><div class="gifts" id="gifts"></div></fieldset>
 <fieldset><legend>What would you like to receive?</legend>
@@ -123,14 +125,17 @@ dialog{border:0;border-radius:18px;padding:26px;max-width:420px;color:var(--ink)
 </div></div>
 </section>
 </main>
-<footer class="foot"><img src="../assets/logo-map-white.svg" alt="" width="648" height="185"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="../">Home</a><a href="../vision/">Vision</a><a href="../intentions/">Intentions</a><a href="../privacy/">Privacy</a><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a></nav></footer>
+<footer class="foot"><img src="../assets/logo-map-white.svg" alt="" width="648" height="185"><p>Raising leaders, bringing souls into intimacy with Christ.</p><nav aria-label="Footer"><a href="../">Home</a><a href="../vision/">Vision</a><a href="../intentions/">Intentions</a><a href="../privacy/">Privacy</a><a href="../give/">Give</a><a href="https://www.facebook.com/soulrevivaloutreach">Facebook</a></nav></footer>
 <script type="module">
-import {LIVE,db,isAdmin,start,signIn,signOut,removeUser,$,el,button,day,kinds,talents,months,sure} from '../assets/sro.js';
+import {fillCountries,country,phoneCode,fullPhone} from '../assets/places.js';
+import {LIVE,db,access,start,signIn,signOut,removeUser,$,el,button,day,kinds,talents,months,sure} from '../assets/sro.js';
 let who=null,me=null,mine=[];
 const parts=['wait','gate','join','home'],show=p=>{for(const x of parts)$(x).hidden=x!=p};
 const title=(a,b)=>{$('hi').textContent=a;$('sub').textContent=b};
 const say=(i,t)=>{$(i).textContent=t;$(i).hidden=!t};
-const digits=t=>t.replace(/[^\d+]/g,'');
+fillCountries($('country'),'Choose your country');
+const dialled=()=>{$('code').textContent=/^\s*(\+|00)/.test($('phone').value)?'':phoneCode($('country').value);$('code').hidden=!$('code').textContent};
+$('country').onchange=dialled;$('phone').addEventListener('input',dialled);
 
 $('gifts').append(...talents.map(t=>{const l=el('label','tick'),i=el('input');i.type='checkbox';i.value=t;l.append(i,t);return l}));
 $('bm').append(new Option('Month',''),...months.map((m,i)=>new Option(m,String(i+1).padStart(2,'0'))));
@@ -141,19 +146,19 @@ const age=()=>document.querySelector('[name=age]:checked')?.value;
 document.querySelectorAll('[name=age]').forEach(r=>r.onchange=()=>{$('kid').hidden=age()!='0'});
 
 const fill=()=>{const m=me||{};$('ft').textContent=me?'Change my details':'Tell us about yourself';$('save').textContent=me?'Save':'Join the family';$('back').hidden=!me;$('notnow').hidden=!!me;say('err','');
- $('mail').textContent=who.email;$('other').hidden=!!me;$('name').value=m.name||who.displayName||'';for(const k of ['phone','city','gname','gphone'])$(k).value=m[k]||'';
+ $('mail').textContent=who.email;$('other').hidden=!!me;$('name').value=m.name||who.displayName||'';for(const k of ['phone','city','gname','gphone'])$(k).value=m[k]||'';if(m.country)$('country').value=m.country;dialled();
  const [bm,bd]=(m.birthday||'-').split('-');$('bm').value=bm;days();$('bd').value=bd;
  const g=(m.gifts||'').split(', ');$('gifts').querySelectorAll('input').forEach(i=>i.checked=g.includes(i.value));
  for(const k of ['daily','monthly','greet','events'])$(k).checked=!!m[k];
  document.querySelectorAll('[name=age]').forEach(r=>r.checked=!!me&&(r.value=='1')==m.adult);$('kid').hidden=age()!='0';$('agree').checked=!!me};
 $('form').oninput=()=>say('err','');
-$('form').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim(),okPhone=p=>/^\+?\d{7,15}$/.test(digits(p));
- const miss=!v('name')?['name','Please write your name.']:!okPhone(v('phone'))?['phone','Please write a phone number we can reach you on.']:!v('bm')?['bm','Please choose the month of your birthday.']:!v('bd')?['bd','Please choose the day of your birthday.']:age()==null?['','Please tell us if you are 18 or older.']:age()=='0'&&!v('gname')?['gname','Please write your parent or guardian’s name.']:age()=='0'&&!okPhone(v('gphone'))?['gphone','Please write your parent or guardian’s phone number.']:!$('agree').checked?['agree','Please tick the box to agree, so we may keep your details.']:null;
+$('form').onsubmit=async e=>{e.preventDefault();const v=i=>$(i).value.trim(),okPhone=p=>/^\+\d{8,15}$/.test(fullPhone(p,v('country')));
+ const miss=!v('name')?['name','Please write your name.']:!v('country')?['country','Please choose the country you live in.']:!okPhone(v('phone'))?['phone','Please write a phone number we can reach you on.']:!v('bm')?['bm','Please choose the month of your birthday.']:!v('bd')?['bd','Please choose the day of your birthday.']:age()==null?['','Please tell us if you are 18 or older.']:age()=='0'&&!v('gname')?['gname','Please write your parent or guardian’s name.']:age()=='0'&&!okPhone(v('gphone'))?['gphone','Please write your parent or guardian’s phone number.']:!$('agree').checked?['agree','Please tick the box to agree, so we may keep your details.']:null;
  if(miss){say('err',miss[1]);if(miss[0])$(miss[0]).focus();return}
- const o={name:v('name'),email:who.email,phone:digits(v('phone')),birthday:v('bm')+'-'+v('bd'),adult:age()=='1'};
+ const o={name:v('name'),email:who.email,phone:fullPhone(v('phone'),v('country')),country:v('country'),birthday:v('bm')+'-'+v('bd'),adult:age()=='1'};
  if(v('city'))o.city=v('city');
  const g=[...$('gifts').querySelectorAll(':checked')].map(i=>i.value).join(', ');if(g)o.gifts=g;
- for(const k of ['daily','monthly','greet','events'])o[k]=$(k).checked;if(age()=='0'){o.gname=v('gname');o.gphone=digits(v('gphone'))}
+ for(const k of ['daily','monthly','greet','events'])o[k]=$(k).checked;if(age()=='0'){o.gname=v('gname');o.gphone=fullPhone(v('gphone'),v('country'))}
  const fresh=!me;$('save').disabled=true;$('save').textContent='Saving';
  try{me=await db.put('members',who.uid,o);await home(fresh?'Welcome to the family, '+first()+'!':'Your details are saved.')}catch{say('err','It did not save. Please check your internet and try again.');$('save').textContent=fresh?'Join the family':'Save'}
  $('save').disabled=false};
@@ -168,9 +173,9 @@ const drawMine=()=>{mine.sort((a,b)=>b.at-a.at);$('none').hidden=!!mine.length;$
 const home=async word=>{title('Welcome, '+first(),'We are glad you are here.');$('said').textContent=word||'';$('demo').hidden=LIVE;
  const wants=[['daily','Daily devotional'],['monthly','Monthly message'],['greet','Birthday and goodwill wishes'],['events','Camps, meetings and events']].filter(([k])=>me[k]).map(x=>x[1]).join(', ');
  const [bm,bd]=(me.birthday||'').split('-');
- $('me').replaceChildren(...[['Name',me.name],['Email',me.email],['Phone',me.phone],['Town or city',me.city],['Birthday',bm?+bd+' '+months[bm-1]:''],['My team',me.gifts],['Messages I want',wants||'None']].filter(x=>x[1]).map(([a,b])=>{const d=el('div');d.append(el('dt','',a),el('dd','',b));return d}));
+ $('me').replaceChildren(...[['Name',me.name],['Email',me.email],['Phone',me.phone],['Country',country(me.country)],['State and town',me.city],['Birthday',bm?+bd+' '+months[bm-1]:''],['My team',me.gifts],['Messages I want',wants||'None']].filter(x=>x[1]).map(([a,b])=>{const d=el('div');d.append(el('dt','',a),el('dd','',b));return d}));
  $('invite').href='https://wa.me/?text='+encodeURIComponent('I would love you to meet my Soul Revival family. We pray, grow and serve together. See who we are: https://soulrevivaloutreach.github.io');
- show('home');scrollTo(0,0);isAdmin().then(yes=>{$('lead').hidden=!yes});
+ show('home');scrollTo(0,0);access(who.email).then(r=>{$('lead').hidden=!r;$('lead').firstElementChild.textContent=r=='writer'?'You write the daily devotional.':'You are an admin.'});
  const [a,b]=await Promise.allSettled([db.mine('intentions'),db.list('reading')]);
  if(a.value){mine=a.value;drawMine()}else say('none','Your intentions did not load. Please check your internet and open this page again.');
  const r=(b.value||[]).sort((x,y)=>x.at-y.at);$('reads').hidden=!r.length;$('reading').replaceChildren(...r.map(x=>{const d=el('details');d.append(el('summary','',x.title),el('p','',x.body));return d}))};
