@@ -34,6 +34,22 @@ h1{font-size:clamp(28px,5vw,44px)}
 .rows .n{background:#fff1e7;border-radius:8px;padding:8px 12px;margin-top:8px;white-space:pre-line;overflow-wrap:anywhere;justify-self:start}
 .rows .btn{min-height:44px;font-size:15px;padding:6px 14px;color:var(--ink)}
 .tabs{display:flex;flex-wrap:wrap;gap:6px 26px;align-items:center}.tabs button{background:none;border-radius:0;padding:4px 0;min-height:48px;font-size:clamp(20px,3vw,28px);border-bottom:4px solid transparent}.tabs [aria-pressed=true]{border-color:var(--orange)}#fresh{margin-left:auto;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+#p-giving form{max-width:680px;margin:26px 0 40px}#p-giving h2{font-size:24px}#p-giving .hint{margin:4px 0 16px}#p-giving label{display:block;margin-bottom:14px}#p-giving b{display:block;margin-bottom:4px}
+#p-giving label input,#p-giving label textarea,.gt,.need input:not([type]){width:100%;padding:10px 13px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font:inherit;color:inherit}#babroad{min-height:84px}
+#p-giving fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}.gt{font-weight:700!important;margin-bottom:8px}.need{display:flex;gap:10px;align-items:center;margin-bottom:8px}.need [type=checkbox]{width:24px;height:24px;flex:none;accent-color:var(--orange)}.need button,#p-giving fieldset>button{min-height:44px;font-size:15px;padding:6px 14px}.told{font-weight:600;margin-top:12px}
+.cal{margin-top:18px}.calh{display:flex;align-items:center;justify-content:space-between;gap:10px}.calh h2{font-size:24px}.calh button{min-height:44px;font-size:15px;padding:6px 14px}#dready{text-align:center;color:var(--soft);margin:4px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}.grid i{font-style:normal;font-size:14px;text-align:center;color:var(--soft)}
+.grid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:2px;min-height:78px;padding:8px;border-radius:10px;background:#fff;border:2px solid #c9d9e6;text-align:left;font-weight:400;overflow:hidden}.grid button span{font-size:13px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.grid .full{background:#fff1e7;border-color:#F7B15C}.grid .now b{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px;text-decoration-color:var(--orange)}.grid .on{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+#dform{max-width:720px;margin-top:34px;scroll-margin-top:16px}#dform h2{font-size:26px}#dform .hint{margin:4px 0 18px}#dform label,.edit,.picbox{display:block;margin-bottom:18px}#dform b{display:block;margin-bottom:4px}
+#dform label input,select#ar{width:100%;padding:11px 14px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font:inherit;color:inherit}#dverse{min-height:84px}
+.row{display:flex;flex-wrap:wrap;gap:10px}.picbox img{display:block;max-width:100%;max-height:300px;border-radius:12px;margin-bottom:10px}
+.bar2{display:flex;flex-wrap:wrap;gap:4px;background:var(--pale);border:2px solid #9db8cd;border-bottom:0;border-radius:10px 10px 0 0;padding:6px}.bar2 button{min-height:44px;padding:4px 12px;font-size:15px;background:none;border-radius:8px}.bar2 button:hover{background:#fff}
+#dbody{border:2px solid #9db8cd;border-radius:0 0 10px 10px;min-height:260px;padding:14px 16px;overflow-wrap:anywhere}#dbody b,.words b,.words strong{display:inline;margin:0}
+#dbody>*+*,.words>*+*,.words div>*+*{margin-top:.8em}#dbody h3,.words h3{font-size:1.3em}#dbody ul,#dbody ol,.words ul,.words ol{padding-left:1.3em;margin-bottom:0}#dbody blockquote,.words blockquote{margin-left:0;margin-right:0;padding:12px 16px;background:#fff1e7;border-radius:10px}
+#dsay{font-weight:600;margin-top:12px;min-height:1.5em}dialog input{width:100%;padding:11px 14px;border:2px solid #9db8cd;border-radius:10px;font:inherit}
+#dview{max-width:680px;max-height:86vh;overflow:auto}#dview .words{display:block;margin:0 0 20px}#dview .words div{display:block;margin-top:0}#dview img{width:100%;height:auto;border-radius:12px}
+@media(max-width:600px){.grid{gap:4px}.grid button{min-height:48px;padding:4px 6px;align-items:center;justify-content:center}.grid button span{display:none}.calh h2{font-size:20px}.grid i{font-size:12px}#dform h2{font-size:21px}.row button{font-size:15px;padding:8px 14px}.bar2 button{padding:4px 9px;font-size:14px}}
 .hint{max-width:62ch;color:var(--soft);margin:18px 0 0}
 #rform,#aform{max-width:680px;margin:26px 0 20px}#rform h2,#aform h2{font-size:22px;margin-bottom:12px}#rform label,#aform label{display:block;margin-bottom:14px}#rform b,#aform b{display:block;margin-bottom:4px}#rform div,#aform div{display:flex;gap:10px}
 #rform input,#aform input,textarea{width:100%;padding:11px 14px;border:2px solid #9db8cd;border-radius:10px;background:#fff;font:inherit;color:inherit;display:block}textarea{min-height:150px;resize:vertical}dialog textarea{margin-top:14px;min-height:120px}
@@ -53,7 +69,7 @@ body{font-size:12pt;color:#000}.bar,main,dialog{display:none!important}
 <section id="gate"><h1>Admin dashboard</h1><p>Sign in with the Google account that was made an admin.</p><button id="in" type="button" disabled>Sign in with Google</button><p class="bad" id="bad" role="alert" hidden></p></section>
 <section id="desk" hidden>
 <p id="demo" hidden>This is a preview with made up names, so you can try every button. The real page will ask for your Gmail first.</p>
-<div class="tabs" role="group" aria-label="Choose what to see"><button type="button" id="t-intentions">Intentions</button><button type="button" id="t-members">Members</button><button type="button" id="t-reading">Reading</button><button type="button" id="t-admins">Admins</button><button type="button" id="fresh">Refresh</button></div>
+<div class="tabs" role="group" aria-label="Choose what to see"><button type="button" id="t-intentions">Intentions</button><button type="button" id="t-members">Members</button><button type="button" id="t-devotional">Devotional</button><button type="button" id="t-reading">Reading</button><button type="button" id="t-giving">Giving</button><button type="button" id="t-admins">Admins</button><button type="button" id="fresh">Refresh</button></div>
 <p id="say" role="status"></p>
 <div id="p-intentions"><div class="tools">
 <label><b>Show</b><select id="kind"><option value="">Everything</option><option value="prayer">Prayer requests</option><option value="august">August Camp</option><option value="december">December Camp</option></select></label>
@@ -63,13 +79,15 @@ body{font-size:12pt;color:#000}.bar,main,dialog{display:none!important}
 <div class="acts"><span class="count" id="count"></span><button type="button" id="print">Print</button><button type="button" id="csv" class="btn b2">Export for Excel</button><button type="button" id="copy" class="pale">Copy</button><button type="button" id="all" class="pale"></button></div>
 <p class="hint" id="soon" hidden>These are deleted by themselves 7 days after you mark them, so members have time to see that we prayed. You can delete them sooner.</p><ul class="rows" id="list"></ul><p class="none" id="none" hidden></p></div>
 <div id="p-members" hidden><div class="tools">
-<label><b>Birthday in</b><select id="mm"></select></label><label><b>Team</b><select id="mg"></select></label><label><b>Wants to receive</b><select id="mw"></select></label><label><b>Search</b><input id="mf" type="search" placeholder="A name, town or number"></label></div>
+<label><b>Country</b><select id="mc"></select></label><label><b>Birthday in</b><select id="mm"></select></label><label><b>Team</b><select id="mg"></select></label><label><b>Wants to receive</b><select id="mw"></select></label><label><b>Search</b><input id="mf" type="search" placeholder="A name, town or number"></label></div>
 <div class="acts"><span class="count" id="mcount"></span><button type="button" id="mcsv" class="btn b2">Export for Excel</button><button type="button" id="mcopy" class="pale">Copy their emails</button></div>
 <ul class="rows" id="mlist"></ul><p class="none" id="mnone" hidden></p></div>
+<div id="p-devotional" hidden></div>
 <div id="p-reading" hidden><form id="rform"><h2 id="rh">Add a page for members</h2><label><b>Title</b><input id="rt" maxlength="100"></label><label><b>Words</b><textarea id="rb" maxlength="20000"></textarea></label><div><button id="rs">Add page</button><button type="button" class="pale" id="rc" hidden>Cancel</button></div></form>
 <ul class="rows" id="rlist"></ul><p class="none" id="rnone" hidden>Nothing here yet. What you add shows on the Members page.</p></div>
-<div id="p-admins" hidden><p class="hint">Admins can see intentions and members, answer with notes and write pages for members. The two main admins are set in Firebase, so nobody can remove them here.</p>
-<form id="aform" hidden><h2>Make someone an admin</h2><label><b>Their name</b><input id="an" maxlength="60" autocomplete="off"></label><label><b>The email of their Google account</b><input id="ae" type="email" maxlength="100" autocomplete="off"></label><div><button id="as">Make admin</button></div></form>
+<div id="p-giving" hidden></div>
+<div id="p-admins" hidden><p class="hint">Admins can see and do everything here except change this list. Devotional writers see only the Devotional page. The two main admins are set in Firebase, so nobody can remove them here.</p>
+<form id="aform" hidden><h2>Add someone</h2><label><b>Their name</b><input id="an" maxlength="60" autocomplete="off"></label><label><b>The email of their Google account</b><input id="ae" type="email" maxlength="100" autocomplete="off"></label><label><b>What can they do?</b><select id="ar"><option value="writer">Write devotionals only</option><option value="admin">Admin: see and do everything</option></select></label><div><button id="as">Add them</button></div></form>
 <p class="hint" id="only" hidden>Only the main admins can add or remove admins.</p>
 <ul class="rows" id="alist"></ul><p class="none" id="anone" hidden>No other admins yet.</p></div>
 </section>
@@ -77,7 +95,10 @@ body{font-size:12pt;color:#000}.bar,main,dialog{display:none!important}
 <div id="sheet"></div>
 <script type="module">
 // This page holds nothing itself. Everything comes from Firestore, and only for the leaders named in the Firestore rules.
-import {LIVE,db,isMainAdmin,start,signIn,signOut,$,el,button,day,kinds,talents,months,sure} from '../assets/sro.js';
+import {fillCountries,country} from '../assets/places.js';
+import {giving} from '../assets/giving.js';
+import {devotionals} from '../assets/devotional.js';
+import {LIVE,db,access,start,signIn,signOut,$,el,button,day,kinds,talents,months,sure} from '../assets/sro.js';
 const heads={prayer:'Prayer requests',august:'August Camp intentions',december:'December Camp intentions'};
 const wants={daily:'Daily devotional',monthly:'Monthly message',greet:'Birthday and goodwill wishes',events:'Camps, meetings and events'};
 let rows=[],people=[],pages=[],admins=[],main=false,tab='intentions';
@@ -85,7 +106,7 @@ const say=t=>{$('say').textContent=t},bad=t=>{$('bad').textContent=t;$('bad').hi
 const off=(ids,no)=>{for(const i of ids)$(i).disabled=no,$(i).style.opacity=no?.45:1};
 const has=(q,...t)=>t.join(' ').toLowerCase().includes(q.trim().toLowerCase());
 
-const save=(name,lines)=>{const c=v=>'"'+(/^\s*[=+\-@]/.test(v)?"'":'')+String(v).replace(/"/g,'""')+'"',u=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.map(c).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),l=el('a');
+const save=(name,lines)=>{const c=v=>'"'+(/^\s*[=+\-@]/.test(v)&&!/^\+[\d ]+$/.test(v)?"'":'')+String(v).replace(/"/g,'""')+'"',u=URL.createObjectURL(new Blob(['\ufeff'+lines.map(r=>r.map(c).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'})),l=el('a');
  l.href=u;l.download='SRO-'+name+'-'+new Date().toISOString().slice(0,10)+'.csv';document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);say('Exported. Open the file with Excel or Google Sheets.')};
 const copy=async t=>{try{await navigator.clipboard.writeText(t);say('Copied. You can paste it anywhere.')}catch{say('Copying is blocked here. Use Export for Excel.')}};
 // Works through a list a few at a time and keeps what succeeded
@@ -98,7 +119,7 @@ const drawI=()=>{const a=shown(),done=$('state').value=='done';
  $('soon').hidden=!done;$('all').textContent=done?'Delete these':'Mark these as prayed for';$('all').hidden=!$('state').value;$('all').className=done?'red':'pale';
  $('list').replaceChildren(...a.map(r=>{const l=el('li'),s=el('div','side');
   s.append(button('pale',r.done?'Put back':'Prayed for',()=>change([r],!r.done)));if(r.uid)s.append(button('pale',r.note?'Change note':'Add a note',()=>note(r)));s.append(button('pale','Delete',()=>remove([r])));
-  l.append(el('h2','',r.name),el('p','k',(kinds[r.kind]||r.kind)+', '+day(r.at)+(r.uid?', member':'')),el('p','m',r.msg));if(r.note)l.append(el('p','n','Note: '+r.note));l.append(s);return l}));
+  l.append(el('h2','',r.name),el('p','k',(kinds[r.kind]||r.kind)+', '+day(r.at)+(r.country?', '+country(r.country):'')+(r.uid?', member':'')),el('p','m',r.msg));if(r.note)l.append(el('p','n','Note: '+r.note));l.append(s);return l}));
  $('none').hidden=!!a.length;$('none').textContent=rows.length?'Nothing matches what you chose above.':'No intentions yet. Share the form with everyone and they will show here.'};
 const change=async(a,v)=>{say('Saving');const ok=await each(a,async r=>{const o={done:v,when:v?new Date().toISOString().slice(0,10):''};await db.edit('intentions',r.id,o);Object.assign(r,o)});drawI();say(ok<a.length?(a.length-ok)+' did not save. Please try again.':v?(ok==1?a[0].name+' is now under Prayed for.':ok+' are now under Prayed for.'):'Put back.')};
 const remove=async a=>{const one=a.length==1;if(!await sure(one?'Delete this intention?':'Delete '+a.length+' intentions?',(one?'The intention from '+a[0].name:'They')+' will be removed for good. You cannot bring '+(one?'it':'them')+' back.','Delete'))return;
@@ -110,30 +131,32 @@ $('all').onclick=async()=>{const a=shown();if($('state').value=='done')remove(a)
 for(const i of ['kind','state','find'])$(i).addEventListener('input',()=>{say('');drawI()});
 const groups=a=>Object.keys(kinds).map(k=>[k,a.filter(r=>r.kind==k).reverse()]).filter(g=>g[1].length);
 $('copy').onclick=()=>copy(groups(shown()).map(([k,a])=>heads[k]+'\n\n'+a.map((r,i)=>i+1+'. '+r.name+'\n'+r.msg).join('\n\n')).join('\n\n\n'));
-$('csv').onclick=()=>save('intentions',[['Date','For','Name','Intention','Status','Note'],...shown().map(r=>[day(r.at),kinds[r.kind]||r.kind,r.name,r.msg,r.done?'Prayed for':'Not yet prayed',r.note||''])]);
+$('csv').onclick=()=>save('intentions',[['Date','For','Name','Country','Intention','Status','Note'],...shown().map(r=>[day(r.at),kinds[r.kind]||r.kind,r.name,country(r.country),r.msg,r.done?'Prayed for':'Not yet prayed',r.note||''])]);
 const sheet=()=>{const s=$('sheet'),h=el('div','h'),i=el('img'),d=el('div');i.src='../assets/logo-map-white.svg';i.alt='';d.append(el('h1','','Intentions'),el('p','',day(new Date())));h.append(i,d);
  s.replaceChildren(h,...groups(shown()).flatMap(([k,x])=>[el('h2','',heads[k]),...x.map((r,n)=>{const b=el('article');b.append(el('b','',n+1+'. '+r.name),el('p','',r.msg));return b})]))};
 addEventListener('beforeprint',sheet);addEventListener('afterprint',()=>$('sheet').replaceChildren());
 $('print').onclick=async()=>{sheet();try{await $('sheet').querySelector('img').decode()}catch{}print()};
 
 /* Members */
+fillCountries($('mc'),'Every country');$('mc').value='';
 $('mm').append(new Option('Any month',''),...months.map((m,i)=>new Option(m,String(i+1).padStart(2,'0'))));
 $('mg').append(new Option('Any team',''),...talents.map(t=>new Option(t,t)));
 $('mw').append(new Option('Anything',''),...Object.entries(wants).map(([k,v])=>new Option(v,k)));
 const born=p=>{const [m,d]=(p.birthday||'').split('-');return m?+d+' '+months[m-1]:''};
-const folk=()=>{const m=$('mm').value,g=$('mg').value,w=$('mw').value;return people.filter(p=>(!m||(p.birthday||'').startsWith(m))&&(!g||(p.gifts||'').split(', ').includes(g))&&(!w||p[w])&&has($('mf').value,p.name,p.email,p.phone,p.city||'')).sort((a,b)=>m?(a.birthday>b.birthday?1:-1):a.name.localeCompare(b.name))};
+const folk=()=>{const c=$('mc').value,m=$('mm').value,g=$('mg').value,w=$('mw').value;return people.filter(p=>(!c||p.country==c)&&(!m||(p.birthday||'').startsWith(m))&&(!g||(p.gifts||'').split(', ').includes(g))&&(!w||p[w])&&has($('mf').value,p.name,p.email,p.phone,p.city||'',country(p.country))).sort((a,b)=>m?(a.birthday>b.birthday?1:-1):a.name.localeCompare(b.name))};
+const spaced=t=>t.replace(/(\d{3})(?=\d)/g,'$1 ');
 const chat=p=>'https://wa.me/'+p.replace(/^\+/,'').replace(/^0/,'234');
 const drawM=()=>{const a=folk();$('mcount').textContent=a.length==1?'1 member':a.length+' members';off(['mcsv','mcopy'],!a.length);
  $('mlist').replaceChildren(...a.map(p=>{const l=el('li'),s=el('div','side'),w=el('a','btn pale','WhatsApp');w.href=chat(p.adult===false?p.gphone||'':p.phone);w.target='_blank';w.rel='noopener';if(p.adult===false)w.textContent='WhatsApp guardian';
   if(main&&p.adult!==false&&!admins.some(a=>a.id==p.email.toLowerCase()))s.append(button('pale','Make admin',()=>promote(p.email,p.name)));
   s.append(w,button('pale','Remove',async()=>{if(await sure('Remove '+p.name+'?','Their details will be deleted for good. They can join again later.','Remove'))try{await db.drop('members',p.id);people=people.filter(x=>x!=p);drawM();say('Removed.')}catch{say('Not removed. Please try again.')}}));
-  l.append(el('h2','',p.name),el('p','k',[p.phone,p.email,p.city].filter(Boolean).join(', ')));
+  l.append(el('h2','',p.name),el('p','k',[p.phone,p.email,p.city,country(p.country)].filter(Boolean).join(', ')));
   if(p.adult===false)l.append(el('p','n','Under 18. Guardian: '+p.gname+', '+p.gphone));
   const more=[p.birthday&&'Birthday: '+born(p),p.gifts&&'Team: '+p.gifts,'Wants: '+(Object.keys(wants).filter(k=>p[k]).map(k=>wants[k]).join(', ')||'no messages')].filter(Boolean).join('\n');l.append(el('p','m',more),s);return l}));
  $('mnone').hidden=!!a.length;$('mnone').textContent=people.length?'Nobody matches what you chose above.':'No members yet. Share the Members page and they will show here.'};
-for(const i of ['mm','mg','mw','mf'])$(i).addEventListener('input',()=>{say('');drawM()});
+for(const i of ['mc','mm','mg','mw','mf'])$(i).addEventListener('input',()=>{say('');drawM()});
 $('mcopy').onclick=()=>copy(folk().map(p=>p.email).join(', '));
-$('mcsv').onclick=()=>save('members',[['Name','Phone','Email','Town','Birthday','Team',...Object.values(wants),'Under 18','Guardian','Guardian phone','Joined'],...folk().map(p=>[p.name,p.phone,p.email,p.city||'',born(p),p.gifts||'',...Object.keys(wants).map(k=>p[k]?'Yes':'No'),p.adult===false?'Yes':'No',p.gname||'',p.gphone||'',day(p.at)])]);
+$('mcsv').onclick=()=>save('members',[['Name','Phone','Email','Country','State and town','Birthday','Team',...Object.values(wants),'Under 18','Guardian','Guardian phone','Joined'],...folk().map(p=>[p.name,spaced(p.phone),p.email,country(p.country),p.city||'',born(p),p.gifts||'',...Object.keys(wants).map(k=>p[k]?'Yes':'No'),p.adult===false?'Yes':'No',p.gname||'',spaced(p.gphone||''),day(p.at)])]);
 
 /* Reading */
 let editing=null;
@@ -147,23 +170,25 @@ $('rform').onsubmit=async e=>{e.preventDefault();const o={title:$('rt').value.tr
 
 /* Admins */
 const drawA=()=>{$('aform').hidden=!main;$('only').hidden=main;$('alist').replaceChildren(...admins.sort((a,b)=>a.name.localeCompare(b.name)).map(a=>{const l=el('li'),s=el('div','side');
-  if(main)s.append(button('pale','Remove',async()=>{if(await sure('Remove '+a.name+' as an admin?','They will not be able to open this page any more. Their member account stays.','Remove'))try{await db.drop('admins',a.id);admins=admins.filter(x=>x!=a);drawA();drawM();say(a.name+' is no longer an admin.')}catch{say('It did not work. Please try again.')}}));
-  l.append(el('h2','',a.name),el('p','k',a.id+', since '+day(a.at)),s);return l}));$('anone').hidden=!!admins.length};
-const promote=async(email,name)=>{email=email.trim().toLowerCase();if(!await sure('Make '+name+' an admin?',email+' will be able to see every member’s details and every intention.','Make admin'))return false;
- try{const a=await db.put('admins',email,{name});admins=admins.filter(x=>x.id!=email).concat(a);drawA();drawM();say(name+' is now an admin. They will see the dashboard button on their Members page.');return true}catch{say('It did not work. Please try again.');return false}};
-$('aform').onsubmit=async e=>{e.preventDefault();const n=$('an').value.trim(),m=$('ae').value.trim();if(!n||!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(m)){say('Please write their name and a correct email.');return}if(await promote(m,n))$('aform').reset()};
+  if(main)s.append(button('pale','Remove',async()=>{if(await sure('Remove '+a.name+'?','They will not be able to open this page any more. Their member account stays.','Remove'))try{await db.drop('admins',a.id);admins=admins.filter(x=>x!=a);drawA();drawM();say(a.name+' can no longer open the dashboard.')}catch{say('It did not work. Please try again.')}}));
+  l.append(el('h2','',a.name),el('p','k',(a.role=='writer'?'Devotional writer, ':'Admin, ')+a.id+', since '+day(a.at)),s);return l}));$('anone').hidden=!!admins.length};
+const promote=async(email,name,role='admin')=>{const w=role=='writer';email=email.trim().toLowerCase();if(!await sure(w?'Let '+name+' write devotionals?':'Make '+name+' an admin?',email+(w?' will be able to write, change and delete devotionals, and nothing else.':' will be able to see every member’s details and every intention.'),w?'Yes, add them':'Make admin'))return false;
+ try{const a=await db.put('admins',email,{name,role});admins=admins.filter(x=>x.id!=email).concat(a);drawA();drawM();say(name+(w?' can now write devotionals.':' is now an admin.')+' They will see the dashboard button on their Members page.');return true}catch{say('It did not work. Please try again.');return false}};
+$('aform').onsubmit=async e=>{e.preventDefault();const n=$('an').value.trim(),m=$('ae').value.trim();if(!n||!/^[^\s@\/]+@[^\s@\/]+\.[^\s@\/]+$/.test(m)){say('Please write their name and a correct email.');return}if(await promote(m,n,$('ar').value))$('aform').reset()};
 
 /* Moving around */
-const tabs=['intentions','members','reading','admins'];
+const tabs=['intentions','members','devotional','reading','giving','admins'];let email='';
 const go=t=>{tab=t;say('');for(const x of tabs){$('p-'+x).hidden=x!=t;$('t-'+x).setAttribute('aria-pressed',x==t)}};
 for(const t of tabs)$('t-'+t).onclick=()=>go(t);
-const load=async()=>{say('Loading');try{[rows,people,pages,admins]=await Promise.all(tabs.map(t=>db.list(t)));main=await isMainAdmin();say('');
+const load=async()=>{say('Loading');try{const role=await access(email);if(!role)throw{code:403};main=role=='main';for(const t of tabs)$('t-'+t).hidden=role=='writer'&&t!='devotional';if(role=='writer')go('devotional');
+ await devotionals.load();if(role=='writer'){say('');return}await giving.load(main);
+ [rows,people,pages,admins]=await Promise.all(['intentions','members','reading','admins'].map(t=>db.list(t)));say('');
  const old=rows.filter(r=>r.done&&r.when&&Date.now()-new Date(r.when)>=7*864e5);if(old.length){const gone=new Set();await each(old,async r=>{await db.drop('intentions',r.id);gone.add(r)});rows=rows.filter(r=>!gone.has(r))}}catch(e){if(e.code==403||e.code==401){shut();bad('This account is not an admin. Ask a main admin to add you.');return}say('It did not load. Check your internet and press Refresh.')}drawI();drawM();drawR();drawA()};
 $('fresh').onclick=load;
-const shut=()=>{rows=[];people=[];pages=[];admins=[];main=false;for(const i of ['list','mlist','rlist','alist'])$(i).replaceChildren();$('desk').hidden=$('out').hidden=true;$('gate').hidden=false};
+const shut=()=>{rows=[];people=[];pages=[];admins=[];main=false;devotionals.clear();giving.clear();for(const i of ['list','mlist','rlist','alist'])$(i).replaceChildren();$('desk').hidden=$('out').hidden=true;$('gate').hidden=false};
 $('in').onclick=async()=>{bad('');bad(await signIn()||'')};$('out').onclick=()=>signOut();
 $('demo').hidden=LIVE;
-start(u=>{$('in').disabled=false;if(!u){shut();return}bad('');$('gate').hidden=true;$('desk').hidden=false;$('out').hidden=!LIVE;go(tab);load()}).catch(()=>bad('Sign in did not load. Check your internet and open this page again.'));
+start(u=>{$('in').disabled=false;email=u?.email||'';if(!u){shut();return}bad('');$('gate').hidden=true;$('desk').hidden=false;$('out').hidden=!LIVE;go(tab);load()}).catch(()=>bad('Sign in did not load. Check your internet and open this page again.'));
 </script>
 </body>
 </html>
