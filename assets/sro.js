@@ -35,7 +35,9 @@ const live = {
   put: (coll, id, o) => call(at(coll, id), 'PATCH', pack(o)).then(open),
   edit: (coll, id, o) => call(`${at(coll, id)}?${Object.keys(o).map(k => 'updateMask.fieldPaths=' + k).join('&')}`, 'PATCH', pack(o)).then(open),
   add: (coll, o) => call(`${DOCS}/${coll}`, 'POST', pack(o)).then(open),
-  drop: (coll, id) => call(at(coll, id), 'DELETE')
+  drop: (coll, id) => call(at(coll, id), 'DELETE'),
+  // Several at once by their ids. The ones that do not exist are left out.
+  some: async (coll, ids) => (await call(`${DOCS}:batchGet`, 'POST', { documents: ids.map(i => `projects/${PROJECT}/databases/(default)/documents/${coll}/${i}`) })).filter(x => x.found).map(x => open(x.found))
 };
 export const db = LIVE ? live : (await import('./demo.js')).db;
 
