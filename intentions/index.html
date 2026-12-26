@@ -9,12 +9,20 @@
 <meta property="og:description" content="Send your prayer request or camp intention to Soul Revival Outreach.">
 <meta name="theme-color" content="#ffffff">
 <link rel="icon" href="../assets/icon.svg?v=2" type="image/svg+xml">
+<link rel="preload" as="font" type="font/woff2" crossorigin href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5.3.2/files/bricolage-grotesque-latin-wght-normal.woff2">
 <link rel="stylesheet" href="../assets/font.css">
 <link rel="stylesheet" href="../assets/look4.css">
 <script src="../assets/look3.js" type="module"></script>
 </head>
 <body class="pg">
-<style>
+
+<header class="shell"><div class="topbar"><a class="logo" href="../"><img src="../assets/logo-blue.svg" alt="Soul Revival Outreach home" width="291" height="142"></a><button type="button" class="find" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><span>Search</span></button><a class="give" href="../give/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/></svg>Give</a></div><nav aria-label="Main"><a href="../" class="first"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.500a.5.5 0 0 1-.5.5H15v-5.500H9V20H4.500a.5.5 0 0 1-.5-.5Z"/></svg></span>Home</a><a href="../devotional/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13.500c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500ZM12 6.500V20"/></svg></span>Devotional</a><a href="../intentions/" aria-current="page"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c2.300 2.400 3.200 4 3.200 5.500a3.200 3.200 0 0 1-6.400 0c0-1.500.9-3.100 3.200-5.500ZM12 11.200v2.300M8.500 13.500h7V21h-7Z"/></svg></span>Pray</a><a href="../share/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12.500V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6.500"/></svg></span>Share</a><a href="../vision/" class="big"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></span>Who we are</a><a href="../members/" class="join"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 6.200a3 3 0 0 1 0 5.600M17.500 14.200A6 6 0 0 1 21 19"/></svg></span>Join</a></nav></header><script>(()=>{const g=k=>{try{return localStorage.getItem(k)}catch{return null}},I={me:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20.500a7.500 7.500 0 0 1 15 0"/>',join:'<circle cx="9" cy="9" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 6.200a3 3 0 0 1 0 5.600M17.500 14.200A6 6 0 0 1 21 19"/>'};
+window.sroMember=()=>{const on=!!g('sro-in'),pic=g('sro-face')||'',news=+g('sro-news')||0,a=document.querySelector('.shell .join'),d=document.documentElement;d.classList.toggle('member',on);if(!a)return;
+const s=a.querySelector('span'),face=on&&/^https:\/\/[\w.-]+\.googleusercontent\.com\//.test(pic),k=[on,face&&pic,news].join();if(s.dataset.k==k)return;s.dataset.k=k;a.lastChild.data=on?'Me':'Join';
+const svg='<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+I[on?'me':'join']+'</svg>';
+if(face){const i=new Image(),kept=(g('sro-pic')||'').split('|');i.className='face-s';i.alt='';i.decoding='sync';i.referrerPolicy='no-referrer';i.onerror=()=>{i.outerHTML=svg};i.src=kept[0]==pic&&kept[1]?kept[1]:pic;s.replaceChildren(i)}else s.innerHTML=svg;
+if(on&&news){const n=document.createElement('i');n.className='dot';n.style.fontStyle='normal';n.textContent=news;n.setAttribute('aria-label',news+' new');s.append(n)}};window.sroMember()})()</script>
+<div class="view"><style>
 main{display:grid;gap:40px;padding-top:6px}#ask .ph{min-height:clamp(300px,42vw,540px);--h:clamp(64px,8vw,110px)}#ask>div:last-child{align-self:center;padding:14px 0}
 h2{font-size:clamp(23px,2.6vw,32px)}.lead{margin:6px 0 20px}.how{font-size:16px;color:var(--soft);margin-top:20px}
 .ways{list-style:none;padding:0;margin:0;display:grid;gap:12px}.ways button{display:flex;align-items:center;gap:18px;width:100%;min-height:112px;height:auto;padding:12px 22px 12px 18px;border-radius:26px;background:var(--pale);color:var(--ink);text-align:left;font-weight:400;font-size:16px;line-height:1.35;justify-content:flex-start}.ways button:hover{background:#d3e4f1}.ways .stk{flex:none;width:80px;height:80px}.ways span{flex:1}.ways b{display:block;font-size:21px;margin-bottom:2px}.ways .ic{color:var(--blue)}
@@ -27,7 +35,6 @@ dialog#box{border:0;border-radius:28px;padding:26px;width:calc(100% - 28px);max-
 .member .guest,html:not(.member) .mem{display:none}
 @media(max-width:699px){main{gap:28px;padding-top:0}#ask{gap:16px}#ask .ph{min-height:190px;--h:54px}#ask>div:last-child{padding:0}.lead{margin:4px 0 14px;font-size:16px}.ways{gap:10px}.ways button{min-height:92px;padding:10px 16px 10px 12px;gap:14px;border-radius:22px;font-size:15px}.ways .stk{width:66px;height:66px}.ways b{font-size:19px}.how{font-size:15px}dialog#box{padding:20px;border-radius:24px}#sent{border-radius:26px}#sent .in{padding:8px 22px 24px}#sent p{font-size:16px}#sent .acts>*{width:100%}}
 </style>
-<header class="shell"><div class="topbar"><a class="logo" href="../"><img src="../assets/logo-blue.svg" alt="Soul Revival Outreach home" width="291" height="142"></a><button type="button" class="find" aria-haspopup="dialog"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.500"/><path d="m16 16 4.500 4.500"/></svg><span>Search</span></button><a class="give" href="../give/"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9.200A4.200 4.200 0 0 1 12 7a4.200 4.200 0 0 1 8 2.200C20 15 12 20 12 20Z"/></svg>Give</a></div><nav aria-label="Main"><a href="../" class="first"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v8.500a.5.5 0 0 1-.5.5H15v-5.500H9V20H4.500a.5.5 0 0 1-.5-.5Z"/></svg></span>Home</a><a href="../devotional/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.500C9.500 4.800 6.500 4.500 3.500 5v13.500c3-.5 6-.2 8.500 1.500 2.500-1.700 5.500-2 8.500-1.500V5c-3-.5-6-.2-8.500 1.500ZM12 6.500V20"/></svg></span>Devotional</a><a href="../intentions/" aria-current="page"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.500c2.300 2.400 3.200 4 3.200 5.500a3.200 3.200 0 0 1-6.400 0c0-1.500.9-3.100 3.200-5.500ZM12 11.200v2.300M8.500 13.500h7V21h-7Z"/></svg></span>Pray</a><a href="../share/"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V4M8 7.500 12 3.500l4 4M5 12.500V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6.500"/></svg></span>Share</a><a href="../vision/" class="big"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.600 5.600 7 7M17 17l1.400 1.400M18.400 5.600 17 7M7 17l-1.400 1.400"/></svg></span>Who we are</a><a href="../members/" class="join"><span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3.200"/><path d="M3 19a6 6 0 0 1 12 0M15.500 6.200a3 3 0 0 1 0 5.600M17.500 14.200A6 6 0 0 1 21 19"/></svg></span>Join</a></nav></header>
 <main class="wrap">
 <div class="side" id="ask"><div class="ph cover"><picture><source media="(min-width:700px)" srcset="../assets/touch-big.jpg"><img src="../assets/touch.jpg" alt="" style="object-position:50% 45%" onerror="const s=this.previousElementSibling;s?s.remove():this.remove()"></picture><div class="wv" aria-hidden="true"><i></i><i></i><i></i></div><div class="cap"><h1>What can we pray for?</h1></div></div>
 <div><h2>What is it for?</h2><p class="lead">Choose one and write your intention.</p>
@@ -53,7 +60,7 @@ dialog#box{border:0;border-radius:28px;padding:26px;width:calc(100% - 28px);max-
 import {fillCountries} from '../assets/places.js';
 // Anyone can send an intention. Only the leaders named in the Firestore rules can read them.
 // A member's intention goes to their account, so they can follow it.
-const $=i=>document.getElementById(i),LIVE=location.hostname.endsWith('github.io');
+const root=document.querySelector('.view'),$=i=>root.querySelector('#'+i),upTop=()=>{if(root.isConnected)scrollTo(0,0)},LIVE=location.hostname.endsWith('github.io');
 const DB='https://firestore.googleapis.com/v1/projects/soul-revival-outreach/databases/(default)/documents/intentions';
 let kind='prayer',account=null,db=null;
 const member=()=>document.documentElement.classList.contains('member');
@@ -81,10 +88,11 @@ $('form').onsubmit=async e=>{e.preventDefault();if($('go').disabled)return;
  if(!ok){err('It did not send. Your words are still here. Please check your internet and try again.');return}
  window.sroCount?.(kind);$('slip').children[0].textContent=name;$('slip').children[1].textContent=msg;
  $('thanks').textContent='Thank you, '+name+'. We will pray with you.';
- $('box').close();$('ask').hidden=true;$('sent').hidden=false;$('sent').focus({preventScroll:true});scrollTo(0,0)};
-$('more').onclick=()=>{$('msg').value='';$('form').oninput();$('sent').hidden=true;$('ask').hidden=false;scrollTo(0,0)};
+ $('box').close();$('ask').hidden=true;$('sent').hidden=false;$('sent').focus({preventScroll:true});upTop()};
+$('more').onclick=()=>{$('msg').value='';$('form').oninput();$('sent').hidden=true;$('ask').hidden=false;upTop()};
 // Links such as ?for=august go straight to that one
 {const k=new URLSearchParams(location.search).get('for');if(k)setTimeout(()=>open(k))}
 </script>
+</div>
 </body>
 </html>
