@@ -79,7 +79,7 @@ $('form').onsubmit=async e=>{e.preventDefault();if($('go').disabled)return;
    try{ok=(await fetch(DB,{method:'POST',signal:c.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:{kind:s(kind),name:s(name),msg:s(msg),...($('country').value&&{country:s($('country').value)})}})})).ok}catch{}clearTimeout(t)}}
  ready();
  if(!ok){err('It did not send. Your words are still here. Please check your internet and try again.');return}
- $('slip').children[0].textContent=name;$('slip').children[1].textContent=msg;
+ window.sroCount?.(kind);$('slip').children[0].textContent=name;$('slip').children[1].textContent=msg;
  $('thanks').textContent='Thank you, '+name+'. We will pray with you.';
  $('box').close();$('ask').hidden=true;$('sent').hidden=false;$('sent').focus({preventScroll:true});scrollTo(0,0)};
 $('more').onclick=()=>{$('msg').value='';$('form').oninput();$('sent').hidden=true;$('ask').hidden=false;scrollTo(0,0)};
